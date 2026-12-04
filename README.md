@@ -158,6 +158,14 @@ Honest limits, stated plainly:
   published scalar filter models by other authors and publish short,
   checkable audit notes (the pattern already used for the DSM Kalman
   filter benchmark in the thesis work).
+  - ✅ First audit complete: Epstein, Shi, Tiwari & Murray (2008),
+    Example 14 — the paper's published `Pbar = 1.519`, `kmin = 2`,
+    `kmax = 3`, and `X* = 1.7174` at tolerance `M = 6.25` all
+    reproduced from its published parameters, with an honest
+    analogue reading in classification terms:
+    [audits/EPSTEIN-2008-AUDIT.md](audits/EPSTEIN-2008-AUDIT.md)
+    (code in `audits/epstein2008.py`, runnable check
+    `python audits/run_epstein2008.py`).
 - **v0.3 — a real-data pilot.** One real scalar dataset, end to end:
   fit the OU/filter model, sweep, classify, and report what the
   failure-set shape says about that system.
