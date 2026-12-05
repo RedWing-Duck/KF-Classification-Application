@@ -108,7 +108,9 @@ python -m pytest tests/                  # the same rows as pytest cases, plus m
 ```
 
 At v0 the reproduction script matches the verification record on
-27/27 rows, and the test suite passes 17/17.
+27/27 rows, and the test suite passes 17/17. With the v0.2 audits
+(Epstein 2008, Sinopoli 2004, Mo & Sinopoli 2008) the full suite is
+now 125 tests, all passing.
 
 ## Source and credit
 
