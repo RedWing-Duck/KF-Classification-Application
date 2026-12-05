@@ -212,6 +212,121 @@
 </section>
 
 <section>
+  <h2>Test 5 &mdash; The DSM Kalman filter benchmark (Reimann &amp; Reich): the first application, and an outreach</h2>
+  <p>Before there were audits of published numbers, there was this: in
+  November 2026 the classification was applied to Reimann &amp; Reich's
+  diffusion score matching (DSM) Kalman filter, in a one-dimensional OU
+  test case. The study was sent to Reimann &amp; Reich as an outreach on
+  26 November 2026; Reimann replied on 1 December. An independent
+  200,000-step rebuild of the study passed all five pre-registered
+  checks (C1a&ndash;C5). The headline numbers below are the
+  <em>recomputed</em> values from that rebuild; the study's reported
+  values, where they differ in the last digits, are in the study
+  record.</p>
+  <table>
+    <tr><th>Quantity</th><th>Recomputed</th></tr>
+    <tr><td>Floor crossing q&#8320;&sup2; (clean), the DSM gain at which the error crosses the floor F</td><td>0.1802</td></tr>
+    <tr><td>Contaminated q&sup2; sweep (&epsilon; = 0.25): two rays around F, roots q<sub>low</sub>&sup2; / q<sub>hi</sub>&sup2;, interior minimum at q<sub>opt</sub>&sup2;</td><td>0.2163 / 26.3166, minimum 0.6104F at 2.1829</td></tr>
+    <tr><td>Bounded window in the contamination sweep &lambda;<sub>c</sub> at tolerance 0.64F, peak M at &lambda;<sub>c</sub></td><td>(7.7296, 50.0253), M = 0.6464F at 16.94</td></tr>
+    <tr><td>Precision sweep: DSM curve vs the optimal envelope</td><td>strictly above it at every tabled precision (minimum gap 0.01841 at &Pi; = 100) &mdash; check C5</td></tr>
+  </table>
+  <p>One wording point, kept from the study's own recompilation review:
+  the floor crossing is a <em>performance</em> failure &mdash; the
+  filter's error exceeding the tolerance &mdash; not a claim about
+  Reimann &amp; Reich's stability bound. <span class="verdict">Verdict:
+  the classification found structure the original paper did not
+  report</span> &mdash; a bounded window in &lambda;<sub>c</sub> and a
+  two-ray signature in q&sup2; &mdash; and every number survived an
+  independent rebuild.</p>
+  <figure>
+    <img src="assets/dsm-kf-1d-failure-sets.png" alt="Three panels from the DSM benchmark: clean q squared sweep crossing the floor at q0 squared = 0.1802; contaminated q squared sweep with a two-ray failure set, roots at 0.2163 and 26.32 around an interior minimum at 2.183; lambda c sweep with the DSM curve peaking at 0.6464F inside the window at tolerance 0.64F while the regular Kalman filter diverges.">
+    <figcaption>From the DSM benchmark study
+    (<code>verify-dsm-1d-failure-sets.py</code>, 200,000-step rebuild).
+    Left: the clean q&sup2; sweep and its floor crossing
+    q&#8320;&sup2; = 0.1802. Middle: the contaminated sweep's two-ray
+    signature &mdash; the error is above the floor at both ends and
+    below it in the middle. Right: the &lambda;<sub>c</sub> sweep at
+    tolerance 0.64F, where the DSM curve's peak sits inside a bounded
+    window while the regular Kalman filter's error runs away.</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/dsm-kf-precision-sweep.png" alt="Precision sweep from the DSM benchmark: the DSM filter's error against observation precision, plotted above the optimal filter's envelope curve at every precision.">
+    <figcaption>The precision sweep: the DSM filter's error stays
+    strictly above the optimal envelope at every precision checked
+    (check C5) &mdash; the garbling-monotonicity reading of the
+    classification, applied.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Application 1 &mdash; Galaxy rotation data: where the classification was first tried</h2>
+  <p>The first thing the classification was ever pointed at was not a
+  filter paper. It was galaxy rotation data. The method, in the
+  author's own framing: pick a tolerance for the rotation-speed graph,
+  run the prediction and the actual data through the filter, and
+  compare &mdash; the failure set is the super-level set where the two
+  part company, which is useful for cleaning data: it says
+  <em>where</em> a model stops tracking the data, as a set with a
+  shape, not just that it does.</p>
+  <p>Two honest qualifications, which were attached to this work from
+  the start. First, this was an exploratory test of the filter, not a
+  claim about gravity &mdash; the galaxy curves were a hard, public,
+  real dataset for a method that needed one. (The author used them
+  because he could not afford the roughly $30 in robotic hardware
+  &mdash; chips and cameras &mdash; to test the filter the other way.)
+  Second, no galaxy-specific numbers are claimed on this page: the
+  worked, checkable record of this application is the method itself,
+  and the quantitative showcase is the tests above and below.</p>
+</section>
+
+<section>
+  <h2>A step further &mdash; Correlated noise (thesis &sect;6): the normalisation changes the topology</h2>
+  <p>The audits above point the classification at other people's
+  filters. This section points it at a different aspect of the thesis
+  itself: &sect;6, where the measurement noise is given a memory
+  &mdash; a correlation time &tau; &mdash; and &tau; is swept. There are
+  two ways to keep the noise the same size while its bandwidth
+  narrows, and the thesis does both.</p>
+  <p><strong>&sect;6.2, matched variance</strong> (Proposition 6.10 /
+  Counterexample 6.11): hold the noise variance fixed. The optimal
+  error is the positive root of A(&tau;)P&sup2; + BP &minus; C = 0 with
+  A(&tau;) = (1 &minus; &lambda;&tau;)&sup2;/&tau;, B = 4(&Sigma; +
+  &lambda;v), C = 4&Sigma;v. A vanishes at &tau; = 1/&lambda;, so the
+  error <em>humps</em> &mdash; worst exactly where the noise's memory
+  matches the state's.</p>
+  <p><strong>&sect;6.1, matched zero-frequency power</strong>
+  (Proposition 6.4 / Theorem 6.6): hold the zero-frequency power fixed
+  at 1/&Pi;, so precision &Pi; enters. Now the error only ever falls.</p>
+  <table>
+    <tr><th>Quantity</th><th>Thesis</th><th>Computed</th></tr>
+    <tr><td>&sect;6.2 peak P<sub>max</sub> = &Sigma;v/(&Sigma; + &lambda;v) at &tau; = 1/&lambda; (&lambda; = &Sigma; = v = 1)</td><td>0.50</td><td>0.5000000000</td></tr>
+    <tr><td>&sect;6.2 window at R&sup2; = 0.40, (&tau;&minus;, &tau;+)</td><td>&asymp; (0.146, 6.85)</td><td>(0.145898, 6.854102)</td></tr>
+    <tr><td>&sect;6.2 edge product &tau;&minus; &middot; &tau;+ = 1/&lambda;&sup2;</td><td>1</td><td>1.0000000000</td></tr>
+    <tr><td>&sect;6.1 P(1) (&lambda; = 1, &Sigma; = 0.01, &Pi; = 1)</td><td>0.0098039</td><td>0.0098039</td></tr>
+    <tr><td>&sect;6.1 P(10)</td><td>0.0067813</td><td>0.0067813</td></tr>
+    <tr><td>&sect;6.1 failure set at R&sup2; = 0.0075</td><td>a lower ray</td><td>lower ray (0, 7.8552)</td></tr>
+  </table>
+  <p><span class="verdict">Verdict: the &sect;6.2 window is the one
+  place the optimal filter itself produces a bounded window</span>
+  &mdash; the shape that everywhere else in the thesis certifies a
+  miscalibrated filter &mdash; and it exists only because the variance
+  normalisation breaks the ordering that forbids it. Same physical
+  change, two normalisations, two topologies: &ldquo;The normalisation
+  is a modelling choice, and it changes the topology.&rdquo; Code,
+  tests, and the full note:
+  <code>applications/correlated_noise.py</code> and
+  <a href="../applications/CORRELATED-NOISE-S6.md">applications/CORRELATED-NOISE-S6.md</a>.</p>
+  <figure>
+    <img src="assets/correlated-noise.png" alt="Two panels: left, the section 6.2 matched-variance optimal error humps to a peak of 0.50 at tau = 1 and crosses the tolerance 0.40 at tau = 0.146 and 6.85, the shaded bounded window between them; right, the section 6.1 matched-power error decreases monotonically, crossing the tolerance 0.0075 once at tau = 7.86, with the lower ray before it shaded.">
+    <figcaption>Computed from <code>applications/correlated_noise.py</code>
+    (figure script <code>applications/make_correlated_figure.py</code>);
+    the plotted edges are the module's own computed roots, not
+    annotations. Left: &sect;6.2 at &lambda; = &Sigma; = v = 1. Right:
+    &sect;6.1 at &lambda; = 1, &Sigma; = 0.01, &Pi; = 1.</figcaption>
+  </figure>
+</section>
+
+<section>
   <h2>What the classification adds</h2>
   <ul>
     <li><strong>Epstein 2008:</strong> all tolerances at once &mdash; the edge
@@ -276,10 +391,12 @@
   <p>John Holder &middot; ORCID
   <a href="https://orcid.org/0009-0005-9420-8930">0009-0005-9420-8930</a> &middot;
   Thesis: <a href="https://doi.org/10.5281/zenodo.23439074">doi.org/10.5281/zenodo.23439074</a></p>
-  <p>License: to be decided by the author. &middot; Test suite: 146 tests passing
-  (classifier, the three audits above, and the five reference audits). &middot; Every
-  figure on this page is generated by <code>showcase/make_figures.py</code> from
-  the repository's own modules.</p>
+  <p>License: MIT. &middot; Test suite: 153 tests passing
+  (classifier, the three audits above, the five reference audits, and the
+  correlated-noise application). &middot; Figures on this page are generated
+  from the repository's own modules (<code>showcase/make_figures.py</code>,
+  <code>applications/make_correlated_figure.py</code>) or taken from the DSM
+  benchmark study's verified rebuild.</p>
 </footer>
 
 </body>
