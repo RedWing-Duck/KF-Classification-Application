@@ -34,7 +34,7 @@ number. Code: `audits/controlsystems_jl.py`; runnable check:
 
 ## What was recomputed, and what matched
 
-All six printed numbers reproduce from the page's own formulas,
+All seven printed numbers reproduce from the page's own formulas,
 at the page's displayed precision (four decimals):
 
 | printed | computed | formula |
@@ -53,8 +53,7 @@ the same relation is audited against its original publication —
 one implementation, two independent published sources agreeing
 on it, which is itself a small cross-check. The critically
 damped alpha-beta design at `s = 0.9` gives `(α, β) = (0.19,
-0.01)`, and the Kalata default satisfies the page's stated
-condition `0 < β <= 2 − α` throughout (0, 1).
+0.01)`.
 
 One convention warning from the page is worth carrying into any
 future comparison: the page notes that some other references
