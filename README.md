@@ -109,8 +109,9 @@ python -m pytest tests/                  # the same rows as pytest cases, plus m
 
 At v0 the reproduction script matches the verification record on
 27/27 rows, and the test suite passes 17/17. With the v0.2 audits
-(Epstein 2008, Sinopoli 2004, Mo & Sinopoli 2008) the full suite is
-now 125 tests, all passing.
+(Epstein 2008, Sinopoli 2004, Mo & Sinopoli 2008, and the five
+reference audits listed in the roadmap) the full suite is now
+146 tests, all passing.
 
 ## Source and credit
 
@@ -188,6 +189,53 @@ Honest limits, stated plainly:
     [audits/MO-SINOPOLI-2008-SETUP.md](audits/MO-SINOPOLI-2008-SETUP.md)
     (code in `audits/mo_sinopoli2008.py`, runnable harness
     `python audits/run_mo_sinopoli2008.py`).
+  - ✅ Reference audit: Schenato, Sinopoli, Franceschetti, Poolla
+    & Sastry (2007) — the Theorem 5.3 critical-probability bounds
+    `p_min` / `p_max` recomputed; the scalar example
+    (`|A| = 1.1`, printed `nu_c = 0.173`) matches the formula
+    value 0.17355 as a truncation, and for the Mo & Sinopoli
+    eigenvalues the bracket is `[0.75, 0.9375]`, its upper end
+    exactly the `pc = 15/16` above:
+    [audits/SCHENATO-2007-AUDIT.md](audits/SCHENATO-2007-AUDIT.md)
+    (code in `audits/schenato2007.py`, runnable check
+    `python audits/run_schenato2007.py`).
+  - ✅ Reference audit: Censi (2009), Proposition 1 — the two
+    critical values `1 − 1/a²` (for `E[e²]`) and `1 − 1/|a|`
+    (for `E|e|`) verified at `a = 2`: the MARE pattern splits at
+    `gamma_c = 0.75`, and a Monte Carlo of the actual error at
+    `gamma = 0.6` shows `E|e|` settled while `E[e²]` is not —
+    the failure set depends on the error functional:
+    [audits/CENSI-2009-AUDIT.md](audits/CENSI-2009-AUDIT.md)
+    (code in `audits/censi2009.py`, runnable check
+    `python audits/run_censi2009.py`).
+  - ✅ Reference audit: Saho (2016) — the Benedict–Bordner and
+    Kalata alpha-beta gain relations and the printed stability
+    region verified; the variance index derived from the paper's
+    filter equations (its Eq. (5) is fragmented in the PDF text
+    layer) and the printed design value `beta = 0.417` at
+    `a_d = 0.3` reproduced by minimising the paper's objective:
+    [audits/SAHO-2016-AUDIT.md](audits/SAHO-2016-AUDIT.md)
+    (code in `audits/saho2016.py`, runnable check
+    `python audits/run_saho2016.py`).
+  - ✅ Reference audit: Becker, kalmanfilter.net Example 6 — the
+    scalar constant-value Kalman filter re-run on the page's
+    printed measurement sequence; its five headline values
+    (`K_1`, `K_2`, `K_10`, `p(10,10)`, `x_hat(10,10)`) reproduce
+    at the page's displayed precision, a transient-only
+    calibration check of the scalar KF arithmetic:
+    [audits/BECKER-EXAMPLE6-AUDIT.md](audits/BECKER-EXAMPLE6-AUDIT.md)
+    (code in `audits/becker_example6.py`, runnable check
+    `python audits/run_becker.py`).
+  - ✅ Reference audit: ControlSystems.jl `alpha_beta` /
+    `alpha_beta_gamma` documentation — all printed worked
+    examples reproduce from the documented formulas (Kalata
+    defaults shared with the Saho audit; `gamma = beta²/(2 alpha)`;
+    critically damped triple at `s = 0.9`); one discrepancy
+    inside the page (its stated bound `beta <= 2 − alpha` vs its
+    Kalata default above `alpha ≈ 0.928`) is recorded in the note:
+    [audits/CONTROLSYSTEMS-JL-AUDIT.md](audits/CONTROLSYSTEMS-JL-AUDIT.md)
+    (code in `audits/controlsystems_jl.py`, runnable check
+    `python audits/run_controlsystems.py`).
 - **v0.3 — a real-data pilot.** One real scalar dataset, end to end:
   fit the OU/filter model, sweep, classify, and report what the
   failure-set shape says about that system.
