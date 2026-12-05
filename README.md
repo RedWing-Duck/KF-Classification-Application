@@ -242,4 +242,4 @@ Honest limits, stated plainly:
 
 ## License
 
-License: to be decided by the author.
+MIT License — see [LICENSE](LICENSE). Copyright (c) 2026 John Holder.
