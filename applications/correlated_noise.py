@@ -63,15 +63,25 @@ def window_matched_variance(R2, lam=1.0, Sig=1.0, v=1.0):
 
     A window exists iff R2 is below the peak Pmax = Sig v / (Sig + lam v)
     (and above the endpoint limits, which are 0 at both ends here).
+
+    The edges are computed in closed form, not by a bracketed search:
+    setting P = R2 in the quadratic gives the required coefficient
+    A_req = (C - B R2) / R2^2, and (1 - lam tau)^2 / tau = A_req is a
+    quadratic in tau, lam^2 tau^2 - (2 lam + A_req) tau + 1 = 0. The
+    large root is a sum (no cancellation); the small root follows from
+    the product of the roots, tau_- * tau_+ = 1 / lam^2. A bracketed
+    search over any fixed tau range misses extreme tolerances -- at
+    R2 = 1e-7 the edges sit near 2.5e-15 and 4.0e14.
     """
     pmax = Sig * v / (Sig + lam * v)
     if R2 >= pmax:
         return None
-    f = lambda tau: float(p_matched_variance(tau, lam, Sig, v)) - R2
-    tau_peak = 1.0 / lam
-    tau_minus = brentq(f, 1e-12, tau_peak, xtol=1e-14)
-    tau_plus = brentq(f, tau_peak, 1e12, xtol=1e-10)
-    return tau_minus, tau_plus
+    B = 4.0 * (Sig + lam * v)
+    C = 4.0 * Sig * v
+    A_req = (C - B * R2) / R2 ** 2
+    tau_plus = ((2.0 * lam + A_req) + np.sqrt(A_req * (A_req + 4.0 * lam))) / (2.0 * lam ** 2)
+    tau_minus = 1.0 / (lam ** 2 * tau_plus)
+    return float(tau_minus), float(tau_plus)
 
 
 def lower_ray_edge_matched_power(R2, lam=1.0, Sig=0.01, Pi=1.0):
@@ -85,4 +95,9 @@ def lower_ray_edge_matched_power(R2, lam=1.0, Sig=0.01, Pi=1.0):
     if R2 >= p_start:
         return None
     f = lambda tau: float(p_matched_power(tau, lam, Sig, Pi)) - R2
-    return brentq(f, 1e-12, 1e12, xtol=1e-10)
+    # P decreases to 0, so a crossing exists; expand the upper bracket
+    # until it is found instead of assuming a fixed tau range.
+    hi = 1.0
+    while f(hi) > 0 and hi < 1e300:
+        hi *= 1e10
+    return brentq(f, 1e-12, hi, xtol=1e-10)
