@@ -1,0 +1,88 @@
+"""Correlated-noise applications of the failure-set classification.
+
+Thesis section 6 (Holder 2026): give the measurement noise a correlation
+time tau and sweep tau, under two different normalisations of the same
+noise. The normalisation is a modelling choice, and it changes the
+topology of the failure set.
+
+Section 6.2 -- matched variance (Proposition 6.10 / Counterexample 6.11).
+The noise variance v is held fixed as tau grows. The optimal stationary
+error P is the positive root of
+
+    A(tau) P^2 + B P - C = 0,
+    A(tau) = (1 - lam*tau)^2 / tau,  B = 4 (Sig + lam v),  C = 4 Sig v,
+
+computed in the stable form P = 2C / (B + sqrt(B^2 + 4 A C)).
+A vanishes at tau = 1/lam, so P humps: it peaks at tau = 1/lam with
+Pmax = Sig v / (Sig + lam v). Any tolerance R2 below the peak cuts the
+hump twice, at tau_- and tau_+, with tau_- * tau_+ = 1/lam^2 -- a bounded
+failure window produced by the *optimal* filter.
+
+Section 6.1 -- matched zero-frequency power (Proposition 6.4 /
+Theorem 6.6). Precision Pi enters: the noise is normalised so its
+zero-frequency power stays 1/Pi. In the dimensionless coordinates
+nu = 2 Sig Pi / lam^2, t = lam tau, with floor F = Sig / lam,
+
+    P/F = 2 / (1 + nu t + sqrt((1 + nu t)^2 + nu (1 - t)^2)).
+
+P is strictly decreasing in tau (Theorem 6.6), so at any tolerance the
+failure set is a single lower ray: failure only near the white-noise
+limit, then safe for good. No window is possible.
+
+Worked values recorded in the thesis, used as the test oracle:
+  6.2, lam = Sig = v = 1, R2 = 0.40: Pmax = 0.50 at tau = 1,
+      window (tau_-, tau_+) ~= (0.146, 6.85), tau_- * tau_+ = 1.
+  6.1, lam = 1, Sig = 0.01, Pi = 1: P(1) = 0.0098039, P(10) = 0.0067813;
+      at R2 = 0.0075 the failure set is the lower ray (0, tau*_R).
+"""
+
+import numpy as np
+from scipy.optimize import brentq
+
+
+def p_matched_variance(tau, lam=1.0, Sig=1.0, v=1.0):
+    """Optimal stationary error at matched variance (thesis 6.2)."""
+    tau = np.asarray(tau, dtype=float)
+    A = (1.0 - lam * tau) ** 2 / tau
+    B = 4.0 * (Sig + lam * v)
+    C = 4.0 * Sig * v
+    return 2.0 * C / (B + np.sqrt(B ** 2 + 4.0 * A * C))
+
+
+def p_matched_power(tau, lam=1.0, Sig=0.01, Pi=1.0):
+    """Optimal stationary error at matched zero-frequency power (6.1)."""
+    tau = np.asarray(tau, dtype=float)
+    nu = 2.0 * Sig * Pi / lam ** 2
+    t = lam * tau
+    F = Sig / lam
+    return F * 2.0 / (1.0 + nu * t + np.sqrt((1.0 + nu * t) ** 2 + nu * (1.0 - t) ** 2))
+
+
+def window_matched_variance(R2, lam=1.0, Sig=1.0, v=1.0):
+    """Failure window (tau_-, tau_+) at tolerance R2, or None.
+
+    A window exists iff R2 is below the peak Pmax = Sig v / (Sig + lam v)
+    (and above the endpoint limits, which are 0 at both ends here).
+    """
+    pmax = Sig * v / (Sig + lam * v)
+    if R2 >= pmax:
+        return None
+    f = lambda tau: float(p_matched_variance(tau, lam, Sig, v)) - R2
+    tau_peak = 1.0 / lam
+    tau_minus = brentq(f, 1e-12, tau_peak, xtol=1e-14)
+    tau_plus = brentq(f, tau_peak, 1e12, xtol=1e-10)
+    return tau_minus, tau_plus
+
+
+def lower_ray_edge_matched_power(R2, lam=1.0, Sig=0.01, Pi=1.0):
+    """Crossing tau*_R of the 6.1 curve with tolerance R2, or None.
+
+    P decreases from its tau -> 0 limit; the failure set is the lower
+    ray (0, tau*_R) when R2 sits below that limit, and empty when R2
+    is at or above it.
+    """
+    p_start = float(p_matched_power(1e-12, lam, Sig, Pi))
+    if R2 >= p_start:
+        return None
+    f = lambda tau: float(p_matched_power(tau, lam, Sig, Pi)) - R2
+    return brentq(f, 1e-12, 1e12, xtol=1e-10)
