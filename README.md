@@ -166,6 +166,26 @@ Honest limits, stated plainly:
     [audits/EPSTEIN-2008-AUDIT.md](audits/EPSTEIN-2008-AUDIT.md)
     (code in `audits/epstein2008.py`, runnable check
     `python audits/run_epstein2008.py`).
+  - ✅ Second audit complete: Sinopoli, Schenato, Franceschetti,
+    Poolla, Jordan & Sastry (2004), scalar case — the published
+    critical arrival probability `lam_c = 0.36` for `A = −1.25`,
+    `C = 1`, `Q = 1`, `R = 2.5` reproduced exactly, the MARE bound
+    curve and Monte Carlo of the random recursion computed, and
+    the finite-tolerance classification edges `lam*(R2)` shown
+    decreasing to `lam_c` as `R2` grows:
+    [audits/SINOPOLI-2004-AUDIT.md](audits/SINOPOLI-2004-AUDIT.md)
+    (code in `audits/sinopoli2004.py`, runnable check
+    `python audits/run_sinopoli2004.py`).
+  - ✅ Counterexample harness set up, first-run verdict
+    **established**: Mo & Sinopoli (2008), Section V — for
+    `A = diag(2, −2)` with rank-one `C = [[1,1],[1,1]]`, the
+    published critical value `pc = 15/16` (not the naive `3/4`)
+    was tested against a `C = I` control; the deterministic MARE
+    pattern and a Monte Carlo probe both reproduce the published
+    contrast:
+    [audits/MO-SINOPOLI-2008-SETUP.md](audits/MO-SINOPOLI-2008-SETUP.md)
+    (code in `audits/mo_sinopoli2008.py`, runnable harness
+    `python audits/run_mo_sinopoli2008.py`).
 - **v0.3 — a real-data pilot.** One real scalar dataset, end to end:
   fit the OU/filter model, sweep, classify, and report what the
   failure-set shape says about that system.
