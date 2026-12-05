@@ -111,7 +111,7 @@ At v0 the reproduction script matches the verification record on
 27/27 rows, and the test suite passes 17/17. With the v0.2 audits
 (Epstein 2008, Sinopoli 2004, Mo & Sinopoli 2008, and the five
 reference audits listed in the roadmap) the full suite is now
-146 tests, all passing.
+153 tests, all passing.
 
 ## Source and credit
 
@@ -236,6 +236,16 @@ Honest limits, stated plainly:
     [audits/CONTROLSYSTEMS-JL-AUDIT.md](audits/CONTROLSYSTEMS-JL-AUDIT.md)
     (code in `audits/controlsystems_jl.py`, runnable check
     `python audits/run_controlsystems.py`).
+- **Applications of other thesis aspects.**
+  - ✅ Correlated noise (thesis §6): both normalisations recomputed
+    from the thesis equations — §6.2 matched variance gives the
+    optimal filter a bounded window ((0.145898, 6.854102) at
+    R² = 0.40, peak 0.50 at τ = 1/λ), §6.1 matched power gives only a
+    lower ray, and the thesis's worked values P(1) = 0.0098039 and
+    P(10) = 0.0067813 reproduce exactly:
+    [applications/CORRELATED-NOISE-S6.md](applications/CORRELATED-NOISE-S6.md)
+    (code in `applications/correlated_noise.py`, runnable check
+    `python applications/run_correlated_noise.py`).
 - **v0.3 — a real-data pilot.** One real scalar dataset, end to end:
   fit the OU/filter model, sweep, classify, and report what the
   failure-set shape says about that system.
