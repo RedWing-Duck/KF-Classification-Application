@@ -6,6 +6,6 @@ and records what the Holder failure-set classification says about them
 (see the audit notes, e.g. ``EPSTEIN-2008-AUDIT.md``).
 """
 
-from . import epstein2008
+from . import epstein2008, mo_sinopoli2008, sinopoli2004
 
-__all__ = ["epstein2008"]
+__all__ = ["epstein2008", "mo_sinopoli2008", "sinopoli2004"]
