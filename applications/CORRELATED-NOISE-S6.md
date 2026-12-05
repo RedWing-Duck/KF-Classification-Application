@@ -43,6 +43,12 @@ failure set can only be a lower ray. At the thesis's worked example
 exactly: P(1) = 0.0098039, P(10) = 0.0067813; at R² = 0.0075 the
 failure set is the lower ray (0, 7.8552).
 
+The window edges are computed in closed form (setting P = R² in the
+quadratic and solving for τ, with the small root taken from
+τ− · τ+ = 1/λ²), not by a bracketed search — at extreme tolerances
+such as R² = 1e-7 the edges sit near 2.5e-15 and 4.0e14, outside any
+fixed search range. A regression test covers that case.
+
 ## The point
 
 Same physical change — narrowing the noise bandwidth — under two
