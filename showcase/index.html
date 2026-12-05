@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KF-Classification-Application — The Holder Failure-Set Classification, Applied</title>
+<style>
+  :root { --midnight: #191970; --ink: #222; --muted: #666; --fail: #c75124; --rule: #ddd; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Georgia, "Times New Roman", serif; color: var(--ink);
+         line-height: 1.55; background: #fff; }
+  header, main, footer { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  header { padding-top: 40px; border-bottom: 3px solid var(--midnight); }
+  h1 { color: var(--midnight); font-size: 1.9rem; margin: 0 0 6px; }
+  h2 { color: var(--midnight); font-size: 1.35rem; margin: 2.2em 0 0.5em;
+       border-bottom: 1px solid var(--rule); padding-bottom: 4px; }
+  p.lede { font-size: 1.1rem; color: #333; margin: 4px 0 14px; }
+  nav.links { font-family: Helvetica, Arial, sans-serif; font-size: 0.9rem; margin-bottom: 22px; }
+  nav.links a { color: var(--midnight); margin-right: 18px; }
+  a { color: var(--midnight); }
+  figure { margin: 18px 0; }
+  figure img { max-width: 100%; height: auto; display: block; }
+  figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 8px; }
+  table { border-collapse: collapse; margin: 14px 0; font-size: 0.95rem; }
+  th, td { border: 1px solid var(--rule); padding: 5px 12px; text-align: left; }
+  th { background: #f2f2f8; color: var(--midnight); font-family: Helvetica, Arial, sans-serif;
+       font-size: 0.85rem; }
+  .verdict { font-family: Helvetica, Arial, sans-serif; font-weight: bold; color: var(--midnight); }
+  .fail { color: var(--fail); }
+  code { font-family: "SFMono-Regular", Consolas, monospace; font-size: 0.92em;
+         background: #f4f4f8; padding: 0 3px; }
+  footer { border-top: 1px solid var(--rule); margin-top: 48px; padding-top: 16px;
+           padding-bottom: 36px; font-size: 0.9rem; color: var(--muted); }
+  @media (max-width: 600px) { h1 { font-size: 1.5rem; } table { font-size: 0.85rem; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>KF-Classification-Application</h1>
+  <p class="lede">Apply the Holder failure-set classification to scalar OU / Kalman
+  filters: a classifier tool, third-party filter audits, and application pilots.</p>
+  <nav class="links">
+    <a href="https://doi.org/10.5281/zenodo.23439074">Thesis (Zenodo, concept DOI 10.5281/zenodo.23439074)</a>
+    <a href="https://github.com/RedWing-Duck/Bounded-Failure-Window">Verification repository</a>
+    <a href="https://github.com/RedWing-Duck/KF-Classification-Application">This repository</a>
+  </nav>
+</header>
+
+<main>
+
+<section>
+  <h2>What the classification is</h2>
+  <p>Take a scalar stationary linear filter of an Ornstein&ndash;Uhlenbeck signal.
+  Its steady-state error variance &sigma;&sup2; depends on the filter's gain and on
+  the observation precision. Now fix an error-variance tolerance R&sup2; &mdash; the
+  largest error the filter is allowed to have &mdash; and vary one parameter &theta;
+  of the filter. The <strong>failure set</strong> is
+  F(R&sup2;) = {&theta; : &sigma;&sup2;(&theta;) &gt; R&sup2;}: the parameter values
+  at which the filter fails its tolerance.</p>
+  <p>The classification (Holder 2026) says the failure set takes one of four shapes:
+  a <strong>threshold</strong> (the filter fails on one side of a single crossing),
+  a <strong>bounded window</strong> (it fails only inside a bounded interval &mdash;
+  it can pass a spot check on both sides and still fail in between), <strong>two
+  rays</strong> (it fails at both ends and passes in the middle), or a
+  <strong>mixed</strong> shape (a ray combined with one or more windows). Which
+  shape occurs, at <em>every</em> tolerance, is fixed by a finite signature of the
+  curve: its two endpoint limits, its turning-point values, and the two directions
+  from which it approaches its limits. The optimal filter's curve is the lower
+  envelope that no other filter of the family can go below. And by a
+  causal-garbling monotonicity result, a window, two-rays, or mixed class is a
+  certificate: a filter whose failure set has one of those shapes is
+  miscalibrated, not merely unlucky.</p>
+  <p>One honest qualification: the four-shape classification and the signature
+  theorem are proved in the thesis, but some of the class sets recorded for
+  particular gain families rest on numerical evidence, not proof &mdash; the
+  verification repository says which is which.</p>
+
+  <figure>
+    <img src="assets/four-shapes.png" alt="Four panels plotting error variance against a swept parameter, one for each failure-set shape: threshold (an upper ray), bounded window, two rays, and mixed (a ray plus a window). The region where the curve exceeds the tolerance is shaded in each panel.">
+    <figcaption>The four shapes, each produced by this repository's classifier
+    (<code>kfclass.core</code>) from an explicit sweep, tolerance, and curve &mdash;
+    nothing drawn freehand. Top left: threshold, an upper ray (coupling sweep,
+    &Pi; = 1, &Pi;&#8320; = 1, R&sup2; = 0.015). Top right: bounded window (precision
+    sweep, &Pi;&#8320; = 1, R&sup2; = 0.03; the failure interval is
+    &theta; &isin; (0.0468, 8.55)). Bottom left: two rays (prior sweep, &Pi; = 60,
+    R&sup2; = 0.0086103308). Bottom right: mixed, class (1, 0, 1) &mdash; a lower ray
+    plus a window (Hill gain, n = 2, in the precision sweep, &Pi;&#8320; = 20,
+    R&sup2; = 0.0099; components (0, 2.42) and (8.92, 41.5)). The shaded region in
+    each panel is the failure set. Figure generated by
+    <code>showcase/make_figures.py</code>, which asserts each panel's
+    <code>classify()</code> verdict before drawing it.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Test 1 &mdash; The classifier reproduces the thesis record</h2>
+  <p>Before the classifier was pointed at anyone else's work, it was pointed at
+  its own: the classification rows recorded in the thesis's verification
+  repository for Propositions 4.2 and 5.2. The reproduction script matches the
+  record on <strong>27 of 27 rows</strong>, and the v0 test suite passes
+  <strong>17 of 17</strong> tests built from those rows.</p>
+  <p>The worked example below is the Prop. 4.2 P2 row: a prior sweep at
+  &Pi; = 60 with tolerance R&sup2; = 0.008610330811826106. The classifier returns
+  <strong>two rays</strong>, with failure components
+  (1e&minus;250, 12.02343302) and (239.733999, 1e250) &mdash; the filter fails for
+  small and for large values of the swept prior parameter, and passes in between,
+  exactly as the record says.</p>
+  <figure>
+    <img src="assets/classifier-two-rays.png" alt="Error variance curve for the prior sweep at Pi = 60, dipping below the tolerance line between theta = 12.02 and theta = 239.7 and exceeding it outside that interval, giving a two-rays failure set.">
+    <figcaption>Computed with <code>kfclass.core</code> (prior sweep, &Pi; = 60,
+    c = 1). The failure set is shaded; its edges are &theta; = 12.02343302 and
+    &theta; = 239.733999, matching the thesis verification record
+    (<code>t8_3.json</code>, Prop. 4.2 P2).</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Test 2 &mdash; Epstein, Shi, Tiwari &amp; Murray (2008), Example 14</h2>
+  <p>Epstein et al. study a scalar Kalman filter over a lossy network
+  (A = 1.3, C = 1, Q = 0.5, R = 1). Their Example 14 publishes a steady-state
+  covariance P&#772; = 1.519 and, at tolerance M = 6.25, the statement that it
+  takes at least kmin = 2 and no more than kmax = 3 consecutive dropped packets
+  to push the covariance over the tolerance, with a dividing covariance
+  X* = 1.7174. This audit recomputed every one of those numbers from the paper's
+  own maps h (drop) and g (receive).</p>
+  <table>
+    <tr><th>Quantity</th><th>Published</th><th>Computed</th></tr>
+    <tr><td>P&#772; (Riccati fixed point)</td><td>1.519</td><td>1.51913</td></tr>
+    <tr><td>kmin at M = 6.25</td><td>2</td><td>2 (exact)</td></tr>
+    <tr><td>kmax at M = 6.25</td><td>3</td><td>3 (exact)</td></tr>
+    <tr><td>X*</td><td>1.7174</td><td>1.71738</td></tr>
+  </table>
+  <p><span class="verdict">Verdict: exact match.</span> One published number is
+  recorded but deliberately not recomputed: their observer bound M = 2.19, whose
+  defining formula did not extract cleanly enough from the paper to reproduce
+  responsibly. The audit note in the repository says so.</p>
+  <figure>
+    <img src="assets/epstein-audit.png" alt="Left: error covariance after k consecutive dropped packets, rising from 1.519 through 3.067 and 5.684 to 10.106, crossing the tolerance line M = 6.25 at k = 3. Right: kmax as a staircase function of the tolerance, with kmax = 3 at M = 6.25.">
+    <figcaption>Computed from the audit module <code>audits/epstein2008.py</code>.
+    Left: h&#8338;(P&#772;) against the tolerance M = 6.25 (published). From the
+    recomputed P&#772; = 1.51913 the steps are 3.067, 5.684, 10.106, so the third
+    consecutive drop is the first to exceed the tolerance: kmax = 3. (From the
+    paper's printed P&#772; = 1.519 the same steps are 3.067, 5.683, 10.105.)
+    Right: the same edge read as a staircase in the tolerance &mdash; the
+    classification's point of view, in which their (kmin, kmax) pair is the range
+    of one threshold edge, and X* is where it sits.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Test 3 &mdash; Sinopoli et al. (2004): the critical value as a limit of edges</h2>
+  <p>Sinopoli et al.'s scalar example (A = &minus;1.25, C = 1, Q = 1, R = 2.5) has a
+  critical observation-arrival probability &lambda;c = 0.36: above it the expected
+  error covariance is bounded, at and below it, it is not. The audit reproduced
+  &lambda;c = 1 &minus; 1/1.25&sup2; = 0.36 exactly, computed the paper's modified
+  Riccati (MARE) bound curve, and cross-checked it against a Monte Carlo of the
+  random covariance recursion.</p>
+  <table>
+    <tr><th>Arrival &lambda;</th><th>0.37</th><th>0.40</th><th>0.50</th><th>0.70</th><th>0.90</th><th>0.99</th></tr>
+    <tr><td>MARE bound P<sub>mare</sub></td><td>155.03</td><td>39.51</td><td>11.96</td><td>5.40</td><td>3.66</td><td>3.23</td></tr>
+  </table>
+  <p>The classification reading: at any finite tolerance the failure set in
+  &lambda; is a lower ray whose edge &lambda;*(R&sup2;) sits above &lambda;c, and
+  the edge sinks to &lambda;c as the tolerance grows &mdash;
+  &lambda;*(10) = 0.530, &lambda;*(50) = 0.391, &lambda;*(200) = 0.368,
+  &lambda;*(1000) = 0.362. <span class="verdict">Verdict: their critical value is
+  the infinite-tolerance limit of the classification edge.</span></p>
+  <figure>
+    <img src="assets/sinopoli-audit.png" alt="MARE bound on the expected error covariance against arrival probability lambda, falling steeply from 155 at lambda = 0.37 toward 3.23 at lambda = 0.99, with a vertical line at the published critical value lambda_c = 0.36 and finite-tolerance edges marked at lambda = 0.391 for R2 = 50 and lambda = 0.368 for R2 = 200.">
+    <figcaption>Computed from <code>audits/sinopoli2004.py</code>. Curve: the
+    paper's MARE fixed point (a deterministic upper bound on the limiting expected
+    covariance). Vertical line: the published critical value &lambda;c = 0.36.
+    Marked points: the classification edges &lambda;*(R&sup2;) at R&sup2; = 50 and
+    R&sup2; = 200, approaching &lambda;c as the tolerance grows.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Test 4 &mdash; Mo &amp; Sinopoli (2008): the counterexample, established</h2>
+  <p>Mo &amp; Sinopoli's Section V is a deliberate counterexample to the scalar
+  formula: with A = diag(2, &minus;2) and a rank-one measurement matrix
+  C = [[1,1],[1,1]], they claim the critical arrival probability is
+  pc = 15/16 = 0.9375, not the 3/4 the scalar formula
+  1 &minus; 1/|&lambda;<sub>max</sub>|&sup2; gives. The harness built for this
+  audit runs the same probe on a control system &mdash; identical except
+  C = I, where the scalar formula is supposed to be exact &mdash; so the test can
+  decide the claim, not merely illustrate it.</p>
+  <table>
+    <tr><th>Arrival p</th><th>0.80</th><th>0.85</th><th>0.90</th><th>0.96</th></tr>
+    <tr><td>Counterexample (rank-one C), MARE</td>
+        <td class="fail">diverges</td><td class="fail">diverges</td>
+        <td class="fail">diverges</td><td>converges, trace 30.309</td></tr>
+    <tr><td>Control (C = I), MARE trace</td>
+        <td>40.494</td><td>20.488</td><td>13.816</td><td>10.000</td></tr>
+  </table>
+  <p>Each system stops converging at exactly its own published critical value
+  &mdash; the control creeping at 0.75, the counterexample creeping at 0.9375
+  &mdash; and the Monte Carlo probe agrees (at p = 0.85, late-window mean trace
+  &asymp; 8,970 for the counterexample against 19.2 for the control).
+  <span class="verdict">Verdict: established.</span> The scalar formula is exact
+  where its conditions hold, and wrong for the rank-one system; the harness
+  isolates the cause to the measurement matrix and the equal-magnitude modes.</p>
+  <figure>
+    <img src="assets/mo-sinopoli-audit.png" alt="MARE fixed-point trace against arrival probability for the control system, converging from p = 0.80 onward, and for the counterexample system, which has converged points only at p = 0.96 and 0.99; the band between 0.75 and 0.9375 is shaded to show where the counterexample diverges while the control converges.">
+    <figcaption>Computed from <code>audits/mo_sinopoli2008.py</code>; converged
+    MARE points only. The scalar formula's 3/4 is exact for the control
+    (C = I, left dashed line) and wrong for the rank-one system, whose critical
+    value is 0.9375 (right dashed line): throughout the shaded band the control
+    has a finite bound and the counterexample has none.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>What the classification adds</h2>
+  <ul>
+    <li><strong>Epstein 2008:</strong> all tolerances at once &mdash; the edge
+    function and its staircase replace a per-tolerance recomputation &mdash; plus
+    the dividing point X* as a closed-form edge.</li>
+    <li><strong>Sinopoli 2004:</strong> finite-tolerance answers the critical
+    value alone cannot give (E[P] &le; 50 needs &lambda; &ge; 0.391), with
+    &lambda;c recovered as the limit of the edges.</li>
+    <li><strong>Mo &amp; Sinopoli 2008:</strong> a decidable test and a boundary
+    map for the scalar formula &mdash; no shortcut claimed; their product formula
+    for 15/16 is already closed-form.</li>
+  </ul>
+  <p>Scope, stated plainly: the classification theorem is about scalar,
+  stationary, linear filters of an Ornstein&ndash;Uhlenbeck signal. The three
+  audits above are discrete-time intermittent-observation models &mdash;
+  analogues of the classification, not instances of the continuous OU theorem
+  itself &mdash; and the audit notes in this repository say so in each case. On
+  its home ground, though, the gain is structural: one finite signature settles
+  the failure-set shape at every tolerance, including whether a bounded window
+  exists at all &mdash; a question a parameter sweep can miss by stepping over
+  the window. An analytic edge computed at design time also precedes the
+  simulation step: it says where the failures are before anything is simulated,
+  and the simulation then only has to confirm, not search. The full comparison,
+  including what the classification does <em>not</em> add in each case, is in
+  <code>audits/WHAT-THE-CLASSIFICATION-ADDS.md</code> in this repository.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>John Holder &middot; ORCID
+  <a href="https://orcid.org/0009-0005-9420-8930">0009-0005-9420-8930</a> &middot;
+  Thesis: <a href="https://doi.org/10.5281/zenodo.23439074">doi.org/10.5281/zenodo.23439074</a></p>
+  <p>License: to be decided by the author. &middot; Test suite: 125 tests passing
+  (classifier, Epstein, Sinopoli, and Mo &amp; Sinopoli audits). &middot; Every
+  figure on this page is generated by <code>showcase/make_figures.py</code> from
+  the repository's own modules.</p>
+</footer>
+
+</body>
+</html>
