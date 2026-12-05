@@ -40,6 +40,21 @@ def test_matched_variance_window():
     assert abs(float(p_matched_variance(tau_plus)) - 0.40) < 1e-7
 
 
+def test_matched_variance_window_extreme_tolerance():
+    # Regression test (outside review, 2026-12-05): at R2 = 1e-7 the
+    # window edges sit near 2.5e-15 and 4.0e14, far outside any fixed
+    # bracketed search range. The closed-form edges must still find
+    # them, and P must equal the tolerance at both.
+    win = window_matched_variance(1e-7)
+    assert win is not None
+    tau_minus, tau_plus = win
+    assert abs(tau_minus / 2.5e-15 - 1.0) < 1e-5
+    assert abs(tau_plus / 4.0e14 - 1.0) < 1e-5
+    assert abs(tau_minus * tau_plus - 1.0) < 1e-12
+    assert abs(float(p_matched_variance(tau_minus)) - 1e-7) < 1e-12
+    assert abs(float(p_matched_variance(tau_plus)) - 1e-7) < 1e-12
+
+
 def test_matched_variance_no_window_above_peak():
     assert window_matched_variance(0.60) is None
     assert window_matched_variance(0.50) is None
