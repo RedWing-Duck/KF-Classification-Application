@@ -1,0 +1,41 @@
+# KF-Classification-Application — full description
+
+## What this is
+
+KF-Classification-Application is the application repository for the Holder failure-set classification, a result from the thesis of John Holder, an independent researcher in Melrose, Florida. The thesis is published on Zenodo (concept DOI 10.5281/zenodo.23439074; the Final-1 version is DOI 10.5281/zenodo.23439075). This repository takes the proved classification and applies it: a classifier tool, audits of other people's published filters, and application pilots. License: MIT.
+
+## The classification
+
+Take a scalar stationary linear filter of an Ornstein-Uhlenbeck signal. Its steady-state error variance depends on the filter's gain and on the observation precision. Fix an error-variance tolerance R² — the largest error the filter is allowed to have — and vary one parameter of the filter. The failure set is the set of parameter values at which the error variance exceeds the tolerance: F(R²) = {θ : σ²(θ) > R²}.
+
+The classification (Holder 2026) says the failure set takes one of four shapes:
+
+- A threshold: the filter fails on one side of a single crossing.
+- A bounded window: it fails only inside a bounded interval — it can pass a spot check on both sides and still fail in between.
+- Two rays: it fails at both ends and passes in the middle.
+- A mixed shape: a ray combined with one or more windows.
+
+Which shape occurs, at every tolerance, is fixed by a finite signature of the curve: its two endpoint limits, its turning-point values, and the two directions from which it approaches its limits. The optimal filter's curve is the lower envelope that no other filter of the family can go below. By a causal-garbling monotonicity result, a window, two-rays, or mixed class is a certificate: a filter whose failure set has one of those shapes is miscalibrated, not merely unlucky.
+
+One honest qualification, stated on the showcase page itself: the four-shape classification and the signature theorem are proved in the thesis, but some of the class sets recorded for particular gain families rest on numerical evidence, not proof. The verification repository says which is which.
+
+## What the application adds
+
+- A runnable classifier (the kfclass Python package): given an explicit sweep, tolerance, and curve, it returns the failure set's shape. The four shape figures on the showcase page were produced by this classifier from explicit sweeps; the figure script asserts each panel's classify() verdict before drawing it.
+- A reproduction test: the classifier reproduces the thesis record (the recorded Proposition 4.2 and 5.2 cases).
+- Eight audits of published third-party filters: Epstein; Sinopoli (2004); Mo & Sinopoli; Schenato; Censi; Saho; Becker; and the ControlSystems.jl library. Each audit states what the classification adds for that filter, in the showcase's "What the classification adds" sections.
+- A DSM benchmark application.
+- An exploratory galaxy-rotation application: the classification method applied to galaxy data as a method demonstration. It is not a gravity claim.
+- A correlated-noise study (thesis Section 6): at matched variance, a bounded window (0.145898, 6.854102) at R² = 0.40; at matched power, a lower ray (0, 7.8552) at R² = 0.0075.
+
+## Verification
+
+154 tests pass in the repository. The thesis has a separate public verification repository (Bounded-Failure-Window on GitHub). The thesis's Declaration names the AI systems used in the work (Gemini, Claude, ChatGPT, Grok, Muse, NotebookLM); the author discloses AI use in his research, and the results are published so they can be checked and repeated.
+
+## Links
+
+- Showcase: https://redwing-duck.github.io/KF-Classification-Application/showcase/
+- Repository: https://github.com/RedWing-Duck/KF-Classification-Application
+- Thesis (concept DOI): https://doi.org/10.5281/zenodo.23439074
+- Author's website: https://redwing-duck.github.io/
+- Author's ORCID: 0009-0005-9420-8930
