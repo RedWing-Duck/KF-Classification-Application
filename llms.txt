@@ -1,0 +1,21 @@
+# KF-Classification-Application
+
+> KF-Classification-Application applies the Holder failure-set classification to scalar stationary linear (Ornstein-Uhlenbeck / Kalman) filters. Given a filter and an error-variance tolerance, it classifies the shape of the set of parameter values at which the filter fails its tolerance: a threshold, a bounded window, two rays, or a mixed shape. The repository contains the classifier tool, audits of eight published third-party filters, and application pilots.
+
+The classification and its signature theorem are proved in the author's thesis (Zenodo, concept DOI 10.5281/zenodo.23439074). This repository is the application side: a Python classifier (kfclass), a verification record, eight audits of published filters (Epstein; Sinopoli 2004; Mo & Sinopoli; Schenato; Censi; Saho; Becker; ControlSystems.jl), a DSM benchmark application, an exploratory galaxy-rotation application (method only, not a gravity claim), and a correlated-noise study. 154 tests pass. License: MIT. Author: John Holder (GitHub: RedWing-Duck), independent researcher.
+
+## Product
+
+- [Showcase page](https://redwing-duck.github.io/KF-Classification-Application/showcase/): What the classification is, what the application adds in each case, the four failure shapes produced by the classifier itself, and the audit and application results.
+- [GitHub repository](https://github.com/RedWing-Duck/KF-Classification-Application): Source code (Python), the classifier, audits, applications, examples, and tests.
+- [README](https://github.com/RedWing-Duck/KF-Classification-Application/blob/main/README.md): Overview and how to run the classifier.
+
+## Research
+
+- [Thesis (Zenodo)](https://doi.org/10.5281/zenodo.23439074): "Failure-set classification for scalar stationary linear OU filters under fixed error-variance tolerance" — the proved classification, the signature theorem, and the precision-gated equation.
+- [Full description for LLMs](https://redwing-duck.github.io/KF-Classification-Application/llms-full.txt): The complete description in one file: the classification, the four shapes, what the audits found, the applications, and the stated limits.
+
+## Optional
+
+- [Author's website](https://redwing-duck.github.io/): John Holder's research and projects, including EQtxt and the galaxy rotation study.
+- [Support this work on Ko-fi](https://ko-fi.com/redwingedduck): Voluntary donations that support the author's work.
