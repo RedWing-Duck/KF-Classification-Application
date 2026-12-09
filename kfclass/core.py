@@ -22,8 +22,17 @@ error-variance tolerance ``R2`` the *failure set* is
 ``F(R2) = {theta : sigma2(theta) > R2}``.  :func:`analyse` extracts the
 finite signature of the curve (endpoint limits, turning points, approach
 directions) and :func:`classify` returns the shape of ``F(R2)`` using the
-Theorem 1.2 construction of the thesis: one of Empty, All, lower ray,
+Theorem 2.2 construction of the thesis: one of Empty, All, lower ray,
 upper ray, two rays, window, mixed (or a multi-window variant).
+
+Scope note (H2, not H2'): the classifier assumes the thesis's
+hypothesis H2 — the curve's pieces are *strictly* monotone
+(Theorem 2.2).  Constant plateaus (hypothesis H2' of Theorem 2.4)
+are not handled: on a curve that rises from a plateau, the plateau
+end's approach direction and class can be misread, because the
+signature machinery reads each piece's direction from its strict
+monotonicity.  See the thesis-alignment audit of 2026-12-09
+(``audits/THESIS-ALIGNMENT-FIXES-2026-12-09.md``).
 """
 
 import numpy as np
@@ -84,7 +93,7 @@ def sigma2(G, Pi, lam=LAM, sig=SIG):
 
 
 def dsigma2_dG(G, Pi, lam=LAM, sig=SIG):
-    """Derivative of :func:`sigma2` with respect to ``G`` (thesis Lemma 3.1)."""
+    """Derivative of :func:`sigma2` with respect to ``G`` (thesis Lemma 3.6)."""
     return (G**2 + 2 * lam * G - 2 * sig * Pi) / (2 * Pi * (lam + G)**2)
 
 
@@ -140,25 +149,96 @@ def exp_sweep(Pi, c=C, lam=LAM, sig=SIG):
 
 
 def hill_sweep(Pi, c=C, lam=LAM, sig=SIG):
-    """Sweep ``theta = Pi_0`` with a Hill-type gain family."""
-    return gain_sweep(lambda p0: c * Pi ** 2 / (Pi ** 2 + p0 ** 2),
-                      lambda p0: -2 * c * Pi ** 2 * p0 / (Pi ** 2 + p0 ** 2) ** 2,
-                      Pi, lam, sig)
+    """Sweep ``theta = Pi_0`` with a Hill-type gain family.
+
+    The gain ``G = c * Pi**2 / (Pi**2 + p0**2)`` and its derivative
+    are evaluated in ratio coordinates — ``r = p0 / Pi`` when
+    ``p0 <= Pi``, ``s = Pi / p0`` when ``p0 > Pi`` — so neither
+    ``Pi**2`` nor ``p0**2`` is ever formed: the direct form raises
+    ``OverflowError`` for ``Pi = 1e160`` (thesis-alignment audit
+    2026-12-09, section 2.3 item 2).  With ``r = p0 / Pi``,
+    ``G = c / (1 + r**2)`` and ``dG/dp0 = -2 c r / (Pi (1 + r**2)**2)``;
+    with ``s = Pi / p0``, ``G = c s**2 / (1 + s**2)`` and
+    ``dG/dp0 = -2 c s**2 / (p0 (1 + s**2)**2)``.
+    """
+    def g(p0):
+        with np.errstate(all="ignore"):
+            r = p0 / Pi
+            s = Pi / p0
+            return np.where(r <= 1.0, c / (1.0 + r ** 2),
+                            c * s ** 2 / (1.0 + s ** 2))
+
+    def dg(p0):
+        with np.errstate(all="ignore"):
+            r = p0 / Pi
+            s = Pi / p0
+            return np.where(r <= 1.0,
+                            -2.0 * c * r / (Pi * (1.0 + r ** 2) ** 2),
+                            -2.0 * c * s ** 2 / (p0 * (1.0 + s ** 2) ** 2))
+
+    return gain_sweep(g, dg, Pi, lam, sig)
 
 
 def precision_sweep(Pi0, c=C, lam=LAM, sig=SIG):
     """Sweep ``theta = Pi`` with gain ``G = c * Pi / (Pi + Pi_0)``.
 
     Unlike the other sweeps, both the gain and the curve move with ``Pi``.
+
+    The derivative is the *factored* form of the thesis
+    (Proposition 5.8 / Lemma 3.7), not the chain rule through
+    :func:`dsigma2_dG`: combining the two chain-rule terms over a
+    common denominator gives, with ``F = sig / lam`` and
+    ``B = c**2 + lam*c + 2*sig*Pi0``,
+
+        d(sigma2)/dPi = c * [lam*Pi0**2*(c - 2*F*Pi0)
+                             - 4*sig*Pi0**2*p - B*p**2]
+                        / (2 * (p + Pi0)**4 * (lam + G)**2).
+
+    The unfactored chain rule cancels catastrophically at the
+    window-onset boundary ``kappa = c / (F*Pi0) = 2`` (e.g.
+    ``Pi0 = 50`` at the defaults): as ``p -> 0`` its two terms tend
+    to ``+2*F**2/lam`` and ``-2*F**2/lam``, so below ``p ~ 1e-14``
+    the true derivative is pure rounding noise — the float scan
+    reported hundreds of spurious turning points there, and the
+    interval enclosure straddled 0 over decades (thesis-alignment
+    audit 2026-12-09, section 2.2).  In the factored form the
+    constant term vanishes identically at ``kappa = 2`` and every
+    remaining term is manifestly negative, as Proposition 5.8
+    requires.  The evaluation uses ratio coordinates —
+    ``v = p / Pi0`` for ``p < Pi0``, ``u = Pi0 / p`` for
+    ``p >= Pi0`` — with the ``Pi0**2`` / ``p**2`` scale factors
+    applied as two successive divisions, so no intermediate
+    overflows or underflows across the scan range or for ``Pi0``
+    up to ~1e160.
     """
+    F = sig / lam
+    B = c ** 2 + lam * c + 2.0 * sig * Pi0
+    base = lam * (c - 2.0 * F * Pi0)  # factored numerator, constant term
+
     def f(p):
         return sigma2(c * p / (p + Pi0), p, lam, sig)
 
     def df(p):
-        G = c * p / (p + Pi0)
-        dG = c * Pi0 / (p + Pi0) ** 2
-        dPi = -G ** 2 / (2 * p ** 2 * (lam + G))  # explicit dependence on Pi
-        return dsigma2_dG(G, p, lam, sig) * dG + dPi
+        scalar = np.ndim(p) == 0
+        p = np.asarray(p, dtype=float)
+        with np.errstate(all="ignore"):
+            small = p < Pi0
+            r = np.where(small, p / Pi0, Pi0 / p)
+            G = np.where(small, c * r / (1.0 + r), c / (1.0 + r))
+            den = 2.0 * (1.0 + r) ** 4 * (lam + G) ** 2
+            # Factored numerator N, scaled: for p < Pi0 the value is
+            # c * n_small / (2 * Pi0**2 * (1+v)**4 * (lam+G)**2) with
+            # n_small = N / Pi0**2; for p >= Pi0 it is
+            # c * n_large / (2 * p**2 * (1+u)**4 * (lam+G)**2) with
+            # n_large = N * u**2 / Pi0**2.  The squared scale factor
+            # is applied as two divisions by Pi0 (resp. p) so the
+            # intermediate magnitudes stay moderate.
+            n_small = base - 4.0 * sig * Pi0 * r - B * r ** 2
+            n_large = base * r ** 2 - 4.0 * sig * Pi0 * r - B
+            out = np.where(small,
+                           (c * n_small / Pi0) / Pi0,
+                           (c * n_large / p) / p) / den
+        return float(out) if scalar else out
 
     return f, df
 
@@ -303,12 +383,27 @@ def analyse(f, df, grid_lo=GRID_LO, grid_hi=GRID_HI, ppd=PPD,
     sg = np.sign(np.nan_to_num(d, nan=0.0))
     nz = np.nonzero(sg)[0]
     turns = []
+    unresolved = []
     for i, j in zip(nz[:-1], nz[1:]):
         if sg[i] != sg[j]:
-            x = brentq(g, xgrid[i], xgrid[j], xtol=XTOL)
+            try:
+                x = brentq(g, xgrid[i], xgrid[j], xtol=XTOL)
+            except (ValueError, RuntimeError):
+                # The sampled signs straddle, but the recomputed
+                # bracket no longer does -- the sign change was
+                # derivative noise (the kappa = 2 cancellation of
+                # the thesis-alignment audit, section 2.2, made
+                # brentq raise here).  Report the cell instead of
+                # raising or inventing a turning point.
+                unresolved.append(
+                    {"lo": float(xgrid[i]), "hi": float(xgrid[j]),
+                     "reason": "derivative sign change on the scan "
+                               "grid whose bracket no longer straddles "
+                               "zero on recomputation (derivative "
+                               "noise); turning point not resolved"})
+                continue
             turns.append({"x": x, "theta": float(_t(x)), "value": float(f(_t(x))),
                           "kind": "max" if sg[i] > 0 else "min"})
-    unresolved = []
 
     # Suspicious-cell refinement (finding 2 of the 2026-12-09 review).
     # The base scan can step over a narrow peak or dip that lives
@@ -390,7 +485,22 @@ def analyse(f, df, grid_lo=GRID_LO, grid_hi=GRID_HI, ppd=PPD,
         found = False
         for i, j in zip(nzs[:-1], nzs[1:]):
             if sgs[i] != sgs[j]:
-                x = brentq(g, xs[i], xs[j], xtol=XTOL)
+                try:
+                    x = brentq(g, xs[i], xs[j], xtol=XTOL)
+                except (ValueError, RuntimeError):
+                    # Same hardening as the base scan: a bracket
+                    # that lost its sign change on recomputation is
+                    # reported, not raised; the cell counts as
+                    # handled so the recursion does not chase it.
+                    unresolved.append(
+                        {"lo": float(xs[i]), "hi": float(xs[j]),
+                         "reason": "derivative sign change in a "
+                                   "refined cell whose bracket no "
+                                   "longer straddles zero on "
+                                   "recomputation (derivative noise); "
+                                   "turning point not resolved"})
+                    found = True
+                    continue
                 turns.append({"x": x, "theta": float(_t(x)),
                               "value": float(f(_t(x))),
                               "kind": "max" if sgs[i] > 0 else "min"})
