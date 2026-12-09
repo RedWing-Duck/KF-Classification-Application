@@ -27,13 +27,29 @@ def test_pi1e80_approach_minus_is_above(builder):
     assert A["approach_plus"] == "below"
 
 
-@pytest.mark.parametrize("builder", [exp_sweep, tanh_sweep, hill_sweep],
-                         ids=["exp", "tanh", "hill"])
+@pytest.mark.parametrize("builder", [exp_sweep, tanh_sweep],
+                         ids=["exp", "tanh"])
 def test_pi1e80_piece_stays_flagged_unresolved(builder):
     A = analyse(*builder(1e80))
     assert A["pieces"][0]["dir"] == 0
     assert any(u["lo"] == A["pieces"][0]["lo"] and
                u["hi"] == A["pieces"][0]["hi"] for u in A["unresolved"])
+
+
+def test_pi1e80_hill_piece_now_resolved():
+    # Hill used to sit in the parametrised test above: its derivative
+    # underflowed to exactly 0.0 because Pi**2 overflowed the
+    # denominator.  Since the ratio-coordinate evaluation of
+    # 2026-12-09 (thesis-alignment audit, section 2.3 item 2) the
+    # derivative is tiny but nonzero and correctly signed, so the
+    # piece direction IS determined (dir = +1: the curve rises from
+    # sigma2(G=c) = 0.005 toward F = 0.01) and no unresolved flag is
+    # raised.  The approach labels are unchanged.
+    A = analyse(*hill_sweep(1e80))
+    assert A["pieces"][0]["dir"] == 1
+    assert A["unresolved"] == []
+    assert A["approach_minus"] == "above"
+    assert A["approach_plus"] == "below"
 
 
 def test_approach_agrees_with_dir_on_ordinary_pieces():
