@@ -173,3 +173,29 @@ citations in both showcase pages. The garbling-qualifier and
 §6.2-wording edits above were kept alongside his hunks. The
 showcase footer test count was updated to the post-fix suite
 count (254).
+
+## 7. Follow-up (same day): `hill_precision_sweep` promoted
+
+The one audit item left open by the package above — §2.3
+item 5, the missing Hill-in-precision family in `core.py` /
+`cli.py` — has since landed as a follow-up.
+`kfclass.core.hill_precision_sweep(Pi0, n=2, c, lam, sig)` now
+builds the curve in core with a factored derivative (the
+chain-rule terms combined over a common denominator, the
+explicit-Π term collapsed by `G(1 + r) = c`, evaluated in ratio
+coordinates so `(Pi0/Pi)^n` is never formed), the CLI accepts
+`--sweep hill_precision` (with `--Pi0`, `--c`, `--n`), and
+`kfclass.interval`'s certified registry takes its float pair
+from the core constructor instead of a local rebuild. The curve
+is pointwise identical to both pre-existing implementations
+(the interval registry's float pair and
+`showcase/make_figures.py`'s chain-rule pair): f agrees to
+≤ 2.3e-16 relative and df to ≤ 7.3e-15 relative in the bulk,
+with no derivative sign disagreements. Proposition 5.13's
+witnesses are pinned in `tests/test_hill_precision_sweep.py`:
+the nine bands at Π₀ = 20 (All, All, lower ray, (1,0,1),
+(1,0,1), window, window, Empty, Empty, with m = 0.00976153 and
+M = 0.01086521), the below-F mixed band at Π₀ = 28
+(m = 0.00952108, M = 0.00965364), float-vs-certified agreement,
+and the showcase case (Π₀ = 20, R² = 0.0099 → mixed (1, 0, 1)).
+Suite count after the follow-up: 267 tests.
