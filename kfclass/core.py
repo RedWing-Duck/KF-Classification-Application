@@ -43,7 +43,7 @@ __all__ = [
     "GRID_LO", "GRID_HI", "PPD", "LIM_LO", "LIM_HI",
     "sigma2", "dsigma2_dG", "g_star",
     "gain_sweep", "prior_sweep", "coupling_sweep", "tanh_sweep",
-    "exp_sweep", "hill_sweep", "precision_sweep",
+    "exp_sweep", "hill_sweep", "precision_sweep", "hill_precision_sweep",
     "analyse", "critical", "classify", "name",
 ]
 
@@ -238,6 +238,83 @@ def precision_sweep(Pi0, c=C, lam=LAM, sig=SIG):
             out = np.where(small,
                            (c * n_small / Pi0) / Pi0,
                            (c * n_large / p) / p) / den
+        return float(out) if scalar else out
+
+    return f, df
+
+
+def hill_precision_sweep(Pi0, n=2, c=C, lam=LAM, sig=SIG):
+    """Sweep ``theta = Pi`` with a Hill gain ``G = c / (1 + (Pi0/Pi)**n)``.
+
+    This is the thesis's mixed-class family (Theorem 5.12 /
+    Proposition 5.13): the Hill gain of :func:`hill_sweep` carried
+    by the precision sweep instead of held at fixed ``Pi``.  The
+    fixed-``Pi`` gain sweeps can never produce a window or a mixed
+    class (Theorem 4.1); this sweep can — at the defaults with
+    ``n = 2`` and ``Pi0 = 20`` its signature (limits ``F`` below /
+    ``H`` above, a min ``m`` and a max ``M`` with ``m < F < M``)
+    realises every class of Proposition 5.13, including the mixed
+    class ``(1, 0, 1)``.  Until this constructor was added, the
+    family existed only inside :mod:`kfclass.interval`'s certified
+    registry and ``showcase/make_figures.py`` (thesis-alignment
+    audit 2026-12-09, section 2.3 item 5); the curve here is
+    pointwise identical to both.
+
+    The derivative is the *factored* form, not the chain rule
+    through :func:`dsigma2_dG`.  Writing ``r = (Pi0/Pi)**n``, the
+    two chain-rule terms share the denominator
+    ``2*Pi**2*(lam + G)**2*(1 + r)``, and the identity
+    ``G*(1 + r) = c`` collapses the explicit-``Pi`` term, giving
+
+        d(sigma2)/dPi = G * [n*r*(G**2 + 2*lam*G - 2*sig*Pi)
+                             - c*(lam + G)]
+                        / (2 * Pi**2 * (lam + G)**2 * (1 + r)).
+
+    (The unfactored chain rule would in fact be safer here than in
+    :func:`precision_sweep`'s kappa = 2 case — both of its terms
+    vanish as ``Pi -> 0`` instead of tending to opposite nonzero
+    constants — but the factored form keeps every factor moderate
+    and is what is evaluated.)  Evaluation is in ratio coordinates:
+    with ``t = Pi/Pi0`` for ``Pi < Pi0`` and ``t = Pi0/Pi`` for
+    ``Pi >= Pi0``, ``tn = t**n`` never exceeds 1, ``(Pi0/Pi)**n`` is
+    never formed, and for ``Pi < Pi0`` the gain is evaluated as
+    ``c*tn/(1 + tn)`` and the derivative's bracket is divided
+    through by ``r`` (using ``1/r = tn`` and
+    ``G*r/(1 + r) = c*tn/(1 + tn)**2``), so no intermediate
+    overflows however small ``Pi`` gets.  The ``Pi**2`` scale in
+    the denominator is applied as two successive divisions.
+    """
+    def G_of(p):
+        small = p < Pi0
+        t = np.where(small, p / Pi0, Pi0 / p)
+        tn = t ** n
+        return np.where(small, c * tn / (1.0 + tn), c / (1.0 + tn))
+
+    def f(p):
+        with np.errstate(all="ignore"):
+            return sigma2(G_of(p), p, lam, sig)
+
+    def df(p):
+        scalar = np.ndim(p) == 0
+        p = np.asarray(p, dtype=float)
+        with np.errstate(all="ignore"):
+            small = p < Pi0
+            t = np.where(small, p / Pi0, Pi0 / p)
+            tn = t ** n
+            G = np.where(small, c * tn / (1.0 + tn), c / (1.0 + tn))
+            X = G ** 2 + 2.0 * lam * G - 2.0 * sig * p
+            # Factored numerator/denominator (without the 1/Pi**2
+            # scale, applied afterwards as two divisions): for
+            # Pi >= Pi0 the bracket of the docstring formula; for
+            # Pi < Pi0 the same expression with numerator and
+            # denominator divided by r = 1/tn.
+            num = np.where(small,
+                           c * tn * (n * X - c * (lam + G) * tn),
+                           G * (n * tn * X - c * (lam + G)))
+            den = np.where(small,
+                           2.0 * (lam + G) ** 2 * (1.0 + tn) ** 2,
+                           2.0 * (lam + G) ** 2 * (1.0 + tn))
+            out = (num / den / p) / p
         return float(out) if scalar else out
 
     return f, df
