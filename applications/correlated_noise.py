@@ -99,14 +99,47 @@ def lower_ray_edge_matched_power(R2, lam=1.0, Sig=0.01, Pi=1.0):
     P decreases from its tau -> 0 limit; the failure set is the lower
     ray (0, tau*_R) when R2 sits below that limit, and empty when R2
     is at or above it.
+
+    The start value is the analytic limit P(0+) = F * 2 / (1 +
+    sqrt(1 + nu)), not a probe at a fixed tau.  The previous version
+    probed P(1e-12) as a proxy for P(0+); at large lam the probe point
+    sits at dimensionless t = lam * 1e-12, already far along the
+    decayed curve, so it returned None for tolerances the curve does
+    cross near tau = 0 (finding 4, sub-claim (ii) of the 2026-12-09
+    review, verified with exact parameters in DarkSnail's HEAD
+    re-run: at lam = 1e12, Sig = 1e10, Pi = 1e12 the true P(0+) is
+    9.950494e-3 but P(1e-12) is already 9.803922e-3, below
+    R2 = 0.0099).
     """
-    p_start = float(p_matched_power(1e-12, lam, Sig, Pi))
+    F = Sig / lam
+    nu = 2.0 * Sig * Pi / lam ** 2
+    p_start = F * 2.0 / (1.0 + np.sqrt(1.0 + nu))
     if R2 >= p_start:
         return None
     f = lambda tau: float(p_matched_power(tau, lam, Sig, Pi)) - R2
+    # Lower bracket end.  In the dimensionless coordinate t = lam*tau
+    # the curve depends only on (F, nu), so the edge tau* scales like
+    # 1/lam at fixed (F, nu, R2/F); tau_lo = 1e-12/lam keeps the
+    # bracket end at the same dimensionless point (t = 1e-12) that the
+    # old fixed 1e-12 probe used at lam = 1, and is safely below the
+    # true edge in both verified reproducers (edges ~4.2e-13 at
+    # lam = 1e12 and ~1.72e-13 at lam = 1e14, i.e. t ~ 0.42 and
+    # t ~ 17).  The shrink loop covers tolerances within a whisker of
+    # P(0+), whose edges sit below any pre-chosen bracket end: since
+    # P is continuous and strictly decreasing to P(0+) > R2, f(tau_lo)
+    # is positive for all small enough tau_lo.
+    tau_lo = 1e-12 / lam
+    while f(tau_lo) <= 0.0 and tau_lo > 1e-290:
+        tau_lo *= 1e-8
     # P decreases to 0, so a crossing exists; expand the upper bracket
     # until it is found instead of assuming a fixed tau range.
     hi = 1.0
     while f(hi) > 0 and hi < 1e300:
         hi *= 1e10
-    return brentq(f, 1e-12, hi, xtol=1e-10)
+    # Solve in log10(tau), not in tau: the edge can sit at ~1e-13,
+    # where an absolute xtol (the old code used 1e-10) is larger than
+    # the root itself and brentq happily returns the bracket end.
+    # xtol = 1e-12 dex is a relative accuracy of ~2.3e-12 at any scale.
+    return float(10.0 ** brentq(lambda u: f(10.0 ** u),
+                                 np.log10(tau_lo), np.log10(hi),
+                                 xtol=1e-12))
