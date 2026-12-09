@@ -128,9 +128,11 @@ python -m pytest tests/                  # the same rows as pytest cases, plus m
 At v0 the reproduction script matches the verification record on
 27/27 rows, and the test suite passes 17/17. With the v0.2 audits
 (Epstein 2008, Sinopoli 2004, Mo & Sinopoli 2008, and the five
-reference audits listed in the roadmap) and the Phase 2 interval
-certification the full suite is now 197 tests, all passing
-(including the 2026-12-09 review-fix regression tests; see
+reference audits listed in the roadmap), the Phase 2 interval
+certification, the 2026-12-09 approach-direction fix, and the
+accepted DarkSnail reciprocal audit and bridge vectors, the full
+suite is now 235 tests, all passing (including the 2026-12-09
+review-fix regression tests; see
 audits/REVIEW-FIXES-2026-12-09.md and
 audits/INTERVAL-CERTIFICATION.md).
 
@@ -257,6 +259,20 @@ Honest limits, stated plainly:
     [audits/CONTROLSYSTEMS-JL-AUDIT.md](audits/CONTROLSYSTEMS-JL-AUDIT.md)
     (code in `audits/controlsystems_jl.py`, runnable check
     `python audits/run_controlsystems.py`).
+  - ✅ Reciprocal audit (Tier 3 bridge exchange): DarkSnail's
+    `netsnail` and `lob-triad` fixed-gain EMA filters (gains
+    0.92/0.08 and 0.95/0.05) and their packet-burst drop horizons,
+    audited with this repository's classifier — the closed-form
+    AR(1) EMA MSE matches the discrete Lyapunov solution, the gain
+    sweep certifies a two-rays failure topology with no hidden
+    interior window, and the gated-EMA variance shrinkage under
+    persistent timing gaps is quantified:
+    [audits/DARKSNAIL-NETSNAIL-LOB-AUDIT.md](audits/DARKSNAIL-NETSNAIL-LOB-AUDIT.md)
+    (code in `audits/darksnail_netsnail_lob.py`, runnable check
+    `python audits/run_darksnail_netsnail_lob.py`). The bridge
+    contract vectors for DarkSnail's CC0-1.0 Rust/WASM32 port live
+    in [bridges/](bridges/) (`kf_reference_vectors.json` with its
+    generator and verifiers); this repository remains AGPL-3.0.
 - **Applications of other thesis aspects.**
   - ✅ Correlated noise (thesis §6): both normalisations recomputed
     from the thesis equations — §6.2 matched variance gives the
