@@ -19,7 +19,7 @@ F(R2) = { theta : sigma2(theta) > R2 }
 
 This tool returns the **shape** of that failure set, computed from the
 curve's finite signature (endpoint limits, turning-point values, and the
-two approach directions), using the Theorem 1.2 construction of the
+two approach directions), using the Theorem 2.2 construction of the
 thesis:
 
 - **Empty** — the filter meets its tolerance everywhere
@@ -96,7 +96,7 @@ Add `--json` to `classify` (or `signature`) for machine-readable output.
 
 ### Worked example (verified output)
 
-The command above is Proposition 4.2, case P2 of the thesis, at the
+The command above is Proposition 4.3, case P2 of the thesis, at the
 recorded tolerance `R2 = 0.008610330811826106`. Its actual output:
 
 ```
@@ -121,7 +121,7 @@ components match the verification record (`t8_3.json`) for this case.
 ### Reproduction and tests
 
 ```sh
-python examples/prop42_reproduction.py   # Prop 4.2 P1/P2/P3 + Prop 5.2 rows vs the verification record
+python examples/prop42_reproduction.py   # Prop 4.3 P1/P2/P3 + Prop 4.5 rows vs the verification record
 python -m pytest tests/                  # the same rows as pytest cases, plus model sanity tests
 ```
 
@@ -130,14 +130,19 @@ At v0 the reproduction script matches the verification record on
 (Epstein 2008, Sinopoli 2004, Mo & Sinopoli 2008, and the five
 reference audits listed in the roadmap), the Phase 2 interval
 certification, the 2026-12-09 approach-direction fix, and the
-accepted DarkSnail reciprocal audit and bridge vectors, and the
+accepted DarkSnail reciprocal audit and bridge vectors, the
 residual fixes from DarkSnail's HEAD re-run (finding 4 sub-claim
 (ii), the off-midpoint narrow-window witness, and the analyse()
-performance regression), the full
-suite is now 243 tests, all passing (including the 2026-12-09
+performance regression), and the thesis-alignment fixes from
+DarkSnail's Final-1.1 audit (the factored Proposition 5.8
+precision derivative, the Hill Π = 1e160 ratio evaluation, the
+Proposition 6.7 closed form, and the citation sync to the final
+thesis numbering), the full
+suite is now 254 tests, all passing (including the 2026-12-09
 review-fix regression tests; see
-audits/REVIEW-FIXES-2026-12-09.md and
-audits/INTERVAL-CERTIFICATION.md).
+audits/REVIEW-FIXES-2026-12-09.md,
+audits/INTERVAL-CERTIFICATION.md, and
+audits/THESIS-ALIGNMENT-FIXES-2026-12-09.md).
 
 ## Source and credit
 
@@ -172,7 +177,7 @@ Honest limits, stated plainly:
   here is on genuinely scalar channels or subsystems, or on scalar
   reductions used as a diagnostic — not as a claim about a full
   multivariate system.
-- The classes are computed by the thesis Theorem 1.2 construction from
+- The classes are computed by the thesis Theorem 2.2 construction from
   the curve's finite signature, located numerically (root-finding on a
   pre-registered grid, as in the source verification work).
 - **Some class sets in the thesis rest on numerical evidence, not
