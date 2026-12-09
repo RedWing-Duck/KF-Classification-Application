@@ -58,6 +58,16 @@ XTOL = 1e-14
 # missed -- certifying that none exist is future work, not claimed here.
 REFINE_RTOL = 1e-9
 REFINE_MIN_WIDTH = 1e-4
+
+# Approach-direction derivation (2026-12-09 follow-up to finding 1).
+# The approach direction of an end piece is read off sampled curve
+# values on the piece: a sample counts as above (resp. below) the
+# endpoint limit when it clears it by more than APPROACH_RTOL
+# (relative).  Samples are taken on the scan grid inside the piece and
+# on a coarse log-spaced set across the piece's full extent, because
+# an end piece can reach far beyond the scan grid (to lim_lo/lim_hi)
+# and the deviation from the limit may only appear out there.
+APPROACH_RTOL = 1e-9
 REFINE_MAX_DEPTH = 8
 
 
@@ -180,6 +190,55 @@ def _lim(f, x, which="endpoint"):
     return np.inf if (v == np.inf or v > BIG) else v
 
 
+def _approach_side(f, piece, L, xgrid):
+    """Approach direction of the curve to its endpoint limit ``L`` on
+    an end ``piece``, derived from sampled curve values on the piece.
+
+    Returns ``"above"`` if some interior sample lies above ``L``
+    (beyond ``APPROACH_RTOL``) and none lies below it, ``"below"`` for
+    the mirror image, and ``"undetermined"`` if samples lie on both
+    sides or no usable sample clears the tolerance.  This replaces the
+    pre-2026-12-09 derivation from the piece's ``dir`` alone, which
+    defaulted a directionless (``dir == 0``) end piece to ``"below"``
+    even when the curve in fact lies above its limit there (the
+    Pi = 1e80 sweeps: the transition sits outside the scan grid, the
+    derivative underflows, and the curve rises above ``L_minus``
+    only beyond the grid).
+    """
+    if L == np.inf:
+        return "n/a (infinite)"
+    lo, hi = piece["lo"], piece["hi"]
+    inside = xgrid[(xgrid > lo) & (xgrid < hi)]
+    if len(inside) > 241:
+        inside = inside[np.linspace(0, len(inside) - 1, 241).astype(int)]
+    xs = {round(float(x), 12) for x in inside}
+    xs |= {round(float(x), 12) for x in np.linspace(lo, hi, 41)[1:-1]}
+    above = below = False
+    for x in sorted(xs):
+        with np.errstate(all="ignore"):
+            v = float(f(_t(x)))
+        if np.isnan(v):
+            continue
+        if v == np.inf:
+            above = True
+            continue
+        if v == -np.inf:
+            below = True
+            continue
+        tol = APPROACH_RTOL * max(1.0, abs(L), abs(v))
+        if v > L + tol:
+            above = True
+        elif v < L - tol:
+            below = True
+        if above and below:
+            break
+    if above and not below:
+        return "above"
+    if below and not above:
+        return "below"
+    return "undetermined"
+
+
 def analyse(f, df, grid_lo=GRID_LO, grid_hi=GRID_HI, ppd=PPD,
             lim_lo=LIM_LO, lim_hi=LIM_HI):
     """Extract the finite signature of a sweep curve ``sigma2`` on (0, inf).
@@ -188,9 +247,11 @@ def analyse(f, df, grid_lo=GRID_LO, grid_hi=GRID_HI, ppd=PPD,
     and ``kind`` of ``"max"``/``"min"``), the endpoint limits ``L_minus``
     (theta -> 0) and ``L_plus`` (theta -> inf), a ``limit_check`` consistency
     flag pair, the monotone ``pieces`` between turning points, the
-    approach directions ``approach_minus`` / ``approach_plus`` ("above" if
-    the curve lies above its endpoint limit on the adjacent piece, else
-    "below"; "n/a (infinite)" for an infinite limit), and two honesty
+    approach directions ``approach_minus`` / ``approach_plus`` ("above"
+    if the sampled curve values on the adjacent end piece lie above
+    the endpoint limit, "below" if they lie below it, "undetermined"
+    if they lie on both sides or none clears the sampling tolerance;
+    "n/a (infinite)" for an infinite limit), and two honesty
     fields added after the 2026-12-09 review: ``unresolved`` (a list of
     ``{"lo", "hi", "reason"}`` dicts, in log10(theta) coordinates, naming
     pieces and cells whose direction could not be determined) and
@@ -326,13 +387,12 @@ def analyse(f, df, grid_lo=GRID_LO, grid_hi=GRID_HI, ppd=PPD,
             "limit_check": chk, "pieces": pieces,
             "unresolved": unresolved,
             "df_underflow_count": df_underflow_count,
-            # "from above" iff sigma2 > L on the adjacent piece, i.e. the
-            # first piece increases away from L_- and the last piece
-            # decreases towards L_+.
-            "approach_minus": ("n/a (infinite)" if Lm == np.inf else
-                               "above" if pieces[0]["dir"] > 0 else "below"),
-            "approach_plus": ("n/a (infinite)" if Lp == np.inf else
-                              "above" if pieces[-1]["dir"] < 0 else "below")}
+            # Approach directions are derived from the sampled curve
+            # values on the end pieces (see _approach_side), not from
+            # the pieces' dir alone: a directionless end piece must not
+            # inherit a defaulted direction.
+            "approach_minus": _approach_side(f, pieces[0], Lm, xgrid),
+            "approach_plus": _approach_side(f, pieces[-1], Lp, xgrid)}
 
 
 def critical(A):
