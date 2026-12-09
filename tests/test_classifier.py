@@ -2,7 +2,7 @@
 
 The classification rows are taken from the verification record
 ``classification/results/t8_3.json`` of the Bounded-Failure-Window
-repository (Proposition 4.2 cases P1/P2/P3 and the Proposition 5.2
+repository (Proposition 4.3 cases P1/P2/P3 and the Proposition 4.5
 coupling case).  Each row's R2 and expected class name are copied from
 that record; a row passes only if the classifier reproduces it.
 """
@@ -25,7 +25,7 @@ def coupling_analysis():
     return analyse(*coupling_sweep(1.0, 1.0))
 
 
-# (Pi, R2, expected) -- Proposition 4.2 prior-sweep rows from t8_3.json
+# (Pi, R2, expected) -- Proposition 4.3 prior-sweep rows from t8_3.json
 PROP42_ROWS = [
     (500.0, 0.00275, "All"),
     (500.0, 0.00775, "upper ray"),
@@ -40,7 +40,7 @@ PROP42_ROWS = [
     (1.0, 0.3825, "Empty"),
 ]
 
-# (R2, expected) -- Proposition 5.2 coupling rows from t8_3.json
+# (R2, expected) -- Proposition 4.5 coupling rows from t8_3.json
 PROP52_ROWS = [
     (0.004975246918103915, "All"),
     (0.009975246918103916, "two rays"),
