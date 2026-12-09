@@ -25,7 +25,7 @@ t10 fam_hill, n = 2): theta = Pi, G(Pi) = c / (1 + (Pi0/Pi)^2), built
 from kfclass.core.sigma2 / dsigma2_dG and classified by
 kfclass.core.analyse / classify.  (The fixed-Pi gain sweeps of
 kfclass.core cannot produce a window or a mixed class at all --
-Theorem 3.2 of the thesis -- so the mixed case must come from a
+Theorem 4.1 of the thesis -- so the mixed case must come from a
 precision sweep.)
 """
 
@@ -112,7 +112,7 @@ def draw_panel(ax, f, R2, xrange_, yrange, title, subtitle):
 def four_shapes():
     cases = []
 
-    # Threshold: a single ray.  Coupling sweep, Prop. 5.2 parameters.
+    # Threshold: a single ray.  Coupling sweep, Prop. 4.5 parameters.
     f, df = core.coupling_sweep(1.0, 1.0)
     A = core.analyse(f, df)
     R2 = 0.015
@@ -172,7 +172,7 @@ def classifier_two_rays():
     fig, ax = plt.subplots(figsize=(8.5, 4.6))
     draw_panel(ax, f, R2, (1e-2, 1e5), (0.0075, 0.0105),
                "Prior sweep, Pi = 60 — classify: two rays",
-               "R2 = 0.0086103308 (Prop. 4.2 P2 row of the thesis record)")
+               "R2 = 0.0086103308 (Prop. 4.3 P2 row of the thesis record)")
     for lo, hi in comps:
         edge = lo if np.isfinite(hi) and hi >= 1e250 else hi
         if lo <= 1e-200:
