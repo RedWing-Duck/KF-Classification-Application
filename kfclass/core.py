@@ -50,12 +50,18 @@ EQ_RTOL = 1e-12
 XTOL = 1e-14
 
 # Suspicious-cell refinement (finding 2 of the 2026-12-09 review; see
-# analyse()).  A base-grid cell whose midpoint value escapes the range
-# of its endpoint values by more than REFINE_RTOL (relative) is refined
-# down to REFINE_MIN_WIDTH dex; cells still unresolved there are
-# reported in the result's "unresolved" list instead of being silently
-# trusted.  Features narrower than REFINE_MIN_WIDTH can still be
-# missed -- certifying that none exist is future work, not claimed here.
+# analyse()).  A base-grid cell whose sampled values -- at the cell's
+# quarter points (1/4, 1/2, 3/4 across the cell), extended from the
+# midpoint alone after DarkSnail's HEAD re-run showed an off-midpoint
+# bump evading the midpoint test -- escape the range of its endpoint
+# values by more than REFINE_RTOL (relative) is refined down to
+# REFINE_MIN_WIDTH dex; cells still unresolved there are reported in
+# the result's "unresolved" list instead of being silently trusted.
+# The honest limit, in the same breath: a feature narrower than the
+# quarter-cell spacing and placed between the sample points can still
+# evade this float scan entirely, silently.  For the built-in sweep
+# families the guarantee that no turning point has been missed comes
+# from kfclass/interval.py certification, not from this scan.
 REFINE_RTOL = 1e-9
 REFINE_MIN_WIDTH = 1e-4
 
@@ -261,13 +267,16 @@ def analyse(f, df, grid_lo=GRID_LO, grid_hi=GRID_HI, ppd=PPD,
     Resolution limit, stated honestly: turning points are located from
     derivative sign changes on the scan grid (``ppd`` points per decade),
     plus a value-based refinement of suspicious cells down to
-    ``REFINE_MIN_WIDTH`` dex (see the module constants).  A feature
-    narrower than that floor, or one whose midpoint never escapes its
-    cell's endpoint range, can still be missed; where the scan cannot
-    decide, the affected region is reported in ``unresolved`` rather
-    than silently trusted.  A proof that no turning point has been
-    missed would need interval certification, which this code does not
-    claim.
+    ``REFINE_MIN_WIDTH`` dex (see the module constants).  A cell is
+    suspicious when a sample at its quarter points (1/4, 1/2, 3/4
+    across the cell) escapes the range of its endpoint values.  A
+    feature narrower than the quarter-cell spacing and placed between
+    those sample points can still be missed, silently; where the scan
+    cannot decide, the affected region is reported in ``unresolved``
+    rather than silently trusted.  For the built-in sweep families,
+    the proof that no turning point has been missed is the interval
+    certification in ``kfclass.interval``; this float scan does not
+    claim it.
     """
     xgrid = np.linspace(grid_lo, grid_hi, int(round((grid_hi - grid_lo) * ppd)) + 1)
 
@@ -304,24 +313,69 @@ def analyse(f, df, grid_lo=GRID_LO, grid_hi=GRID_HI, ppd=PPD,
     # Suspicious-cell refinement (finding 2 of the 2026-12-09 review).
     # The base scan can step over a narrow peak or dip that lives
     # entirely inside one grid cell: the derivative samples on either
-    # side then never change sign.  A cell whose midpoint value escapes
+    # side then never change sign.  A cell whose sampled values escape
     # the range of its endpoint values is therefore re-scanned on a
     # finer derivative grid; if that still decides nothing, the cell is
     # subdivided, down to REFINE_MIN_WIDTH.  A cell that reaches the
     # floor still undecided is reported in ``unresolved``.
+    #
+    # At the top level the escape test samples the quarter points
+    # (1/4, 1/2, 3/4 across the cell), not only the midpoint: the
+    # original midpoint-only test silently missed the narrow-window
+    # witness bump shifted off-midpoint inside its cell (DarkSnail's
+    # HEAD re-run, section 2(b)) -- at the midpoint the shifted bump
+    # contributes only ~4e-5, inside the endpoint range, while the
+    # quarter point nearer the bump escapes it.  Deeper recursion
+    # levels keep the midpoint test.  Honest limit: a feature narrower
+    # than the quarter-cell spacing and placed between the sample
+    # points can still evade this scan; see the module constants.
     def fv(x):
         with np.errstate(all="ignore"):
             return float(f(_t(x)))
 
-    def refine(a, b, depth):
-        va, vm, vb = fv(a), fv(0.5 * (a + b)), fv(b)
-        if not np.all(np.isfinite([va, vm, vb])):
+    def _f_at(xs):
+        """``f`` evaluated at ``theta = 10**xs`` for an array of
+        log10 abscissae, in one call when ``f`` accepts array input.
+
+        The built-in sweeps are numpy-vectorised, so the quarter-point
+        escape scan below costs one array call instead of ~19,200
+        scalar calls (the scalar loop was a ~50x slowdown of
+        ``analyse`` measured in DarkSnail's HEAD re-run).  If ``f``
+        raises on array input, or returns something that does not
+        broadcast to the input shape, fall back to the scalar loop --
+        user-supplied scalar functions keep working either way.  (A
+        constant scalar return broadcasts directly and is correct.)
+        """
+        thetas = 10.0 ** np.asarray(xs, dtype=float)
+        with np.errstate(all="ignore"):
+            try:
+                v = np.asarray(f(thetas), dtype=float)
+                if v.shape != thetas.shape:
+                    v = np.broadcast_to(v, thetas.shape)
+                return np.array(v, dtype=float)
+            except Exception:
+                pass
+        return np.array([fv(x) for x in xs], dtype=float)
+
+    def refine(a, b, depth, samples=None):
+        # ``samples``, when given (top level only), are the curve
+        # values at the cell's quarter points including endpoints:
+        # [f(a), f(a + (b-a)/4), f(a + (b-a)/2), f(a + 3(b-a)/4), f(b)].
+        if samples is None:
+            va, vb = fv(a), fv(b)
+            probes = (fv(0.5 * (a + b)),)
+        else:
+            va, vb = float(samples[0]), float(samples[-1])
+            probes = tuple(float(p) for p in samples[1:-1])
+        if not np.all(np.isfinite([va, vb, *probes])):
             unresolved.append({"lo": a, "hi": b,
                                "reason": "non-finite curve value in cell"})
             return
-        scale = max(1.0, abs(va), abs(vm), abs(vb))
-        escapes = (vm > va and vm > vb) or (vm < va and vm < vb)
-        if not escapes or abs(vm - 0.5 * (va + vb)) <= REFINE_RTOL * scale:
+        scale = max([1.0, abs(va), abs(vb)] + [abs(p) for p in probes])
+        lo_v, hi_v = min(va, vb), max(va, vb)
+        escapes = any(p > hi_v or p < lo_v for p in probes)
+        signal = max(abs(p - 0.5 * (va + vb)) for p in probes)
+        if not escapes or signal <= REFINE_RTOL * scale:
             return
         if b - a <= REFINE_MIN_WIDTH or depth >= REFINE_MAX_DEPTH:
             unresolved.append({"lo": a, "hi": b,
@@ -345,8 +399,35 @@ def analyse(f, df, grid_lo=GRID_LO, grid_hi=GRID_HI, ppd=PPD,
             for k in range(len(xs) - 1):
                 refine(xs[k], xs[k + 1], depth + 1)
 
-    for k in range(len(xgrid) - 1):
-        refine(xgrid[k], xgrid[k + 1], 0)
+    # Quarter-point samples for the top-level escape test: the scan
+    # grid is uniform, so the cells' quarter points together form a
+    # uniform grid four times finer, evaluated in a single _f_at call.
+    xs_q = np.linspace(xgrid[0], xgrid[-1], 4 * (len(xgrid) - 1) + 1)
+    vals_q = _f_at(xs_q)
+    n_cells = len(xgrid) - 1
+    cells = vals_q[4 * np.arange(n_cells)[:, None] + np.arange(5)[None, :]]
+    # Vectorised pre-filter: refine()'s own gate (finite check, then
+    # the escape/signal test) applied to every cell at once.  Only
+    # cells that pass the gate -- non-finite samples, or a triggered
+    # escape -- need refine() itself; for every other cell refine()
+    # would return without acting, so skipping the call changes
+    # nothing but the runtime (a Python-level refine() call per cell
+    # was most of the cost the vectorised _f_at had just removed).
+    c_va, c_vb = cells[:, 0], cells[:, -1]
+    c_probes = cells[:, 1:-1]
+    c_finite = np.isfinite(cells).all(axis=1)
+    c_scale = np.maximum(1.0, np.abs(cells).max(axis=1))
+    c_lo = np.minimum(c_va, c_vb)
+    c_hi = np.maximum(c_va, c_vb)
+    c_escapes = ((c_probes > c_hi[:, None]) | (c_probes < c_lo[:, None])).any(axis=1)
+    c_signal = np.abs(c_probes - (0.5 * (c_va + c_vb))[:, None]).max(axis=1)
+    c_trigger = c_finite & c_escapes & (c_signal > REFINE_RTOL * c_scale)
+    for k in range(n_cells):
+        if not c_finite[k]:
+            unresolved.append({"lo": float(xgrid[k]), "hi": float(xgrid[k + 1]),
+                               "reason": "non-finite curve value in cell"})
+        elif c_trigger[k]:
+            refine(xgrid[k], xgrid[k + 1], 0, samples=cells[k])
     turns.sort(key=lambda t: t["x"])
     deduped = []
     for t in turns:
