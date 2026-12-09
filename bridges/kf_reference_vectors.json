@@ -1,0 +1,4840 @@
+{
+  "schema_version": "1.0",
+  "source_repo": "RedWing-Duck/KF-Classification-Application",
+  "source_commit": {
+    "full": "216ff2aa8c560777f94708731d5aade97b304caa",
+    "short": "216ff2a"
+  },
+  "runtime": {
+    "python": "3.14.2",
+    "numpy": "2.4.1",
+    "scipy": "1.17.0"
+  },
+  "defaults": {
+    "LAM": 1.0,
+    "C": 1.0,
+    "SIG": 0.01,
+    "GRID_LO": -60.0,
+    "GRID_HI": 60.0,
+    "PPD": 40,
+    "LIM_LO": -250.0,
+    "LIM_HI": 250.0,
+    "EQ_RTOL": 1e-12,
+    "XTOL": 1e-14
+  },
+  "primitives": [
+    {
+      "G": 0.5,
+      "Pi": 1.0,
+      "lam": 1.0,
+      "sig": 0.01,
+      "sigma2": 0.09000000000000001,
+      "dsigma2_dG": 0.2733333333333333,
+      "g_star": 0.00995049383620783,
+      "sigma2_at_g_star": 0.009950493836207795,
+      "g_star_over_Pi": 0.00995049383620783
+    },
+    {
+      "G": 1.0,
+      "Pi": 60.0,
+      "lam": 1.0,
+      "sig": 0.01,
+      "sigma2": 0.009166666666666667,
+      "dsigma2_dG": 0.0037500000000000003,
+      "g_star": 0.48323969741913264,
+      "sigma2_at_g_star": 0.008053994956985543,
+      "g_star_over_Pi": 0.008053994956985545
+    },
+    {
+      "G": 0.25,
+      "Pi": 500.0,
+      "lam": 1.0,
+      "sig": 0.01,
+      "sigma2": 0.00805,
+      "dsigma2_dG": -0.00604,
+      "g_star": 2.3166247903554,
+      "sigma2_at_g_star": 0.0046332495807108,
+      "g_star_over_Pi": 0.0046332495807108
+    },
+    {
+      "G": 10.0,
+      "Pi": 1.0,
+      "lam": 1.0,
+      "sig": 0.01,
+      "sigma2": 4.546363636363636,
+      "dsigma2_dG": 0.4957851239669422,
+      "g_star": 0.00995049383620783,
+      "sigma2_at_g_star": 0.009950493836207795,
+      "g_star_over_Pi": 0.00995049383620783
+    },
+    {
+      "G": 0.0,
+      "Pi": 1.0,
+      "lam": 1.0,
+      "sig": 0.01,
+      "sigma2": 0.01,
+      "dsigma2_dG": -0.01,
+      "g_star": 0.00995049383620783,
+      "sigma2_at_g_star": 0.009950493836207795,
+      "g_star_over_Pi": 0.00995049383620783
+    },
+    {
+      "G": 1.0,
+      "Pi": 1000000.0,
+      "lam": 1.0,
+      "sig": 0.01,
+      "sigma2": 0.00500025,
+      "dsigma2_dG": -0.002499625,
+      "g_star": 140.42489172702236,
+      "sigma2_at_g_star": 0.00014042489172702238,
+      "g_star_over_Pi": 0.00014042489172702235
+    },
+    {
+      "G": 0.5,
+      "Pi": 1e+80,
+      "lam": 1.0,
+      "sig": 0.01,
+      "sigma2": 0.006666666666666667,
+      "dsigma2_dG": -0.0044444444444444444,
+      "g_star": 1.414213562373095e+39,
+      "sigma2_at_g_star": 1.4142135623730952e-41,
+      "g_star_over_Pi": 1.4142135623730952e-41
+    },
+    {
+      "G": 0.75,
+      "Pi": 12.0,
+      "lam": 2.5,
+      "sig": 0.05,
+      "sigma2": 0.022596153846153846,
+      "dsigma2_dG": 0.012278106508875739,
+      "g_star": 0.22946881279123632,
+      "sigma2_at_g_star": 0.019122401065936347,
+      "g_star_over_Pi": 0.01912240106593636
+    }
+  ],
+  "prop42_and_prop52_rows": [
+    {
+      "id": "prop42_01",
+      "case_label": "Prop 4.2 P1 (Pi = 500)",
+      "description": "row R2 <= V_c (interior)",
+      "sweep": "prior",
+      "params": {
+        "Pi": 500.0,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "R2": 0.00275,
+      "t8_3_expected_class": "All",
+      "observed_at_216ff2a": {
+        "class_name": "All",
+        "class_raw": "All",
+        "components_log10": [
+          [
+            -250.0,
+            250.0
+          ]
+        ]
+      },
+      "expected_mathematical": {
+        "class_name": "All",
+        "class_raw": "All",
+        "components_log10": [
+          [
+            -250.0,
+            250.0
+          ]
+        ]
+      },
+      "signature_at_216ff2a": {
+        "L_minus": 0.0055,
+        "L_plus": 0.01,
+        "approach_minus": "above",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [],
+        "critical_values": [
+          0.0055,
+          0.01
+        ]
+      }
+    },
+    {
+      "id": "prop42_02",
+      "case_label": "Prop 4.2 P1 (Pi = 500)",
+      "description": "row V_c<R2<F (interior)",
+      "sweep": "prior",
+      "params": {
+        "Pi": 500.0,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "R2": 0.00775,
+      "t8_3_expected_class": "upper ray",
+      "observed_at_216ff2a": {
+        "class_name": "upper ray",
+        "class_raw": [
+          0,
+          1,
+          0
+        ],
+        "components_log10": [
+          [
+            3.062615530101854,
+            250.0
+          ]
+        ]
+      },
+      "expected_mathematical": {
+        "class_name": "upper ray",
+        "class_raw": [
+          0,
+          1,
+          0
+        ],
+        "components_log10": [
+          [
+            3.062615530101854,
+            250.0
+          ]
+        ]
+      },
+      "signature_at_216ff2a": {
+        "L_minus": 0.0055,
+        "L_plus": 0.01,
+        "approach_minus": "above",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [],
+        "critical_values": [
+          0.0055,
+          0.01
+        ]
+      }
+    },
+    {
+      "id": "prop42_03",
+      "case_label": "Prop 4.2 P1 (Pi = 500)",
+      "description": "row R2 >= F (interior)",
+      "sweep": "prior",
+      "params": {
+        "Pi": 500.0,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "R2": 0.015,
+      "t8_3_expected_class": "Empty",
+      "observed_at_216ff2a": {
+        "class_name": "Empty",
+        "class_raw": [
+          0,
+          0,
+          0
+        ],
+        "components_log10": []
+      },
+      "expected_mathematical": {
+        "class_name": "Empty",
+        "class_raw": [
+          0,
+          0,
+          0
+        ],
+        "components_log10": []
+      },
+      "signature_at_216ff2a": {
+        "L_minus": 0.0055,
+        "L_plus": 0.01,
+        "approach_minus": "above",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [],
+        "critical_values": [
+          0.0055,
+          0.01
+        ]
+      }
+    },
+    {
+      "id": "prop42_04",
+      "case_label": "Prop 4.2 P1 (Pi = 500)",
+      "description": "V_c exact",
+      "sweep": "prior",
+      "params": {
+        "Pi": 500.0,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "R2": 0.0055,
+      "t8_3_expected_class": "All",
+      "observed_at_216ff2a": {
+        "class_name": "All",
+        "class_raw": "All",
+        "components_log10": [
+          [
+            -250.0,
+            250.0
+          ]
+        ]
+      },
+      "expected_mathematical": {
+        "class_name": "All",
+        "class_raw": "All",
+        "components_log10": [
+          [
+            -250.0,
+            250.0
+          ]
+        ]
+      },
+      "signature_at_216ff2a": {
+        "L_minus": 0.0055,
+        "L_plus": 0.01,
+        "approach_minus": "above",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [],
+        "critical_values": [
+          0.0055,
+          0.01
+        ]
+      }
+    },
+    {
+      "id": "prop42_05",
+      "case_label": "Prop 4.2 P1 (Pi = 500)",
+      "description": "V_c x(1+1e-6)",
+      "sweep": "prior",
+      "params": {
+        "Pi": 500.0,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "R2": 0.005500005499999999,
+      "t8_3_expected_class": "upper ray",
+      "observed_at_216ff2a": {
+        "class_name": "upper ray",
+        "class_raw": [
+          0,
+          1,
+          0
+        ],
+        "components_log10": [
+          [
+            -2.8037050624586852,
+            250.0
+          ]
+        ]
+      },
+      "expected_mathematical": {
+        "class_name": "upper ray",
+        "class_raw": [
+          0,
+          1,
+          0
+        ],
+        "components_log10": [
+          [
+            -2.8037050624586852,
+            250.0
+          ]
+        ]
+      },
+      "signature_at_216ff2a": {
+        "L_minus": 0.0055,
+        "L_plus": 0.01,
+        "approach_minus": "above",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [],
+        "critical_values": [
+          0.0055,
+          0.01
+        ]
+      }
+    },
+    {
+      "id": "prop42_06",
+      "case_label": "Prop 4.2 P1 (Pi = 500)",
+      "description": "F exact",
+      "sweep": "prior",
+      "params": {
+        "Pi": 500.0,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "R2": 0.01,
+      "t8_3_expected_class": "Empty",
+      "observed_at_216ff2a": {
+        "class_name": "Empty",
+        "class_raw": [
+          0,
+          0,
+          0
+        ],
+        "components_log10": []
+      },
+      "expected_mathematical": {
+        "class_name": "Empty",
+        "class_raw": [
+          0,
+          0,
+          0
+        ],
+        "components_log10": []
+      },
+      "signature_at_216ff2a": {
+        "L_minus": 0.0055,
+        "L_plus": 0.01,
+        "approach_minus": "above",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [],
+        "critical_values": [
+          0.0055,
+          0.01
+        ]
+      }
+    },
+    {
+      "id": "prop42_07",
+      "case_label": "Prop 4.2 P1 (Pi = 500)",
+      "description": "F x(1-1e-6)",
+      "sweep": "prior",
+      "params": {
+        "Pi": 500.0,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "R2": 0.00999999,
+      "t8_3_expected_class": "upper ray",
+      "observed_at_216ff2a": {
+        "class_name": "upper ray",
+        "class_raw": [
+          0,
+          1,
+          0
+        ],
+        "components_log10": [
+          [
+            8.698969092304933,
+            250.0
+          ]
+        ]
+      },
+      "expected_mathematical": {
+        "class_name": "upper ray",
+        "class_raw": [
+          0,
+          1,
+          0
+        ],
+        "components_log10": [
+          [
+            8.698969092304933,
+            250.0
+          ]
+        ]
+      },
+      "signature_at_216ff2a": {
+        "L_minus": 0.0055,
+        "L_plus": 0.01,
+        "approach_minus": "above",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [],
+        "critical_values": [
+          0.0055,
+          0.01
+        ]
+      }
+    },
+    {
+      "id": "prop42_08",
+      "case_label": "Prop 4.2 P2 (Pi = 60)",
+      "description": "row R2 < s*^2 (interior)",
+      "sweep": "prior",
+      "params": {
+        "Pi": 60.0,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "R2": 0.004026997478492772,
+      "t8_3_expected_class": "All",
+      "observed_at_216ff2a": {
+        "class_name": "All",
+        "class_raw": "All",
+        "components_log10": [
+          [
+            -250.0,
+            250.0
+          ]
+        ]
+      },
+      "expected_mathematical": {
+        "class_name": "All",
+        "class_raw": "All",
+        "components_log10": [
+          [
+            -250.0,
+            250.0
+          ]
+        ]
+      },
+      "signature_at_216ff2a": {
+        "L_minus": 0.009166666666666667,
+        "L_plus": 0.01,
+        "approach_minus": "below",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [
+          {
+            "x": 1.8072777905187851,
+            "theta": 64.16198487095666,
+            "value": 0.008053994956985543,
+            "kind": "min"
+          }
+        ],
+        "critical_values": [
+          0.009166666666666667,
+          0.01,
+          0.008053994956985543
+        ]
+      }
+    },
+    {
+      "id": "prop42_09",
+      "case_label": "Prop 4.2 P2 (Pi = 60)",
+      "description": "row s*^2<R2<V_c (interior)",
+      "sweep": "prior",
+      "params": {
+        "Pi": 60.0,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "R2": 0.008610330811826106,
+      "t8_3_expected_class": "two rays",
+      "observed_at_216ff2a": {
+        "class_name": "two rays",
+        "class_raw": [
+          1,
+          1,
+          0
+        ],
+        "components_log10": [
+          [
+            -250.0,
+            1.0800284885046252
+          ],
+          [
+            2.3797296298442108,
+            250.0
+          ]
+        ]
+      },
+      "expected_mathematical": {
+        "class_name": "two rays",
+        "class_raw": [
+          1,
+          1,
+          0
+        ],
+        "components_log10": [
+          [
+            -250.0,
+            1.0800284885046252
+          ],
+          [
+            2.3797296298442108,
+            250.0
+          ]
+        ]
+      },
+      "signature_at_216ff2a": {
+        "L_minus": 0.009166666666666667,
+        "L_plus": 0.01,
+        "approach_minus": "below",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [
+          {
+            "x": 1.8072777905187851,
+            "theta": 64.16198487095666,
+            "value": 0.008053994956985543,
+            "kind": "min"
+          }
+        ],
+        "critical_values": [
+          0.009166666666666667,
+          0.01,
+          0.008053994956985543
+        ]
+      }
+    },
+    {
+      "id": "prop42_10",
+      "case_label": "Prop 4.2 P2 (Pi = 60)",
+      "description": "row V_c<=R2<F (interior)",
+      "sweep": "prior",
+      "params": {
+        "Pi": 60.0,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "R2": 0.009583333333333333,
+      "t8_3_expected_class": "upper ray",
+      "observed_at_216ff2a": {
+        "class_name": "upper ray",
+        "class_raw": [
+          0,
+          1,
+          0
+        ],
+        "components_log10": [
+          [
+            3.102326869482074,
+            250.0
+          ]
+        ]
+      },
+      "expected_mathematical": {
+        "class_name": "upper ray",
+        "class_raw": [
+          0,
+          1,
+          0
+        ],
+        "components_log10": [
+          [
+            3.102326869482074,
+            250.0
+          ]
+        ]
+      },
+      "signature_at_216ff2a": {
+        "L_minus": 0.009166666666666667,
+        "L_plus": 0.01,
+        "approach_minus": "below",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [
+          {
+            "x": 1.8072777905187851,
+            "theta": 64.16198487095666,
+            "value": 0.008053994956985543,
+            "kind": "min"
+          }
+        ],
+        "critical_values": [
+          0.009166666666666667,
+          0.01,
+          0.008053994956985543
+        ]
+      }
+    },
+    {
+      "id": "prop42_11",
+      "case_label": "Prop 4.2 P2 (Pi = 60)",
+      "description": "row R2 >= F (interior)",
+      "sweep": "prior",
+      "params": {
+        "Pi": 60.0,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "R2": 0.015,
+      "t8_3_expected_class": "Empty",
+      "observed_at_216ff2a": {
+        "class_name": "Empty",
+        "class_raw": [
+          0,
+          0,
+          0
+        ],
+        "components_log10": []
+      },
+      "expected_mathematical": {
+        "class_name": "Empty",
+        "class_raw": [
+          0,
+          0,
+          0
+        ],
+        "components_log10": []
+      },
+      "signature_at_216ff2a": {
+        "L_minus": 0.009166666666666667,
+        "L_plus": 0.01,
+        "approach_minus": "below",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [
+          {
+            "x": 1.8072777905187851,
+            "theta": 64.16198487095666,
+            "value": 0.008053994956985543,
+            "kind": "min"
+          }
+        ],
+        "critical_values": [
+          0.009166666666666667,
+          0.01,
+          0.008053994956985543
+        ]
+      }
+    },
+    {
+      "id": "prop42_12",
+      "case_label": "Prop 4.2 P2 (Pi = 60)",
+      "description": "sigma*^2 exact",
+      "sweep": "prior",
+      "params": {
+        "Pi": 60.0,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "R2": 0.008053994956985545,
+      "t8_3_expected_class": "two rays",
+      "observed_at_216ff2a": {
+        "class_name": "two rays",
+        "class_raw": [
+          1,
+          1,
+          0
+        ],
+        "components_log10": [
+          [
+            -250.0,
+            1.8072777905187851
+          ],
+          [
+            1.8072777905187851,
+            250.0
+          ]
+        ]
+      },
+      "expected_mathematical": {
+        "class_name": "two rays",
+        "class_raw": [
+          1,
+          1,
+          0
+        ],
+        "components_log10": [
+          [
+            -250.0,
+            1.8072777905187851
+          ],
+          [
+            1.8072777905187851,
+            250.0
+          ]
+        ]
+      },
+      "signature_at_216ff2a": {
+        "L_minus": 0.009166666666666667,
+        "L_plus": 0.01,
+        "approach_minus": "below",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [
+          {
+            "x": 1.8072777905187851,
+            "theta": 64.16198487095666,
+            "value": 0.008053994956985543,
+            "kind": "min"
+          }
+        ],
+        "critical_values": [
+          0.009166666666666667,
+          0.01,
+          0.008053994956985543
+        ]
+      }
+    },
+    {
+      "id": "prop42_13",
+      "case_label": "Prop 4.2 P2 (Pi = 60)",
+      "description": "V_c exact",
+      "sweep": "prior",
+      "params": {
+        "Pi": 60.0,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "R2": 0.009166666666666667,
+      "t8_3_expected_class": "upper ray",
+      "observed_at_216ff2a": {
+        "class_name": "upper ray",
+        "class_raw": [
+          0,
+          1,
+          0
+        ],
+        "components_log10": [
+          [
+            2.7323937598229695,
+            250.0
+          ]
+        ]
+      },
+      "expected_mathematical": {
+        "class_name": "upper ray",
+        "class_raw": [
+          0,
+          1,
+          0
+        ],
+        "components_log10": [
+          [
+            2.7323937598229695,
+            250.0
+          ]
+        ]
+      },
+      "signature_at_216ff2a": {
+        "L_minus": 0.009166666666666667,
+        "L_plus": 0.01,
+        "approach_minus": "below",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [
+          {
+            "x": 1.8072777905187851,
+            "theta": 64.16198487095666,
+            "value": 0.008053994956985543,
+            "kind": "min"
+          }
+        ],
+        "critical_values": [
+          0.009166666666666667,
+          0.01,
+          0.008053994956985543
+        ]
+      }
+    },
+    {
+      "id": "prop42_14",
+      "case_label": "Prop 4.2 P2 (Pi = 60)",
+      "description": "F exact",
+      "sweep": "prior",
+      "params": {
+        "Pi": 60.0,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "R2": 0.01,
+      "t8_3_expected_class": "Empty",
+      "observed_at_216ff2a": {
+        "class_name": "Empty",
+        "class_raw": [
+          0,
+          0,
+          0
+        ],
+        "components_log10": []
+      },
+      "expected_mathematical": {
+        "class_name": "Empty",
+        "class_raw": [
+          0,
+          0,
+          0
+        ],
+        "components_log10": []
+      },
+      "signature_at_216ff2a": {
+        "L_minus": 0.009166666666666667,
+        "L_plus": 0.01,
+        "approach_minus": "below",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [
+          {
+            "x": 1.8072777905187851,
+            "theta": 64.16198487095666,
+            "value": 0.008053994956985543,
+            "kind": "min"
+          }
+        ],
+        "critical_values": [
+          0.009166666666666667,
+          0.01,
+          0.008053994956985543
+        ]
+      }
+    },
+    {
+      "id": "prop42_15",
+      "case_label": "Prop 4.2 P3 (Pi = 1)",
+      "description": "row R2 < s*^2 (interior)",
+      "sweep": "prior",
+      "params": {
+        "Pi": 1.0,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "R2": 0.004975246918103915,
+      "t8_3_expected_class": "All",
+      "observed_at_216ff2a": {
+        "class_name": "All",
+        "class_raw": "All",
+        "components_log10": [
+          [
+            -250.0,
+            250.0
+          ]
+        ]
+      },
+      "expected_mathematical": {
+        "class_name": "All",
+        "class_raw": "All",
+        "components_log10": [
+          [
+            -250.0,
+            250.0
+          ]
+        ]
+      },
+      "signature_at_216ff2a": {
+        "L_minus": 0.255,
+        "L_plus": 0.01,
+        "approach_minus": "below",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [
+          {
+            "x": 1.9978122764637205,
+            "theta": 99.49752469181105,
+            "value": 0.009950493836207793,
+            "kind": "min"
+          }
+        ],
+        "critical_values": [
+          0.255,
+          0.01,
+          0.009950493836207793
+        ]
+      }
+    },
+    {
+      "id": "prop42_16",
+      "case_label": "Prop 4.2 P3 (Pi = 1)",
+      "description": "row s*^2<R2<F (interior)",
+      "sweep": "prior",
+      "params": {
+        "Pi": 1.0,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "R2": 0.009975246918103916,
+      "t8_3_expected_class": "two rays",
+      "observed_at_216ff2a": {
+        "class_name": "two rays",
+        "class_raw": [
+          1,
+          1,
+          0
+        ],
+        "components_log10": [
+          [
+            -250.0,
+            1.7609036755698029
+          ],
+          [
+            2.535707001601729,
+            250.0
+          ]
+        ]
+      },
+      "expected_mathematical": {
+        "class_name": "two rays",
+        "class_raw": [
+          1,
+          1,
+          0
+        ],
+        "components_log10": [
+          [
+            -250.0,
+            1.7609036755698029
+          ],
+          [
+            2.535707001601729,
+            250.0
+          ]
+        ]
+      },
+      "signature_at_216ff2a": {
+        "L_minus": 0.255,
+        "L_plus": 0.01,
+        "approach_minus": "below",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [
+          {
+            "x": 1.9978122764637205,
+            "theta": 99.49752469181105,
+            "value": 0.009950493836207793,
+            "kind": "min"
+          }
+        ],
+        "critical_values": [
+          0.255,
+          0.01,
+          0.009950493836207793
+        ]
+      }
+    },
+    {
+      "id": "prop42_17",
+      "case_label": "Prop 4.2 P3 (Pi = 1)",
+      "description": "row F<=R2<V_c (interior)",
+      "sweep": "prior",
+      "params": {
+        "Pi": 1.0,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "R2": 0.1325,
+      "t8_3_expected_class": "lower ray",
+      "observed_at_216ff2a": {
+        "class_name": "lower ray",
+        "class_raw": [
+          1,
+          0,
+          0
+        ],
+        "components_log10": [
+          [
+            -250.0,
+            -0.25914631251540715
+          ]
+        ]
+      },
+      "expected_mathematical": {
+        "class_name": "lower ray",
+        "class_raw": [
+          1,
+          0,
+          0
+        ],
+        "components_log10": [
+          [
+            -250.0,
+            -0.25914631251540715
+          ]
+        ]
+      },
+      "signature_at_216ff2a": {
+        "L_minus": 0.255,
+        "L_plus": 0.01,
+        "approach_minus": "below",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [
+          {
+            "x": 1.9978122764637205,
+            "theta": 99.49752469181105,
+            "value": 0.009950493836207793,
+            "kind": "min"
+          }
+        ],
+        "critical_values": [
+          0.255,
+          0.01,
+          0.009950493836207793
+        ]
+      }
+    },
+    {
+      "id": "prop42_18",
+      "case_label": "Prop 4.2 P3 (Pi = 1)",
+      "description": "row R2 >= V_c (interior)",
+      "sweep": "prior",
+      "params": {
+        "Pi": 1.0,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "R2": 0.3825,
+      "t8_3_expected_class": "Empty",
+      "observed_at_216ff2a": {
+        "class_name": "Empty",
+        "class_raw": [
+          0,
+          0,
+          0
+        ],
+        "components_log10": []
+      },
+      "expected_mathematical": {
+        "class_name": "Empty",
+        "class_raw": [
+          0,
+          0,
+          0
+        ],
+        "components_log10": []
+      },
+      "signature_at_216ff2a": {
+        "L_minus": 0.255,
+        "L_plus": 0.01,
+        "approach_minus": "below",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [
+          {
+            "x": 1.9978122764637205,
+            "theta": 99.49752469181105,
+            "value": 0.009950493836207793,
+            "kind": "min"
+          }
+        ],
+        "critical_values": [
+          0.255,
+          0.01,
+          0.009950493836207793
+        ]
+      }
+    },
+    {
+      "id": "prop42_19",
+      "case_label": "Prop 4.2 P3 (Pi = 1)",
+      "description": "sigma*^2 exact",
+      "sweep": "prior",
+      "params": {
+        "Pi": 1.0,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "R2": 0.00995049383620783,
+      "t8_3_expected_class": "two rays",
+      "observed_at_216ff2a": {
+        "class_name": "two rays",
+        "class_raw": [
+          1,
+          1,
+          0
+        ],
+        "components_log10": [
+          [
+            -250.0,
+            1.9978122764637205
+          ],
+          [
+            1.9978122764637205,
+            250.0
+          ]
+        ]
+      },
+      "expected_mathematical": {
+        "class_name": "two rays",
+        "class_raw": [
+          1,
+          1,
+          0
+        ],
+        "components_log10": [
+          [
+            -250.0,
+            1.9978122764637205
+          ],
+          [
+            1.9978122764637205,
+            250.0
+          ]
+        ]
+      },
+      "signature_at_216ff2a": {
+        "L_minus": 0.255,
+        "L_plus": 0.01,
+        "approach_minus": "below",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [
+          {
+            "x": 1.9978122764637205,
+            "theta": 99.49752469181105,
+            "value": 0.009950493836207793,
+            "kind": "min"
+          }
+        ],
+        "critical_values": [
+          0.255,
+          0.01,
+          0.009950493836207793
+        ]
+      }
+    },
+    {
+      "id": "prop42_20",
+      "case_label": "Prop 4.2 P3 (Pi = 1)",
+      "description": "F exact",
+      "sweep": "prior",
+      "params": {
+        "Pi": 1.0,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "R2": 0.01,
+      "t8_3_expected_class": "lower ray",
+      "observed_at_216ff2a": {
+        "class_name": "lower ray",
+        "class_raw": [
+          1,
+          0,
+          0
+        ],
+        "components_log10": [
+          [
+            -250.0,
+            1.6901960800285094
+          ]
+        ]
+      },
+      "expected_mathematical": {
+        "class_name": "lower ray",
+        "class_raw": [
+          1,
+          0,
+          0
+        ],
+        "components_log10": [
+          [
+            -250.0,
+            1.6901960800285094
+          ]
+        ]
+      },
+      "signature_at_216ff2a": {
+        "L_minus": 0.255,
+        "L_plus": 0.01,
+        "approach_minus": "below",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [
+          {
+            "x": 1.9978122764637205,
+            "theta": 99.49752469181105,
+            "value": 0.009950493836207793,
+            "kind": "min"
+          }
+        ],
+        "critical_values": [
+          0.255,
+          0.01,
+          0.009950493836207793
+        ]
+      }
+    },
+    {
+      "id": "prop42_21",
+      "case_label": "Prop 4.2 P3 (Pi = 1)",
+      "description": "V_c exact",
+      "sweep": "prior",
+      "params": {
+        "Pi": 1.0,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "R2": 0.255,
+      "t8_3_expected_class": "Empty",
+      "observed_at_216ff2a": {
+        "class_name": "Empty",
+        "class_raw": [
+          0,
+          0,
+          0
+        ],
+        "components_log10": []
+      },
+      "expected_mathematical": {
+        "class_name": "Empty",
+        "class_raw": [
+          0,
+          0,
+          0
+        ],
+        "components_log10": []
+      },
+      "signature_at_216ff2a": {
+        "L_minus": 0.255,
+        "L_plus": 0.01,
+        "approach_minus": "below",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [
+          {
+            "x": 1.9978122764637205,
+            "theta": 99.49752469181105,
+            "value": 0.009950493836207793,
+            "kind": "min"
+          }
+        ],
+        "critical_values": [
+          0.255,
+          0.01,
+          0.009950493836207793
+        ]
+      }
+    },
+    {
+      "id": "prop42_22",
+      "case_label": "Prop 5.2 coupling (Pi = Pi0 = 1)",
+      "description": "row R2 < s*^2 (interior)",
+      "sweep": "coupling",
+      "params": {
+        "Pi": 1.0,
+        "Pi0": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "R2": 0.004975246918103915,
+      "t8_3_expected_class": "All",
+      "observed_at_216ff2a": {
+        "class_name": "All",
+        "class_raw": "All",
+        "components_log10": [
+          [
+            -250.0,
+            250.0
+          ]
+        ]
+      },
+      "expected_mathematical": {
+        "class_name": "All",
+        "class_raw": "All",
+        "components_log10": [
+          [
+            -250.0,
+            250.0
+          ]
+        ]
+      },
+      "signature_at_216ff2a": {
+        "L_minus": 0.01,
+        "L_plus": "Infinity",
+        "approach_minus": "below",
+        "approach_plus": "n/a (infinite)",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [
+          {
+            "x": -1.701125369317134,
+            "theta": 0.019900987672415694,
+            "value": 0.009950493836207795,
+            "kind": "min"
+          }
+        ],
+        "critical_values": [
+          0.01,
+          0.009950493836207795
+        ]
+      }
+    },
+    {
+      "id": "prop42_23",
+      "case_label": "Prop 5.2 coupling (Pi = Pi0 = 1)",
+      "description": "row s*^2<R2<F (interior)",
+      "sweep": "coupling",
+      "params": {
+        "Pi": 1.0,
+        "Pi0": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "R2": 0.009975246918103916,
+      "t8_3_expected_class": "two rays",
+      "observed_at_216ff2a": {
+        "class_name": "two rays",
+        "class_raw": [
+          1,
+          1,
+          0
+        ],
+        "components_log10": [
+          [
+            -250.0,
+            -2.2359401287980516
+          ],
+          [
+            -1.46734060550049,
+            250.0
+          ]
+        ]
+      },
+      "expected_mathematical": {
+        "class_name": "two rays",
+        "class_raw": [
+          1,
+          1,
+          0
+        ],
+        "components_log10": [
+          [
+            -250.0,
+            -2.2359401287980516
+          ],
+          [
+            -1.46734060550049,
+            250.0
+          ]
+        ]
+      },
+      "signature_at_216ff2a": {
+        "L_minus": 0.01,
+        "L_plus": "Infinity",
+        "approach_minus": "below",
+        "approach_plus": "n/a (infinite)",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [
+          {
+            "x": -1.701125369317134,
+            "theta": 0.019900987672415694,
+            "value": 0.009950493836207795,
+            "kind": "min"
+          }
+        ],
+        "critical_values": [
+          0.01,
+          0.009950493836207795
+        ]
+      }
+    },
+    {
+      "id": "prop42_24",
+      "case_label": "Prop 5.2 coupling (Pi = Pi0 = 1)",
+      "description": "row R2 >= F (interior)",
+      "sweep": "coupling",
+      "params": {
+        "Pi": 1.0,
+        "Pi0": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "R2": 0.015,
+      "t8_3_expected_class": "upper ray",
+      "observed_at_216ff2a": {
+        "class_name": "upper ray",
+        "class_raw": [
+          0,
+          1,
+          0
+        ],
+        "components_log10": [
+          [
+            -0.6340676818812871,
+            250.0
+          ]
+        ]
+      },
+      "expected_mathematical": {
+        "class_name": "upper ray",
+        "class_raw": [
+          0,
+          1,
+          0
+        ],
+        "components_log10": [
+          [
+            -0.6340676818812871,
+            250.0
+          ]
+        ]
+      },
+      "signature_at_216ff2a": {
+        "L_minus": 0.01,
+        "L_plus": "Infinity",
+        "approach_minus": "below",
+        "approach_plus": "n/a (infinite)",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [
+          {
+            "x": -1.701125369317134,
+            "theta": 0.019900987672415694,
+            "value": 0.009950493836207795,
+            "kind": "min"
+          }
+        ],
+        "critical_values": [
+          0.01,
+          0.009950493836207795
+        ]
+      }
+    },
+    {
+      "id": "prop42_25",
+      "case_label": "Prop 5.2 coupling (Pi = Pi0 = 1)",
+      "description": "sigma*^2 exact",
+      "sweep": "coupling",
+      "params": {
+        "Pi": 1.0,
+        "Pi0": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "R2": 0.00995049383620783,
+      "t8_3_expected_class": "two rays",
+      "observed_at_216ff2a": {
+        "class_name": "two rays",
+        "class_raw": [
+          1,
+          1,
+          0
+        ],
+        "components_log10": [
+          [
+            -250.0,
+            -1.701125369317134
+          ],
+          [
+            -1.701125369317134,
+            250.0
+          ]
+        ]
+      },
+      "expected_mathematical": {
+        "class_name": "two rays",
+        "class_raw": [
+          1,
+          1,
+          0
+        ],
+        "components_log10": [
+          [
+            -250.0,
+            -1.701125369317134
+          ],
+          [
+            -1.701125369317134,
+            250.0
+          ]
+        ]
+      },
+      "signature_at_216ff2a": {
+        "L_minus": 0.01,
+        "L_plus": "Infinity",
+        "approach_minus": "below",
+        "approach_plus": "n/a (infinite)",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [
+          {
+            "x": -1.701125369317134,
+            "theta": 0.019900987672415694,
+            "value": 0.009950493836207795,
+            "kind": "min"
+          }
+        ],
+        "critical_values": [
+          0.01,
+          0.009950493836207795
+        ]
+      }
+    },
+    {
+      "id": "prop42_26",
+      "case_label": "Prop 5.2 coupling (Pi = Pi0 = 1)",
+      "description": "F exact",
+      "sweep": "coupling",
+      "params": {
+        "Pi": 1.0,
+        "Pi0": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "R2": 0.01,
+      "t8_3_expected_class": "upper ray",
+      "observed_at_216ff2a": {
+        "class_name": "upper ray",
+        "class_raw": [
+          0,
+          1,
+          0
+        ],
+        "components_log10": [
+          [
+            -1.3979400086720344,
+            250.0
+          ]
+        ]
+      },
+      "expected_mathematical": {
+        "class_name": "upper ray",
+        "class_raw": [
+          0,
+          1,
+          0
+        ],
+        "components_log10": [
+          [
+            -1.3979400086720344,
+            250.0
+          ]
+        ]
+      },
+      "signature_at_216ff2a": {
+        "L_minus": 0.01,
+        "L_plus": "Infinity",
+        "approach_minus": "below",
+        "approach_plus": "n/a (infinite)",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [
+          {
+            "x": -1.701125369317134,
+            "theta": 0.019900987672415694,
+            "value": 0.009950493836207795,
+            "kind": "min"
+          }
+        ],
+        "critical_values": [
+          0.01,
+          0.009950493836207795
+        ]
+      }
+    },
+    {
+      "id": "prop42_27",
+      "case_label": "Prop 5.2 coupling (Pi = Pi0 = 1)",
+      "description": "F x(1-1e-6)",
+      "sweep": "coupling",
+      "params": {
+        "Pi": 1.0,
+        "Pi0": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "R2": 0.00999999,
+      "t8_3_expected_class": "two rays",
+      "observed_at_216ff2a": {
+        "class_name": "two rays",
+        "class_raw": [
+          1,
+          1,
+          0
+        ],
+        "components_log10": [
+          [
+            -250.0,
+            -5.698947853648519
+          ],
+          [
+            -1.397962159363054,
+            250.0
+          ]
+        ]
+      },
+      "expected_mathematical": {
+        "class_name": "two rays",
+        "class_raw": [
+          1,
+          1,
+          0
+        ],
+        "components_log10": [
+          [
+            -250.0,
+            -5.698947853648519
+          ],
+          [
+            -1.397962159363054,
+            250.0
+          ]
+        ]
+      },
+      "signature_at_216ff2a": {
+        "L_minus": 0.01,
+        "L_plus": "Infinity",
+        "approach_minus": "below",
+        "approach_plus": "n/a (infinite)",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [
+          {
+            "x": -1.701125369317134,
+            "theta": 0.019900987672415694,
+            "value": 0.009950493836207795,
+            "kind": "min"
+          }
+        ],
+        "critical_values": [
+          0.01,
+          0.009950493836207795
+        ]
+      }
+    }
+  ],
+  "all_six_sweeps": [
+    {
+      "id": "prior_Pi60_c1",
+      "sweep": "prior",
+      "params": {
+        "Pi": 60.0,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "samples": [
+        {
+          "theta": 0.001,
+          "f": 0.009166604168344875,
+          "df": -6.24966436183425e-05
+        },
+        {
+          "theta": 0.1,
+          "f": 0.009160433415858388,
+          "df": -6.216534772571408e-05
+        },
+        {
+          "theta": 1.0,
+          "f": 0.009105812220566318,
+          "df": -5.924100042583256e-05
+        },
+        {
+          "theta": 10.0,
+          "f": 0.00868131868131868,
+          "df": -3.695205893008091e-05
+        },
+        {
+          "theta": 1000.0,
+          "f": 0.00948955525606469,
+          "df": 4.319150452990025e-07
+        }
+      ],
+      "signature": {
+        "L_minus": 0.009166666666666667,
+        "L_plus": 0.01,
+        "approach_minus": "below",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [
+          {
+            "x": 1.8072777905187851,
+            "theta": 64.16198487095666,
+            "value": 0.008053994956985543,
+            "kind": "min"
+          }
+        ],
+        "critical_values": [
+          0.009166666666666667,
+          0.01,
+          0.008053994956985543
+        ]
+      },
+      "classifications": [
+        {
+          "R2": 0.004,
+          "observed_at_216ff2a": {
+            "class_name": "All",
+            "class_raw": "All",
+            "components_log10": [
+              [
+                -250.0,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "All",
+            "class_raw": "All",
+            "components_log10": [
+              [
+                -250.0,
+                250.0
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.008053994956985545,
+          "observed_at_216ff2a": {
+            "class_name": "two rays",
+            "class_raw": [
+              1,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                1.8072777905187851
+              ],
+              [
+                1.8072777905187851,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "two rays",
+            "class_raw": [
+              1,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                1.8072777905187851
+              ],
+              [
+                1.8072777905187851,
+                250.0
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.008610330811826106,
+          "observed_at_216ff2a": {
+            "class_name": "two rays",
+            "class_raw": [
+              1,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                1.0800284885046252
+              ],
+              [
+                2.3797296298442108,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "two rays",
+            "class_raw": [
+              1,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                1.0800284885046252
+              ],
+              [
+                2.3797296298442108,
+                250.0
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.009583333333333333,
+          "observed_at_216ff2a": {
+            "class_name": "upper ray",
+            "class_raw": [
+              0,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                3.102326869482074,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "upper ray",
+            "class_raw": [
+              0,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                3.102326869482074,
+                250.0
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.015,
+          "observed_at_216ff2a": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          },
+          "expected_mathematical": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "prior_Pi1_c1",
+      "sweep": "prior",
+      "params": {
+        "Pi": 1.0,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "samples": [
+        {
+          "theta": 0.001,
+          "f": 0.25462793578235865,
+          "df": -0.3716289024412073
+        },
+        {
+          "theta": 0.1,
+          "f": 0.22168831168831166,
+          "df": -0.29757688199246635
+        },
+        {
+          "theta": 1.0,
+          "f": 0.09000000000000001,
+          "df": -0.06833333333333333
+        },
+        {
+          "theta": 10.0,
+          "f": 0.012954545454545456,
+          "df": -0.0005905647382920111
+        },
+        {
+          "theta": 1000.0,
+          "f": 0.009990518463572354,
+          "df": 8.964605718205302e-09
+        }
+      ],
+      "signature": {
+        "L_minus": 0.255,
+        "L_plus": 0.01,
+        "approach_minus": "below",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [
+          {
+            "x": 1.9978122764637205,
+            "theta": 99.49752469181105,
+            "value": 0.009950493836207793,
+            "kind": "min"
+          }
+        ],
+        "critical_values": [
+          0.255,
+          0.01,
+          0.009950493836207793
+        ]
+      },
+      "classifications": [
+        {
+          "R2": 0.005,
+          "observed_at_216ff2a": {
+            "class_name": "All",
+            "class_raw": "All",
+            "components_log10": [
+              [
+                -250.0,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "All",
+            "class_raw": "All",
+            "components_log10": [
+              [
+                -250.0,
+                250.0
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.009975,
+          "observed_at_216ff2a": {
+            "class_name": "two rays",
+            "class_raw": [
+              1,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                1.7618274347001912
+              ],
+              [
+                2.530472950158874,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "two rays",
+            "class_raw": [
+              1,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                1.7618274347001912
+              ],
+              [
+                2.530472950158874,
+                250.0
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.1325,
+          "observed_at_216ff2a": {
+            "class_name": "lower ray",
+            "class_raw": [
+              1,
+              0,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                -0.25914631251540715
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "lower ray",
+            "class_raw": [
+              1,
+              0,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                -0.25914631251540715
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.3825,
+          "observed_at_216ff2a": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          },
+          "expected_mathematical": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "coupling_Pi1_Pi0_1",
+      "sweep": "coupling",
+      "params": {
+        "Pi": 1.0,
+        "Pi0": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "samples": [
+        {
+          "theta": 0.001,
+          "f": 0.00999512743628186,
+          "df": -0.00474519112257964
+        },
+        {
+          "theta": 0.1,
+          "f": 0.010714285714285713,
+          "df": 0.01870748299319728
+        },
+        {
+          "theta": 1.0,
+          "f": 0.09000000000000001,
+          "df": 0.13666666666666666
+        },
+        {
+          "theta": 10.0,
+          "f": 2.085,
+          "df": 0.24291666666666664
+        },
+        {
+          "theta": 1000.0,
+          "f": 249.50101796407185,
+          "df": 0.24999898406779256
+        }
+      ],
+      "signature": {
+        "L_minus": 0.01,
+        "L_plus": "Infinity",
+        "approach_minus": "below",
+        "approach_plus": "n/a (infinite)",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [
+          {
+            "x": -1.701125369317134,
+            "theta": 0.019900987672415694,
+            "value": 0.009950493836207795,
+            "kind": "min"
+          }
+        ],
+        "critical_values": [
+          0.01,
+          0.009950493836207795
+        ]
+      },
+      "classifications": [
+        {
+          "R2": 0.004975246918103915,
+          "observed_at_216ff2a": {
+            "class_name": "All",
+            "class_raw": "All",
+            "components_log10": [
+              [
+                -250.0,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "All",
+            "class_raw": "All",
+            "components_log10": [
+              [
+                -250.0,
+                250.0
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.009975246918103916,
+          "observed_at_216ff2a": {
+            "class_name": "two rays",
+            "class_raw": [
+              1,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                -2.2359401287980516
+              ],
+              [
+                -1.46734060550049,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "two rays",
+            "class_raw": [
+              1,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                -2.2359401287980516
+              ],
+              [
+                -1.46734060550049,
+                250.0
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.01,
+          "observed_at_216ff2a": {
+            "class_name": "upper ray",
+            "class_raw": [
+              0,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                -1.3979400086720344,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "upper ray",
+            "class_raw": [
+              0,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                -1.3979400086720344,
+                250.0
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.015,
+          "observed_at_216ff2a": {
+            "class_name": "upper ray",
+            "class_raw": [
+              0,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                -0.6340676818812871,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "upper ray",
+            "class_raw": [
+              0,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                -0.6340676818812871,
+                250.0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "coupling_Pi60_Pi0_10",
+      "sweep": "coupling",
+      "params": {
+        "Pi": 60.0,
+        "Pi0": 10.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "samples": [
+        {
+          "theta": 0.001,
+          "f": 0.009991442029281025,
+          "df": -0.00854452439194574
+        },
+        {
+          "theta": 0.1,
+          "f": 0.009266917293233083,
+          "df": -0.006188167787890781
+        },
+        {
+          "theta": 1.0,
+          "f": 0.00868131868131868,
+          "df": 0.0025866441251056636
+        },
+        {
+          "theta": 10.0,
+          "f": 0.06501066098081022,
+          "df": 0.006971326735193966
+        },
+        {
+          "theta": 1000.0,
+          "f": 7.134545173488073,
+          "df": 0.0071428358037884596
+        }
+      ],
+      "signature": {
+        "L_minus": 0.01,
+        "L_plus": "Infinity",
+        "approach_minus": "below",
+        "approach_plus": "n/a (infinite)",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [
+          {
+            "x": -0.24889060664803245,
+            "theta": 0.5637796469889881,
+            "value": 0.008053994956985543,
+            "kind": "min"
+          }
+        ],
+        "critical_values": [
+          0.01,
+          0.008053994956985543
+        ]
+      },
+      "classifications": [
+        {
+          "R2": 0.005,
+          "observed_at_216ff2a": {
+            "class_name": "All",
+            "class_raw": "All",
+            "components_log10": [
+              [
+                -250.0,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "All",
+            "class_raw": "All",
+            "components_log10": [
+              [
+                -250.0,
+                250.0
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.0085,
+          "observed_at_216ff2a": {
+            "class_name": "two rays",
+            "class_raw": [
+              1,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                -0.577064535659231
+              ],
+              [
+                -0.03376937997623571,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "two rays",
+            "class_raw": [
+              1,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                -0.577064535659231
+              ],
+              [
+                -0.03376937997623571,
+                250.0
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.01,
+          "observed_at_216ff2a": {
+            "class_name": "upper ray",
+            "class_raw": [
+              0,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                0.14612803567823815,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "upper ray",
+            "class_raw": [
+              0,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                0.14612803567823815,
+                250.0
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.02,
+          "observed_at_216ff2a": {
+            "class_name": "upper ray",
+            "class_raw": [
+              0,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                0.5179356750762516,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "upper ray",
+            "class_raw": [
+              0,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                0.5179356750762516,
+                250.0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tanh_Pi1_c1",
+      "sweep": "tanh",
+      "params": {
+        "Pi": 1.0,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "samples": [
+        {
+          "theta": 0.001,
+          "f": 0.255,
+          "df": -0.0
+        },
+        {
+          "theta": 0.1,
+          "f": 0.25499999846444055,
+          "df": -3.0711188804400344e-07
+        },
+        {
+          "theta": 1.0,
+          "f": 0.17030757520321868,
+          "df": -0.14096617635634057
+        },
+        {
+          "theta": 10.0,
+          "f": 0.013610339347363283,
+          "df": -0.0007748046135394915
+        },
+        {
+          "theta": 1000.0,
+          "f": 0.009990509493503332,
+          "df": 8.98151932000653e-09
+        }
+      ],
+      "signature": {
+        "L_minus": 0.255,
+        "L_plus": 0.01,
+        "approach_minus": "below",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [
+          {
+            "x": 2.002141030863595,
+            "theta": 100.49420777295241,
+            "value": 0.009950493836207793,
+            "kind": "min"
+          }
+        ],
+        "critical_values": [
+          0.255,
+          0.01,
+          0.009950493836207793
+        ]
+      },
+      "classifications": [
+        {
+          "R2": 0.005,
+          "observed_at_216ff2a": {
+            "class_name": "All",
+            "class_raw": "All",
+            "components_log10": [
+              [
+                -250.0,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "All",
+            "class_raw": "All",
+            "components_log10": [
+              [
+                -250.0,
+                250.0
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.00997,
+          "observed_at_216ff2a": {
+            "class_name": "two rays",
+            "class_raw": [
+              1,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                1.7891882381419513
+              ],
+              [
+                2.4326203198538345,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "two rays",
+            "class_raw": [
+              1,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                1.7891882381419513
+              ],
+              [
+                2.4326203198538345,
+                250.0
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.05,
+          "observed_at_216ff2a": {
+            "class_name": "lower ray",
+            "class_raw": [
+              1,
+              0,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                0.4547403042896383
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "lower ray",
+            "class_raw": [
+              1,
+              0,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                0.4547403042896383
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.3,
+          "observed_at_216ff2a": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          },
+          "expected_mathematical": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "tanh_Pi60_c1",
+      "sweep": "tanh",
+      "params": {
+        "Pi": 60.0,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "samples": [
+        {
+          "theta": 0.001,
+          "f": 0.009166666666666667,
+          "df": -0.0
+        },
+        {
+          "theta": 0.1,
+          "f": 0.009166666666666667,
+          "df": -0.0
+        },
+        {
+          "theta": 1.0,
+          "f": 0.009166666666666667,
+          "df": -6.9008832663498e-53
+        },
+        {
+          "theta": 10.0,
+          "f": 0.009166620585703202,
+          "df": -5.5296401140053205e-08
+        },
+        {
+          "theta": 1000.0,
+          "f": 0.009462838199316807,
+          "df": 4.77408169185173e-07
+        }
+      ],
+      "signature": {
+        "L_minus": 0.009166666666666667,
+        "L_plus": 0.01,
+        "approach_minus": "below",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [
+          {
+            "x": 2.056173862045957,
+            "theta": 113.80828057802044,
+            "value": 0.008053994956985543,
+            "kind": "min"
+          }
+        ],
+        "critical_values": [
+          0.009166666666666667,
+          0.01,
+          0.008053994956985543
+        ]
+      },
+      "classifications": [
+        {
+          "R2": 0.004,
+          "observed_at_216ff2a": {
+            "class_name": "All",
+            "class_raw": "All",
+            "components_log10": [
+              [
+                -250.0,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "All",
+            "class_raw": "All",
+            "components_log10": [
+              [
+                -250.0,
+                250.0
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.0085,
+          "observed_at_216ff2a": {
+            "class_name": "two rays",
+            "class_raw": [
+              1,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                1.7449222860001559
+              ],
+              [
+                2.4145322985652844,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "two rays",
+            "class_raw": [
+              1,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                1.7449222860001559
+              ],
+              [
+                2.4145322985652844,
+                250.0
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.0095,
+          "observed_at_216ff2a": {
+            "class_name": "upper ray",
+            "class_raw": [
+              0,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                3.0348598392627912,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "upper ray",
+            "class_raw": [
+              0,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                3.0348598392627912,
+                250.0
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.015,
+          "observed_at_216ff2a": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          },
+          "expected_mathematical": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "exp_Pi1_c1",
+      "sweep": "exp",
+      "params": {
+        "Pi": 1.0,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "samples": [
+        {
+          "theta": 0.001,
+          "f": 0.255,
+          "df": -0.0
+        },
+        {
+          "theta": 0.1,
+          "f": 0.25498308865756497,
+          "df": -0.0016911211030490247
+        },
+        {
+          "theta": 1.0,
+          "f": 0.12853719617222267,
+          "df": -0.11350752555326908
+        },
+        {
+          "theta": 10.0,
+          "f": 0.01326557238376172,
+          "df": -0.0006766436318577473
+        },
+        {
+          "theta": 1000.0,
+          "f": 0.00999051397990396,
+          "df": 8.973058719788887e-09
+        }
+      ],
+      "signature": {
+        "L_minus": 0.255,
+        "L_plus": 0.01,
+        "approach_minus": "below",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [
+          {
+            "x": 1.9999856304010015,
+            "theta": 99.996691332293,
+            "value": 0.009950493836207795,
+            "kind": "min"
+          }
+        ],
+        "critical_values": [
+          0.255,
+          0.01,
+          0.009950493836207795
+        ]
+      },
+      "classifications": [
+        {
+          "R2": 0.005,
+          "observed_at_216ff2a": {
+            "class_name": "All",
+            "class_raw": "All",
+            "components_log10": [
+              [
+                -250.0,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "All",
+            "class_raw": "All",
+            "components_log10": [
+              [
+                -250.0,
+                250.0
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.00997,
+          "observed_at_216ff2a": {
+            "class_name": "two rays",
+            "class_raw": [
+              1,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                1.7856743426871773
+              ],
+              [
+                2.4318191356927983,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "two rays",
+            "class_raw": [
+              1,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                1.7856743426871773
+              ],
+              [
+                2.4318191356927983,
+                250.0
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.05,
+          "observed_at_216ff2a": {
+            "class_name": "lower ray",
+            "class_raw": [
+              1,
+              0,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                0.3858154859503134
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "lower ray",
+            "class_raw": [
+              1,
+              0,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                0.3858154859503134
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.3,
+          "observed_at_216ff2a": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          },
+          "expected_mathematical": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "exp_Pi60_c1",
+      "sweep": "exp",
+      "params": {
+        "Pi": 60.0,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "samples": [
+        {
+          "theta": 0.001,
+          "f": 0.009166666666666667,
+          "df": -0.0
+        },
+        {
+          "theta": 0.1,
+          "f": 0.009166666666666667,
+          "df": -5.9633922442596985e-260
+        },
+        {
+          "theta": 1.0,
+          "f": 0.009166666666666667,
+          "df": -1.970214921606717e-27
+        },
+        {
+          "theta": 10.0,
+          "f": 0.009157385443963485,
+          "df": -5.560264349705794e-06
+        },
+        {
+          "theta": 1000.0,
+          "f": 0.00947639890285597,
+          "df": 4.5417877396340225e-07
+        }
+      ],
+      "signature": {
+        "L_minus": 0.009166666666666667,
+        "L_plus": 0.01,
+        "approach_minus": "below",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [
+          {
+            "x": 1.9584914241128035,
+            "theta": 90.88483521235324,
+            "value": 0.008053994956985543,
+            "kind": "min"
+          }
+        ],
+        "critical_values": [
+          0.009166666666666667,
+          0.01,
+          0.008053994956985543
+        ]
+      },
+      "classifications": [
+        {
+          "R2": 0.004,
+          "observed_at_216ff2a": {
+            "class_name": "All",
+            "class_raw": "All",
+            "components_log10": [
+              [
+                -250.0,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "All",
+            "class_raw": "All",
+            "components_log10": [
+              [
+                -250.0,
+                250.0
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.0085,
+          "observed_at_216ff2a": {
+            "class_name": "two rays",
+            "class_raw": [
+              1,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                1.580834744090284
+              ],
+              [
+                2.367456515914125,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "two rays",
+            "class_raw": [
+              1,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                1.580834744090284
+              ],
+              [
+                2.367456515914125,
+                250.0
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.0095,
+          "observed_at_216ff2a": {
+            "class_name": "upper ray",
+            "class_raw": [
+              0,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                3.0230053406615953,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "upper ray",
+            "class_raw": [
+              0,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                3.0230053406615953,
+                250.0
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.015,
+          "observed_at_216ff2a": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          },
+          "expected_mathematical": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "hill_Pi1_c1",
+      "sweep": "hill",
+      "params": {
+        "Pi": 1.0,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "samples": [
+        {
+          "theta": 0.001,
+          "f": 0.25499962750043625,
+          "df": -0.000744998255002809
+        },
+        {
+          "theta": 0.1,
+          "f": 0.25131816166691295,
+          "df": -0.07278270511147994
+        },
+        {
+          "theta": 1.0,
+          "f": 0.09000000000000001,
+          "df": -0.13666666666666666
+        },
+        {
+          "theta": 10.0,
+          "f": 0.00995049504950495,
+          "df": 9.610745582420938e-08
+        },
+        {
+          "theta": 1000.0,
+          "f": 0.00999999000052,
+          "df": 1.999792000923997e-11
+        }
+      ],
+      "signature": {
+        "L_minus": 0.255,
+        "L_plus": 0.01,
+        "approach_minus": "below",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [
+          {
+            "x": 0.9989061382318588,
+            "theta": 9.974844594870158,
+            "value": 0.009950493836207795,
+            "kind": "min"
+          }
+        ],
+        "critical_values": [
+          0.255,
+          0.01,
+          0.009950493836207795
+        ]
+      },
+      "classifications": [
+        {
+          "R2": 0.005,
+          "observed_at_216ff2a": {
+            "class_name": "All",
+            "class_raw": "All",
+            "components_log10": [
+              [
+                -250.0,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "All",
+            "class_raw": "All",
+            "components_log10": [
+              [
+                -250.0,
+                250.0
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.00997,
+          "observed_at_216ff2a": {
+            "class_name": "two rays",
+            "class_raw": [
+              1,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                0.8910562595917458
+              ],
+              [
+                1.215507740892966,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "two rays",
+            "class_raw": [
+              1,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                0.8910562595917458
+              ],
+              [
+                1.215507740892966,
+                250.0
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.05,
+          "observed_at_216ff2a": {
+            "class_name": "lower ray",
+            "class_raw": [
+              1,
+              0,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                0.1467201342934864
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "lower ray",
+            "class_raw": [
+              1,
+              0,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                0.1467201342934864
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.3,
+          "observed_at_216ff2a": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          },
+          "expected_mathematical": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "hill_Pi60_c1",
+      "sweep": "hill",
+      "params": {
+        "Pi": 60.0,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "samples": [
+        {
+          "theta": 0.001,
+          "f": 0.009166666665625,
+          "df": -2.0833333314686218e-09
+        },
+        {
+          "theta": 0.1,
+          "f": 0.00916665625004662,
+          "df": -2.083314686306423e-07
+        },
+        {
+          "theta": 1.0,
+          "f": 0.009165625466023977,
+          "df": -2.0814695453480978e-06
+        },
+        {
+          "theta": 10.0,
+          "f": 0.00906701221769715,
+          "df": -1.9057485668025657e-05
+        },
+        {
+          "theta": 1000.0,
+          "f": 0.009964364190423609,
+          "df": 7.05492116708019e-08
+        }
+      ],
+      "signature": {
+        "L_minus": 0.009166666666666667,
+        "L_plus": 0.01,
+        "approach_minus": "below",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [
+          {
+            "x": 1.7927145204512143,
+            "theta": 62.046104569565024,
+            "value": 0.008053994956985543,
+            "kind": "min"
+          }
+        ],
+        "critical_values": [
+          0.009166666666666667,
+          0.01,
+          0.008053994956985543
+        ]
+      },
+      "classifications": [
+        {
+          "R2": 0.004,
+          "observed_at_216ff2a": {
+            "class_name": "All",
+            "class_raw": "All",
+            "components_log10": [
+              [
+                -250.0,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "All",
+            "class_raw": "All",
+            "components_log10": [
+              [
+                -250.0,
+                250.0
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.0085,
+          "observed_at_216ff2a": {
+            "class_name": "two rays",
+            "class_raw": [
+              1,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                1.4864741203345015
+              ],
+              [
+                2.044252119209095,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "two rays",
+            "class_raw": [
+              1,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                1.4864741203345015
+              ],
+              [
+                2.044252119209095,
+                250.0
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.0095,
+          "observed_at_216ff2a": {
+            "class_name": "upper ray",
+            "class_raw": [
+              0,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                2.3943706809210887,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "upper ray",
+            "class_raw": [
+              0,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                2.3943706809210887,
+                250.0
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.015,
+          "observed_at_216ff2a": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          },
+          "expected_mathematical": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "precision_Pi0_1_c1",
+      "sweep": "precision",
+      "params": {
+        "Pi0": 1.0,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "samples": [
+        {
+          "theta": 0.001,
+          "f": 0.010488523452595308,
+          "df": 0.4870503503965133
+        },
+        {
+          "theta": 0.1,
+          "f": 0.04704545454545455,
+          "df": 0.2742768595041323
+        },
+        {
+          "theta": 1.0,
+          "f": 0.09000000000000001,
+          "df": -0.015
+        },
+        {
+          "theta": 10.0,
+          "f": 0.02688311688311688,
+          "df": -0.0018873334457750043
+        },
+        {
+          "theta": 1000.0,
+          "f": 0.005252124187656422,
+          "df": -2.5174881250116975e-07
+        }
+      ],
+      "signature": {
+        "L_minus": 0.01,
+        "L_plus": 0.005,
+        "approach_minus": "above",
+        "approach_plus": "above",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [
+          {
+            "x": -0.1632358555804892,
+            "theta": 0.6866954098747663,
+            "value": 0.09287527205297114,
+            "kind": "max"
+          }
+        ],
+        "critical_values": [
+          0.01,
+          0.005,
+          0.09287527205297114
+        ]
+      },
+      "classifications": [
+        {
+          "R2": 0.005,
+          "observed_at_216ff2a": {
+            "class_name": "All",
+            "class_raw": "All",
+            "components_log10": [
+              [
+                -250.0,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "All",
+            "class_raw": "All",
+            "components_log10": [
+              [
+                -250.0,
+                250.0
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.01,
+          "observed_at_216ff2a": {
+            "class_name": "lower ray",
+            "class_raw": [
+              1,
+              0,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                1.6901960800285136
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "lower ray",
+            "class_raw": [
+              1,
+              0,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                1.6901960800285136
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.03,
+          "observed_at_216ff2a": {
+            "class_name": "window",
+            "class_raw": [
+              0,
+              0,
+              1
+            ],
+            "components_log10": [
+              [
+                -1.3300703655545287,
+                0.9321303568824924
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "window",
+            "class_raw": [
+              0,
+              0,
+              1
+            ],
+            "components_log10": [
+              [
+                -1.3300703655545287,
+                0.9321303568824924
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.15,
+          "observed_at_216ff2a": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          },
+          "expected_mathematical": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "precision_Pi0_10_c1",
+      "sweep": "precision",
+      "params": {
+        "Pi0": 10.0,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "samples": [
+        {
+          "theta": 0.001,
+          "f": 0.010003998700309932,
+          "df": 0.00399740092973207
+        },
+        {
+          "theta": 0.1,
+          "f": 0.010387303436225976,
+          "df": 0.003749038784107265
+        },
+        {
+          "theta": 1.0,
+          "f": 0.012954545454545456,
+          "df": 0.002117768595041323
+        },
+        {
+          "theta": 10.0,
+          "f": 0.015,
+          "df": -0.00025
+        },
+        {
+          "theta": 1000.0,
+          "f": 0.00527116890793557,
+          "df": -2.673812615045297e-07
+        }
+      ],
+      "signature": {
+        "L_minus": 0.01,
+        "L_plus": 0.005,
+        "approach_minus": "above",
+        "approach_plus": "above",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [
+          {
+            "x": 0.7151067952579411,
+            "theta": 5.189276302272157,
+            "value": 0.015835921350012615,
+            "kind": "max"
+          }
+        ],
+        "critical_values": [
+          0.01,
+          0.005,
+          0.015835921350012615
+        ]
+      },
+      "classifications": [
+        {
+          "R2": 0.005,
+          "observed_at_216ff2a": {
+            "class_name": "All",
+            "class_raw": "All",
+            "components_log10": [
+              [
+                -250.0,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "All",
+            "class_raw": "All",
+            "components_log10": [
+              [
+                -250.0,
+                250.0
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.01,
+          "observed_at_216ff2a": {
+            "class_name": "lower ray",
+            "class_raw": [
+              1,
+              0,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                1.6020599913279625
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "lower ray",
+            "class_raw": [
+              1,
+              0,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                1.6020599913279625
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.015,
+          "observed_at_216ff2a": {
+            "class_name": "window",
+            "class_raw": [
+              0,
+              0,
+              1
+            ],
+            "components_log10": [
+              [
+                0.397940008672038,
+                1.0000000000000004
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "window",
+            "class_raw": [
+              0,
+              0,
+              1
+            ],
+            "components_log10": [
+              [
+                0.397940008672038,
+                1.0000000000000004
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.05,
+          "observed_at_216ff2a": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          },
+          "expected_mathematical": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "prior_nondefault_lam2_sig0p04",
+      "sweep": "prior",
+      "params": {
+        "Pi": 25.0,
+        "c": 1.5,
+        "lam": 2.0,
+        "sig": 0.04
+      },
+      "samples": [
+        {
+          "theta": 0.001,
+          "f": 0.024285102075380312,
+          "df": -0.0006121757716023529
+        },
+        {
+          "theta": 0.1,
+          "f": 0.02422483384591622,
+          "df": -0.0006053798885878818
+        },
+        {
+          "theta": 1.0,
+          "f": 0.023706489041684573,
+          "df": -0.0005476872365270162
+        },
+        {
+          "theta": 10.0,
+          "f": 0.020498338870431898,
+          "df": -0.00022284522245891327
+        },
+        {
+          "theta": 1000.0,
+          "f": 0.019653863005695927,
+          "df": 3.188044113605886e-07
+        }
+      ],
+      "signature": {
+        "L_minus": 0.024285714285714282,
+        "L_plus": 0.02,
+        "approach_minus": "below",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [
+          {
+            "x": 1.7666205201837135,
+            "theta": 58.4279326771845,
+            "value": 0.017979589711327123,
+            "kind": "min"
+          }
+        ],
+        "critical_values": [
+          0.024285714285714282,
+          0.02,
+          0.017979589711327123
+        ]
+      },
+      "classifications": [
+        {
+          "R2": 0.01,
+          "observed_at_216ff2a": {
+            "class_name": "All",
+            "class_raw": "All",
+            "components_log10": [
+              [
+                -250.0,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "All",
+            "class_raw": "All",
+            "components_log10": [
+              [
+                -250.0,
+                250.0
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.018,
+          "observed_at_216ff2a": {
+            "class_name": "two rays",
+            "class_raw": [
+              1,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                1.698970004336024
+              ],
+              [
+                1.8372727025022952,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "two rays",
+            "class_raw": [
+              1,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                1.698970004336024
+              ],
+              [
+                1.8372727025022952,
+                250.0
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.022,
+          "observed_at_216ff2a": {
+            "class_name": "lower ray",
+            "class_raw": [
+              1,
+              0,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                0.6802053405078137
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "lower ray",
+            "class_raw": [
+              1,
+              0,
+              0
+            ],
+            "components_log10": [
+              [
+                -250.0,
+                0.6802053405078137
+              ]
+            ]
+          }
+        },
+        {
+          "R2": 0.05,
+          "observed_at_216ff2a": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          },
+          "expected_mathematical": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          }
+        }
+      ]
+    }
+  ],
+  "regression_cases": [
+    {
+      "id": "reg_pi1e80_hill",
+      "category": "pi_1e80_dir_zero_bug",
+      "curve_type": "builtin_sweep",
+      "sweep": "hill",
+      "params": {
+        "Pi": 1e+80,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "notes": "At Pi=1e80 the transition sits near log10(theta)=80, outside the default [-60, 60] scan grid. At commit 216ff2a, dir==0 swaps (lo_v, hi_v) in classify() and falsely reports Empty for R2 in (0.005, 0.010); the true class is upper ray.",
+      "observed_signature_at_216ff2a": {
+        "L_minus": 0.005,
+        "L_plus": 0.01,
+        "approach_minus": "below",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [],
+        "critical_values": [
+          0.005,
+          0.01
+        ]
+      },
+      "expected_mathematical_signature": {
+        "L_minus": 0.005,
+        "L_plus": 0.01,
+        "approach_minus": "above",
+        "approach_plus": "below",
+        "turns": [],
+        "critical_values": [
+          0.005,
+          0.01
+        ]
+      },
+      "classifications": [
+        {
+          "R2": 0.004,
+          "observed_at_216ff2a": {
+            "class_name": "All",
+            "class_raw": "All",
+            "components_log10": [
+              [
+                -250.0,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "All",
+            "class_raw": "All",
+            "components_log10": [
+              [
+                -250.0,
+                250.0
+              ]
+            ]
+          },
+          "diverges_at_216ff2a": false
+        },
+        {
+          "R2": 0.006,
+          "observed_at_216ff2a": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          },
+          "expected_mathematical": {
+            "class_name": "upper ray",
+            "class_raw": [
+              0,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                79.84948500216801,
+                250.0
+              ]
+            ]
+          },
+          "diverges_at_216ff2a": true
+        },
+        {
+          "R2": 0.008,
+          "observed_at_216ff2a": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          },
+          "expected_mathematical": {
+            "class_name": "upper ray",
+            "class_raw": [
+              0,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                80.23856062735983,
+                250.0
+              ]
+            ]
+          },
+          "diverges_at_216ff2a": true
+        },
+        {
+          "R2": 0.012,
+          "observed_at_216ff2a": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          },
+          "expected_mathematical": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          },
+          "diverges_at_216ff2a": false
+        }
+      ]
+    },
+    {
+      "id": "reg_pi1e80_tanh",
+      "category": "pi_1e80_dir_zero_bug",
+      "curve_type": "builtin_sweep",
+      "sweep": "tanh",
+      "params": {
+        "Pi": 1e+80,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "notes": "At Pi=1e80 the transition sits near log10(theta)=80, outside the default [-60, 60] scan grid. At commit 216ff2a, dir==0 swaps (lo_v, hi_v) in classify() and falsely reports Empty for R2 in (0.005, 0.010); the true class is upper ray.",
+      "observed_signature_at_216ff2a": {
+        "L_minus": 0.005,
+        "L_plus": 0.01,
+        "approach_minus": "below",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [],
+        "critical_values": [
+          0.005,
+          0.01
+        ]
+      },
+      "expected_mathematical_signature": {
+        "L_minus": 0.005,
+        "L_plus": 0.01,
+        "approach_minus": "above",
+        "approach_plus": "below",
+        "turns": [],
+        "critical_values": [
+          0.005,
+          0.01
+        ]
+      },
+      "classifications": [
+        {
+          "R2": 0.004,
+          "observed_at_216ff2a": {
+            "class_name": "All",
+            "class_raw": "All",
+            "components_log10": [
+              [
+                -250.0,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "All",
+            "class_raw": "All",
+            "components_log10": [
+              [
+                -250.0,
+                250.0
+              ]
+            ]
+          },
+          "diverges_at_216ff2a": false
+        },
+        {
+          "R2": 0.006,
+          "observed_at_216ff2a": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          },
+          "expected_mathematical": {
+            "class_name": "upper ray",
+            "class_raw": [
+              0,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                80.09435576817286,
+                250.0
+              ]
+            ]
+          },
+          "diverges_at_216ff2a": true
+        },
+        {
+          "R2": 0.008,
+          "observed_at_216ff2a": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          },
+          "expected_mathematical": {
+            "class_name": "upper ray",
+            "class_raw": [
+              0,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                80.59275732167507,
+                250.0
+              ]
+            ]
+          },
+          "diverges_at_216ff2a": true
+        },
+        {
+          "R2": 0.012,
+          "observed_at_216ff2a": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          },
+          "expected_mathematical": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          },
+          "diverges_at_216ff2a": false
+        }
+      ]
+    },
+    {
+      "id": "reg_pi1e80_exp",
+      "category": "pi_1e80_dir_zero_bug",
+      "curve_type": "builtin_sweep",
+      "sweep": "exp",
+      "params": {
+        "Pi": 1e+80,
+        "c": 1.0,
+        "lam": 1.0,
+        "sig": 0.01
+      },
+      "notes": "At Pi=1e80 the transition sits near log10(theta)=80, outside the default [-60, 60] scan grid. At commit 216ff2a, dir==0 swaps (lo_v, hi_v) in classify() and falsely reports Empty for R2 in (0.005, 0.010); the true class is upper ray.",
+      "observed_signature_at_216ff2a": {
+        "L_minus": 0.005,
+        "L_plus": 0.01,
+        "approach_minus": "below",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [],
+        "critical_values": [
+          0.005,
+          0.01
+        ]
+      },
+      "expected_mathematical_signature": {
+        "L_minus": 0.005,
+        "L_plus": 0.01,
+        "approach_minus": "above",
+        "approach_plus": "below",
+        "turns": [],
+        "critical_values": [
+          0.005,
+          0.01
+        ]
+      },
+      "classifications": [
+        {
+          "R2": 0.004,
+          "observed_at_216ff2a": {
+            "class_name": "All",
+            "class_raw": "All",
+            "components_log10": [
+              [
+                -250.0,
+                250.0
+              ]
+            ]
+          },
+          "expected_mathematical": {
+            "class_name": "All",
+            "class_raw": "All",
+            "components_log10": [
+              [
+                -250.0,
+                250.0
+              ]
+            ]
+          },
+          "diverges_at_216ff2a": false
+        },
+        {
+          "R2": 0.006,
+          "observed_at_216ff2a": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          },
+          "expected_mathematical": {
+            "class_name": "upper ray",
+            "class_raw": [
+              0,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                79.95915554743108,
+                250.0
+              ]
+            ]
+          },
+          "diverges_at_216ff2a": true
+        },
+        {
+          "R2": 0.008,
+          "observed_at_216ff2a": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          },
+          "expected_mathematical": {
+            "class_name": "upper ray",
+            "class_raw": [
+              0,
+              1,
+              0
+            ],
+            "components_log10": [
+              [
+                80.54108720129305,
+                250.0
+              ]
+            ]
+          },
+          "diverges_at_216ff2a": true
+        },
+        {
+          "R2": 0.012,
+          "observed_at_216ff2a": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          },
+          "expected_mathematical": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          },
+          "diverges_at_216ff2a": false
+        }
+      ]
+    },
+    {
+      "id": "reg_narrow_window_witness",
+      "category": "ppd40_narrow_window_blind_spot",
+      "curve_type": "custom_witness",
+      "formula_x": "0.005 + 0.005/(1 + exp(-0.5*x)) + 0.02*exp(-((x - 0.0125)/0.003)^2), x = log10(theta)",
+      "params": {
+        "base": 0.005,
+        "sigmoid_amp": 0.005,
+        "sigmoid_rate": 0.5,
+        "bump_amp": 0.02,
+        "bump_center_x": 0.0125,
+        "bump_width_x": 0.003
+      },
+      "notes": "Bump peak (~0.02751 at x=0.0125, width 0.003 dex) sits midway between PPD=40 grid nodes x=0.000 and x=0.025 where df > 0 at both nodes. Commit 216ff2a finds turns=[] and falsely classifies R2=0.015 as Empty; the true class is window.",
+      "observed_signature_at_216ff2a": {
+        "L_minus": 0.005,
+        "L_plus": 0.01,
+        "approach_minus": "above",
+        "approach_plus": "below",
+        "limit_check": [
+          true,
+          true
+        ],
+        "turns": [],
+        "critical_values": [
+          0.005,
+          0.01
+        ]
+      },
+      "expected_mathematical_signature": {
+        "L_minus": 0.005,
+        "L_plus": 0.01,
+        "approach_minus": "above",
+        "approach_plus": "below",
+        "turns": [
+          {
+            "x": 0.012500140623626994,
+            "theta": 1.0292008604474179,
+            "value": 0.02750781251851324,
+            "kind": "max"
+          },
+          {
+            "x": 0.022528660579550018,
+            "theta": 1.0532431919599894,
+            "value": 0.007514360701310121,
+            "kind": "min"
+          }
+        ],
+        "critical_values": [
+          0.005,
+          0.01,
+          0.02750781251851324,
+          0.007514360701310121
+        ]
+      },
+      "classifications": [
+        {
+          "R2": 0.015,
+          "observed_at_216ff2a": {
+            "class_name": "Empty",
+            "class_raw": [
+              0,
+              0,
+              0
+            ],
+            "components_log10": []
+          },
+          "expected_mathematical": {
+            "class_name": "window",
+            "class_raw": [
+              0,
+              0,
+              1
+            ],
+            "components_log10": [
+              [
+                0.00952769250055847,
+                0.015473058274071905
+              ]
+            ]
+          },
+          "diverges_at_216ff2a": true
+        }
+      ]
+    }
+  ],
+  "mc_reference_anchors": {
+    "mo_sinopoli2008": {
+      "A": [
+        [
+          2.0,
+          0.0
+        ],
+        [
+          0.0,
+          -2.0
+        ]
+      ],
+      "C_counterexample": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "C_control": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "Q": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "R": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "SIGMA0": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "published": {
+        "pc_counterexample": 0.9375,
+        "pc_naive": 0.75,
+        "pc_control": 0.75
+      },
+      "default_probe": {
+        "T": 1200,
+        "ntraj": 2000,
+        "seed": 7,
+        "cap": 1000000.0
+      },
+      "mare_exact": {
+        "counterexample": {
+          "0.7": {
+            "converged": false,
+            "exceeded_cap": true,
+            "trace": null,
+            "iterations": 37
+          },
+          "0.75": {
+            "converged": false,
+            "exceeded_cap": true,
+            "trace": null,
+            "iterations": 41
+          },
+          "0.8": {
+            "converged": false,
+            "exceeded_cap": true,
+            "trace": null,
+            "iterations": 49
+          },
+          "0.85": {
+            "converged": false,
+            "exceeded_cap": true,
+            "trace": null,
+            "iterations": 64
+          },
+          "0.9": {
+            "converged": false,
+            "exceeded_cap": true,
+            "trace": null,
+            "iterations": 115
+          },
+          "0.9375": {
+            "converged": false,
+            "exceeded_cap": false,
+            "trace": null,
+            "iterations": 20000
+          },
+          "0.96": {
+            "converged": true,
+            "exceeded_cap": false,
+            "trace": 30.309478468535662,
+            "iterations": 108
+          },
+          "0.99": {
+            "converged": true,
+            "exceeded_cap": false,
+            "trace": 12.94702073613674,
+            "iterations": 29
+          }
+        },
+        "control": {
+          "0.7": {
+            "converged": false,
+            "exceeded_cap": true,
+            "trace": null,
+            "iterations": 145
+          },
+          "0.75": {
+            "converged": false,
+            "exceeded_cap": false,
+            "trace": null,
+            "iterations": 20000
+          },
+          "0.8": {
+            "converged": true,
+            "exceeded_cap": false,
+            "trace": 40.493901530535084,
+            "iterations": 113
+          },
+          "0.85": {
+            "converged": true,
+            "exceeded_cap": false,
+            "trace": 20.488088481418195,
+            "iterations": 54
+          },
+          "0.9": {
+            "converged": true,
+            "exceeded_cap": false,
+            "trace": 13.815870196454103,
+            "iterations": 34
+          },
+          "0.9375": {
+            "converged": true,
+            "exceeded_cap": false,
+            "trace": 11.145198591360263,
+            "iterations": 25
+          },
+          "0.96": {
+            "converged": true,
+            "exceeded_cap": false,
+            "trace": 9.999999999983983,
+            "iterations": 21
+          },
+          "0.99": {
+            "converged": true,
+            "exceeded_cap": false,
+            "trace": 8.806470302341069,
+            "iterations": 16
+          }
+        }
+      },
+      "statistical_contracts": {
+        "contrast_p0p85_ratio_min": 10.0,
+        "settled_p0p99_counterexample_mare_upper_bound": 12.94702073613674,
+        "settled_p0p99_control_mare_upper_bound": 8.806470302341069
+      }
+    },
+    "censi2009": {
+      "a": 2.0,
+      "q": 1.0,
+      "r": 1.0,
+      "published": {
+        "gamma_c_formula": "1 - 1/a^2",
+        "gamma_c_abs_formula": "1 - 1/|a|",
+        "a_instance": 2.0,
+        "gamma_c_at_2": 0.75,
+        "gamma_c_abs_at_2": 0.5
+      },
+      "default_mc": {
+        "T": 8000,
+        "ntraj": 4000,
+        "seed": 20241205
+      },
+      "mare_exact": {
+        "0.6": {
+          "converged": false,
+          "exceeded_cap": true,
+          "value": null,
+          "iterations": 57
+        },
+        "0.75": {
+          "converged": false,
+          "exceeded_cap": false,
+          "value": null,
+          "iterations": 50000
+        },
+        "0.8": {
+          "converged": true,
+          "exceeded_cap": false,
+          "value": 20.246950765878424,
+          "iterations": 124
+        },
+        "0.9": {
+          "converged": true,
+          "exceeded_cap": false,
+          "value": 6.907935098248782,
+          "iterations": 37
+        }
+      },
+      "statistical_contracts": {
+        "gamma_0p6_mean_abs_late_band": [
+          1.8,
+          3.5
+        ],
+        "gamma_0p6_vs_0p9_sq_ratio_min": 50.0,
+        "gamma_0p6_vs_0p9_P_end_ratio_min": 20.0
+      }
+    }
+  }
+}
