@@ -24,7 +24,7 @@ patch) is NOT in this repository: the showcase panel, demo page,
 and .wasm were not accepted, pending John Holder's separate go.
 
 1. Exact primitive evaluations (``sigma2``, ``dsigma2_dG``, ``g_star``).
-2. All 27 Proposition 4.2 / 5.2 rows from ``examples/prop42_reproduction.py``
+2. All 27 Proposition 4.3 / 4.5 rows from ``examples/prop42_reproduction.py``
    (``t8_3.json``).
 3. Representative sweeps across all 6 built-in gain families (``prior``,
    ``coupling``, ``tanh``, ``exp``, ``hill``, ``precision``), including
