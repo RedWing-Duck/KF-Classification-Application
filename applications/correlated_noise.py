@@ -29,15 +29,18 @@ P is strictly decreasing in tau (Theorem 6.6), so at any tolerance the
 failure set is a single lower ray: failure only near the white-noise
 limit, then safe for good. No window is possible.
 
-Worked values recorded in the thesis, used as the test oracle:
+Worked values used as the test oracle:
   6.2, lam = Sig = v = 1, R2 = 0.40: Pmax = 0.50 at tau = 1,
       window (tau_-, tau_+) ~= (0.146, 6.85), tau_- * tau_+ = 1.
+      (These are the Stage 6 / Task 10 verification record's values
+      for Proposition 6.10, not values printed in the thesis: the
+      thesis's own section 6.2 / Figure B.7 worked example uses
+      lam = 1, Sig = 0.01, v = 0.05, with Pmax = 0.008333.)
   6.1, lam = 1, Sig = 0.01, Pi = 1: P(1) = 0.0098039, P(10) = 0.0067813;
       at R2 = 0.0075 the failure set is the lower ray (0, tau*_R).
 """
 
 import numpy as np
-from scipy.optimize import brentq
 
 
 def p_matched_variance(tau, lam=1.0, Sig=1.0, v=1.0):
@@ -52,7 +55,10 @@ def p_matched_variance(tau, lam=1.0, Sig=1.0, v=1.0):
 def p_matched_power(tau, lam=1.0, Sig=0.01, Pi=1.0):
     """Optimal stationary error at matched zero-frequency power (6.1)."""
     tau = np.asarray(tau, dtype=float)
-    nu = 2.0 * Sig * Pi / lam ** 2
+    # Factored as (Sig/lam) * (Pi/lam): the direct 2*Sig*Pi/lam**2
+    # raises OverflowError at lam = 1e200 even when nu itself is
+    # order 1 (thesis-alignment audit 2026-12-09, section 3).
+    nu = 2.0 * (Sig / lam) * (Pi / lam)
     t = lam * tau
     F = Sig / lam
     # Overflow-safe root (finding 4 of the 2026-12-09 review): the
@@ -81,7 +87,14 @@ def window_matched_variance(R2, lam=1.0, Sig=1.0, v=1.0):
     the product of the roots, tau_- * tau_+ = 1 / lam^2. A bracketed
     search over any fixed tau range misses extreme tolerances -- at
     R2 = 1e-7 the edges sit near 2.5e-15 and 4.0e14.
+
+    Raises ``ValueError`` for ``R2 <= 0``: the thesis's hypothesis
+    H1 requires a positive tolerance.  (Before 2026-12-09 this
+    returned a bogus window at R2 = -1 and raised ZeroDivisionError
+    at R2 = 0; thesis-alignment audit, section 3.)
     """
+    if R2 <= 0:
+        raise ValueError(f"tolerance R2 must be positive, got {R2!r}")
     pmax = Sig * v / (Sig + lam * v)
     if R2 >= pmax:
         return None
@@ -110,36 +123,38 @@ def lower_ray_edge_matched_power(R2, lam=1.0, Sig=0.01, Pi=1.0):
     re-run: at lam = 1e12, Sig = 1e10, Pi = 1e12 the true P(0+) is
     9.950494e-3 but P(1e-12) is already 9.803922e-3, below
     R2 = 0.0099).
+
+    The crossing itself is the exact closed form of thesis
+    Proposition 6.7, in the factored normal-form variables
+    ``r = R2 / F`` and ``r_star = 2 / (1 + sqrt(1 + nu))``
+    (= P(0+) / F):
+
+        tau*_R = (r_star - r) * (nu*r + 2*(1 + sqrt(1 + nu)))
+                 / (lam * nu * r * ((2 - r)
+                    + 2*sqrt((1 - r) * (1 + 1/nu)))).
+
+    This replaces the bracketed log-space brentq solve used until
+    2026-12-09: the factored form has no bracket to miss, no
+    cancellation, and no overflow — at lam = 1e200 the brentq path
+    raised OverflowError in the ``lam ** 2`` of ``nu`` while the
+    closed form returns 1.7199009876724153e-199 for the standard
+    witness (thesis-alignment audit 2026-12-09, section 3.1, where
+    the form is verified against a 60-digit oracle).  ``nu`` is
+    factored as ``2 * (Sig/lam) * (Pi/lam)`` for the same reason.
+
+    Raises ``ValueError`` for ``R2 <= 0`` (thesis hypothesis H1);
+    returns None when ``R2 >= P(0+)``.
     """
+    if R2 <= 0:
+        raise ValueError(f"tolerance R2 must be positive, got {R2!r}")
     F = Sig / lam
-    nu = 2.0 * Sig * Pi / lam ** 2
+    nu = 2.0 * (Sig / lam) * (Pi / lam)
     p_start = F * 2.0 / (1.0 + np.sqrt(1.0 + nu))
     if R2 >= p_start:
         return None
-    f = lambda tau: float(p_matched_power(tau, lam, Sig, Pi)) - R2
-    # Lower bracket end.  In the dimensionless coordinate t = lam*tau
-    # the curve depends only on (F, nu), so the edge tau* scales like
-    # 1/lam at fixed (F, nu, R2/F); tau_lo = 1e-12/lam keeps the
-    # bracket end at the same dimensionless point (t = 1e-12) that the
-    # old fixed 1e-12 probe used at lam = 1, and is safely below the
-    # true edge in both verified reproducers (edges ~4.2e-13 at
-    # lam = 1e12 and ~1.72e-13 at lam = 1e14, i.e. t ~ 0.42 and
-    # t ~ 17).  The shrink loop covers tolerances within a whisker of
-    # P(0+), whose edges sit below any pre-chosen bracket end: since
-    # P is continuous and strictly decreasing to P(0+) > R2, f(tau_lo)
-    # is positive for all small enough tau_lo.
-    tau_lo = 1e-12 / lam
-    while f(tau_lo) <= 0.0 and tau_lo > 1e-290:
-        tau_lo *= 1e-8
-    # P decreases to 0, so a crossing exists; expand the upper bracket
-    # until it is found instead of assuming a fixed tau range.
-    hi = 1.0
-    while f(hi) > 0 and hi < 1e300:
-        hi *= 1e10
-    # Solve in log10(tau), not in tau: the edge can sit at ~1e-13,
-    # where an absolute xtol (the old code used 1e-10) is larger than
-    # the root itself and brentq happily returns the bracket end.
-    # xtol = 1e-12 dex is a relative accuracy of ~2.3e-12 at any scale.
-    return float(10.0 ** brentq(lambda u: f(10.0 ** u),
-                                 np.log10(tau_lo), np.log10(hi),
-                                 xtol=1e-12))
+    r = R2 / F
+    r_star = 2.0 / (1.0 + np.sqrt(1.0 + nu))
+    num = (r_star - r) * (nu * r + 2.0 * (1.0 + np.sqrt(1.0 + nu)))
+    den = lam * nu * r * ((2.0 - r)
+                          + 2.0 * np.sqrt((1.0 - r) * (1.0 + 1.0 / nu)))
+    return float(num / den)
