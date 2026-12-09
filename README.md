@@ -130,8 +130,11 @@ At v0 the reproduction script matches the verification record on
 (Epstein 2008, Sinopoli 2004, Mo & Sinopoli 2008, and the five
 reference audits listed in the roadmap), the Phase 2 interval
 certification, the 2026-12-09 approach-direction fix, and the
-accepted DarkSnail reciprocal audit and bridge vectors, the full
-suite is now 235 tests, all passing (including the 2026-12-09
+accepted DarkSnail reciprocal audit and bridge vectors, and the
+residual fixes from DarkSnail's HEAD re-run (finding 4 sub-claim
+(ii), the off-midpoint narrow-window witness, and the analyse()
+performance regression), the full
+suite is now 243 tests, all passing (including the 2026-12-09
 review-fix regression tests; see
 audits/REVIEW-FIXES-2026-12-09.md and
 audits/INTERVAL-CERTIFICATION.md).
