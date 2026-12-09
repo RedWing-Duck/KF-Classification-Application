@@ -54,6 +54,24 @@ with the thesis worked-example defaults `lam = 1`, `sig = 0.01`.
 | `exp`      | `Pi_0`          | exponential-saturating gain          |
 | `precision`| `Pi`            | `G = c * Pi / (Pi + Pi_0)`           |
 
+### Certified turning-point scan
+
+For the sweeps above (plus the showcase's Hill-in-precision
+variant), `kfclass.interval.analyse_certified` re-runs the
+turning-point scan with interval arithmetic and outward rounding,
+so that "no turning point in this range" becomes a proved
+statement inside the scanned range instead of a sampled one:
+every region it reports certified empty provably contains no
+turning point, and every turning point lies in a returned
+enclosure or in a region explicitly reported unresolved. The
+guarantee is conditional on the interval derivative
+implementations being correct interval extensions of the
+closed-form derivatives, and the endpoint limits remain
+uncertified float evaluations — the exact wording, the design,
+and the results (including the tanh/exp underflow tails, which
+come back unresolved rather than certified) are in
+[audits/INTERVAL-CERTIFICATION.md](audits/INTERVAL-CERTIFICATION.md).
+
 ## Install and run
 
 Requires Python 3 with `numpy` and `scipy` (`pytest` for the tests):
@@ -110,9 +128,11 @@ python -m pytest tests/                  # the same rows as pytest cases, plus m
 At v0 the reproduction script matches the verification record on
 27/27 rows, and the test suite passes 17/17. With the v0.2 audits
 (Epstein 2008, Sinopoli 2004, Mo & Sinopoli 2008, and the five
-reference audits listed in the roadmap) the full suite is now
-174 tests, all passing (including the 2026-12-09 review-fix
-regression tests; see audits/REVIEW-FIXES-2026-12-09.md).
+reference audits listed in the roadmap) and the Phase 2 interval
+certification the full suite is now 197 tests, all passing
+(including the 2026-12-09 review-fix regression tests; see
+audits/REVIEW-FIXES-2026-12-09.md and
+audits/INTERVAL-CERTIFICATION.md).
 
 ## Source and credit
 
