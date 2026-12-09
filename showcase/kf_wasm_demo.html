@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KF-Classification-Application — Interactive WASM32 Classifier</title>
+<meta name="description" content="Client-side zero-import WASM32 failure-set classifier (DarkSnail kf_wasm_bridge) for Holder's scalar OU Kalman filter classification." />
+<style>
+  :root { --midnight: #191970; --ink: #222; --muted: #666; --fail: #c75124; --rule: #ddd; --bg-soft: #f6f6fa; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Georgia, "Times New Roman", serif; color: var(--ink);
+         line-height: 1.55; background: #fff; }
+  header, main, footer { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  header { padding-top: 32px; border-bottom: 3px solid var(--midnight); }
+  h1 { color: var(--midnight); font-size: 1.7rem; margin: 0 0 6px; }
+  h2 { color: var(--midnight); font-size: 1.25rem; margin: 1.8em 0 0.5em;
+       border-bottom: 1px solid var(--rule); padding-bottom: 4px; }
+  p.lede { font-size: 1.02rem; color: #333; margin: 4px 0 14px; }
+  nav.links { font-family: Helvetica, Arial, sans-serif; font-size: 0.88rem; margin-bottom: 18px; }
+  nav.links a { color: var(--midnight); margin-right: 16px; }
+  a { color: var(--midnight); }
+  code { font-family: "SFMono-Regular", Consolas, monospace; font-size: 0.9em;
+         background: #f4f4f8; padding: 0 3px; }
+  .panel { border: 1px solid var(--rule); background: var(--bg-soft); padding: 14px 16px; margin: 14px 0; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .presets button, .btn {
+    font-family: Helvetica, Arial, sans-serif; font-size: 0.82rem;
+    padding: 5px 10px; border: 1px solid var(--midnight); background: #fff;
+    color: var(--midnight); cursor: pointer;
+  }
+  .presets button:hover, .btn:hover { background: var(--midnight); color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  label { display: block; font-family: Helvetica, Arial, sans-serif; font-size: 0.8rem; color: var(--muted); }
+  label input, label select {
+    display: block; width: 100%; margin-top: 3px; padding: 5px 7px;
+    font-family: "SFMono-Regular", Consolas, monospace; font-size: 0.88rem;
+    border: 1px solid #bbb; background: #fff; color: var(--ink);
+  }
+  .status { font-family: Helvetica, Arial, sans-serif; font-size: 0.85rem; margin: 10px 0; color: var(--muted); }
+  .status.ok { color: #195c2b; }
+  .status.err { color: var(--fail); }
+  .verdict-box {
+    display: flex; flex-wrap: wrap; gap: 16px; align-items: baseline;
+    border-left: 4px solid var(--midnight); padding: 8px 14px; background: #fff;
+    margin: 12px 0; font-family: Helvetica, Arial, sans-serif;
+  }
+  .verdict-cls { font-size: 1.2rem; font-weight: bold; color: var(--midnight); }
+  .verdict-meta { font-size: 0.86rem; color: var(--muted); }
+  .svg-wrap { background: #fff; border: 1px solid var(--rule); padding: 8px; margin: 12px 0; }
+  svg { display: block; width: 100%; height: auto; }
+  table { border-collapse: collapse; margin: 12px 0; width: 100%; font-size: 0.9rem; }
+  th, td { border: 1px solid var(--rule); padding: 5px 10px; text-align: left; }
+  th { background: #f2f2f8; color: var(--midnight); font-family: Helvetica, Arial, sans-serif; font-size: 0.82rem; }
+  .mono { font-family: "SFMono-Regular", Consolas, monospace; font-size: 0.86rem; }
+  .file-fallback { display: none; margin-top: 8px; font-family: Helvetica, Arial, sans-serif; font-size: 0.84rem; }
+  footer { border-top: 1px solid var(--rule); margin-top: 36px; padding: 14px 0 32px;
+           font-size: 0.88rem; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Interactive WASM32 Failure-Set Classifier</h1>
+  <p class="lede">Runs the compiled 36&nbsp;KB zero-import <code>kf_wasm_bridge.wasm</code>
+  (<code>CC0-1.0</code>, <code>#![no_std]</code> Rust) directly in your browser &mdash;
+  no backend, no frameworks, zero host imports.</p>
+  <nav class="links">
+    <a href="index.html">&larr; Back to Showcase</a>
+    <a href="https://doi.org/10.5281/zenodo.23439074">Holder (2026) Thesis</a>
+    <a href="https://github.com/RedWing-Duck/KF-Classification-Application">Repository</a>
+  </nav>
+</header>
+
+<main>
+  <div id="wasmStatus" class="status">Loading <code>assets/kf_wasm_bridge.wasm</code>&hellip;</div>
+  <div id="fileFallback" class="file-fallback">
+    Opened via <code>file://</code>? Select <code>showcase/assets/kf_wasm_bridge.wasm</code> locally:
+    <input id="wasmFileInput" type="file" accept=".wasm">
+  </div>
+
+  <section class="panel">
+    <div class="presets">
+      <button type="button" data-preset="two_rays">Two rays (Prop 4.2 P2, &Pi;=60)</button>
+      <button type="button" data-preset="upper_ray">Threshold / upper ray (coupling)</button>
+      <button type="button" data-preset="window">Bounded window (precision)</button>
+      <button type="button" data-preset="lower_ray">Lower ray (Prop 4.2 P3, &Pi;=1)</button>
+      <button type="button" data-preset="pi1e80">Regression: Hill &Pi;=10<sup>80</sup></button>
+      <button type="button" data-preset="witness">Regression: Narrow window (0.003 dex)</button>
+    </div>
+
+    <div class="grid">
+      <label>Sweep family
+        <select id="inSweep">
+          <option value="0">prior (theta = Pi0)</option>
+          <option value="1">coupling (theta = c)</option>
+          <option value="2">tanh (theta = Pi0)</option>
+          <option value="3">exp (theta = Pi0)</option>
+          <option value="4">hill (theta = Pi0)</option>
+          <option value="5">precision (theta = Pi)</option>
+        </select>
+      </label>
+      <label>Pi (or Pi0 for precision)<input id="inP1" type="text" value="60"></label>
+      <label>c (or Pi0 for coupling)<input id="inP2" type="text" value="1"></label>
+      <label>Tolerance R&sup2;<input id="inR2" type="text" value="0.008610330811826106"></label>
+      <label>&lambda; (OU rate)<input id="inLam" type="text" value="1"></label>
+      <label>&Sigma; (OU diffusion)<input id="inSig" type="text" value="0.01"></label>
+    </div>
+    <div style="margin-top:10px;">
+      <button type="button" class="btn" id="btnClassify">Classify in WASM32</button>
+      <span id="modeNote" class="status" style="margin-left:10px;"></span>
+    </div>
+  </section>
+
+  <div class="verdict-box">
+    <div>Class: <span id="outClass" class="verdict-cls">&mdash;</span></div>
+    <div id="outMeta" class="verdict-meta"></div>
+  </div>
+
+  <div class="svg-wrap">
+    <svg id="curveSvg" viewBox="0 0 760 280" role="img" aria-label="Error variance curve and shaded failure set"></svg>
+  </div>
+
+  <table>
+    <thead><tr><th>Quantity</th><th>WASM32 Result</th></tr></thead>
+    <tbody id="sigTable"></tbody>
+  </table>
+
+  <section>
+    <h2>In-Browser Mo &amp; Sinopoli (2008) 2&times;2 Monte Carlo Probe</h2>
+    <p>Runs <code>kf_mc_sinopoli_2x2</code> (<code>T = 1200</code>, <code>ntraj = 2000</code>,
+    <code>p = 0.85</code>, <code>seed = 7</code>) side by side on the rank-one counterexample
+    <code>C = [[1,1],[1,1]]</code> and the invertible control <code>C = I</code> directly in WASM32.</p>
+    <button type="button" class="btn" id="btnRunMc">Run 2000&times;1200 MC Contrast in WASM32</button>
+    <div id="mcOut" class="status mono" style="margin-top:8px;"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Bridge artifact: DarkSnail <code>kf_wasm_bridge</code> (<code>CC0-1.0</code>, 0 host imports)
+  verified against <code>RedWing-Duck/KF-Classification-Application</code> commit <code>4646a25</code>
+  (<code>AGPL-3.0</code>).</p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  const APPROACH = ["n/a (infinite)", "above", "below"];
+  const PRESETS = {
+    two_rays:  { mode: "sweep", sweep: 0, p1: "60",   p2: "1", r2: "0.008610330811826106", lam: "1", sig: "0.01", note: "Prop 4.2 P2 (t8_3.json)" },
+    upper_ray: { mode: "sweep", sweep: 1, p1: "1",    p2: "1", r2: "0.015",                lam: "1", sig: "0.01", note: "Prop 5.2 coupling threshold" },
+    window:    { mode: "sweep", sweep: 5, p1: "1",    p2: "1", r2: "0.03",                 lam: "1", sig: "0.01", note: "Precision sweep bounded window" },
+    lower_ray: { mode: "sweep", sweep: 0, p1: "1",    p2: "1", r2: "0.1325",               lam: "1", sig: "0.01", note: "Prop 4.2 P3 lower ray" },
+    pi1e80:    { mode: "sweep", sweep: 4, p1: "1e80", p2: "1", r2: "0.008",                lam: "1", sig: "0.01", note: "Pi=1e80 Hill regression (upper ray at log10(theta)=80.24)" },
+    witness:   { mode: "witness", r2: "0.015", note: "Narrow 0.003-dex Gaussian bump witness (window around x=0.0125)" },
+  };
+
+  let ex = null;
+  let activeMode = "sweep";
+
+  const $ = (id) => document.getElementById(id);
+
+  function fmt(v) {
+    if (!Number.isFinite(v)) return v > 0 ? "Infinity" : (v < 0 ? "-Infinity" : "NaN");
+    if (v === 0) return "0";
+    const av = Math.abs(v);
+    if (av >= 1e-4 && av < 1e6) return Number(v.toPrecision(7)).toString();
+    return v.toExponential(6);
+  }
+
+  function className(code, ell, u, k, isAll) {
+    if (isAll || code === 1) return "All";
+    const names = ["Empty", "All", "lower ray", "upper ray", "two rays", "window"];
+    if (code < names.length) return names[code];
+    if (code === 6) return "multi-window (" + k + ")";
+    return "mixed (" + ell + ", " + u + ", " + k + ")";
+  }
+
+  function readClassify(memBuf, ptr) {
+    const dv = new DataView(memBuf);
+    const code = dv.getUint32(ptr, true);
+    const isAll = dv.getUint32(ptr + 4, true);
+    const ell = dv.getUint32(ptr + 8, true);
+    const u = dv.getUint32(ptr + 12, true);
+    const k = dv.getUint32(ptr + 16, true);
+    const nComp = dv.getUint32(ptr + 20, true);
+    const comps = [];
+    for (let i = 0; i < nComp; i++) {
+      comps.push([dv.getFloat64(ptr + 24 + i * 8, true), dv.getFloat64(ptr + 152 + i * 8, true)]);
+    }
+    const a = ptr + 280;
+    const lMinus = dv.getFloat64(a, true);
+    const lPlus = dv.getFloat64(a + 8, true);
+    const appMinus = APPROACH[dv.getUint32(a + 16, true)] || "unknown";
+    const appPlus = APPROACH[dv.getUint32(a + 20, true)] || "unknown";
+    const nTurns = dv.getUint32(a + 32, true);
+    const nCrit = dv.getUint32(a + 40, true);
+    const turns = [];
+    for (let i = 0; i < nTurns; i++) {
+      const t = a + 48 + i * 32;
+      turns.push({
+        x: dv.getFloat64(t, true),
+        theta: dv.getFloat64(t + 8, true),
+        value: dv.getFloat64(t + 16, true),
+        kind: dv.getUint32(t + 24, true) === 1 ? "max" : "min",
+      });
+    }
+    const crit = [];
+    const critBase = a + 48 + 16 * 32 + 17 * 40;
+    for (let i = 0; i < nCrit; i++) {
+      crit.push(dv.getFloat64(critBase + i * 8, true));
+    }
+    return {
+      name: className(code, ell, u, k, isAll),
+      comps, lMinus, lPlus, appMinus, appPlus, turns, crit,
+    };
+  }
+
+  function svgEl(tag, attrs) {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+    return el;
+  }
+
+  function drawPlot(evalX, r2, xRange, res) {
+    const svg = $("curveSvg");
+    svg.replaceChildren();
+    const W = 760, H = 280, padL = 64, padR = 20, padT = 18, padB = 38;
+    const pw = W - padL - padR, ph = H - padT - padB;
+    const N = 320;
+    const xs = [], ys = [];
+    const [x0, x1] = xRange;
+    for (let i = 0; i <= N; i++) {
+      const x = x0 + (x1 - x0) * (i / N);
+      const y = evalX(x);
+      xs.push(x);
+      ys.push(Number.isFinite(y) ? y : NaN);
+    }
+    const finiteY = ys.filter(Number.isFinite);
+    let yMin = Math.min(r2, ...finiteY);
+    let yMax = Math.max(r2, ...finiteY);
+    if (!Number.isFinite(yMin) || !Number.isFinite(yMax) || yMax <= yMin) {
+      yMin = r2 * 0.5; yMax = r2 * 1.5 + 1e-6;
+    }
+    const ySpan = yMax - yMin;
+    yMin = Math.max(0, yMin - 0.12 * ySpan);
+    yMax = yMax + 0.12 * ySpan;
+
+    const sx = (x) => padL + ((x - x0) / (x1 - x0)) * pw;
+    const sy = (y) => padT + (1 - (y - yMin) / (yMax - yMin)) * ph;
+
+    // Axes & border
+    svg.appendChild(svgEl("rect", { x: padL, y: padT, width: pw, height: ph, fill: "#fff", stroke: "#ccc" }));
+
+    // Shaded failure segments where y > r2
+    let seg = [];
+    const flushSeg = () => {
+      if (seg.length < 2) { seg = []; return; }
+      const yR = sy(r2);
+      const pts = [sx(seg[0][0]).toFixed(1) + "," + yR.toFixed(1)];
+      for (const [px, py] of seg) pts.push(sx(px).toFixed(1) + "," + sy(py).toFixed(1));
+      pts.push(sx(seg[seg.length - 1][0]).toFixed(1) + "," + yR.toFixed(1));
+      svg.appendChild(svgEl("polygon", { points: pts.join(" "), fill: "#eb6834", "fill-opacity": "0.28" }));
+      seg = [];
+    };
+    for (let i = 0; i <= N; i++) {
+      if (Number.isFinite(ys[i]) && ys[i] > r2) {
+        seg.push([xs[i], Math.min(ys[i], yMax)]);
+      } else {
+        flushSeg();
+      }
+    }
+    flushSeg();
+
+    // Curve polyline
+    const curvePts = [];
+    for (let i = 0; i <= N; i++) {
+      if (Number.isFinite(ys[i])) {
+        curvePts.push(sx(xs[i]).toFixed(1) + "," + sy(Math.min(Math.max(ys[i], yMin), yMax)).toFixed(1));
+      }
+    }
+    svg.appendChild(svgEl("polyline", { points: curvePts.join(" "), fill: "none", stroke: "#191970", "stroke-width": "2" }));
+
+    // Tolerance line R2
+    const yR2 = sy(r2);
+    svg.appendChild(svgEl("line", { x1: padL, y1: yR2, x2: padL + pw, y2: yR2, stroke: "#c75124", "stroke-width": "1.4", "stroke-dasharray": "6,4" }));
+
+    // Axis ticks & labels
+    for (let t = 0; t <= 4; t++) {
+      const xv = x0 + (x1 - x0) * (t / 4);
+      const tx = sx(xv);
+      svg.appendChild(svgEl("line", { x1: tx, y1: padT + ph, x2: tx, y2: padT + ph + 4, stroke: "#666" }));
+      const lbl = svgEl("text", { x: tx, y: padT + ph + 16, "text-anchor": "middle", "font-size": "10", fill: "#444", "font-family": "Helvetica,Arial,sans-serif" });
+      lbl.textContent = "10^" + Number(xv.toFixed(3));
+      svg.appendChild(lbl);
+
+      const yv = yMin + (yMax - yMin) * (t / 4);
+      const ty = sy(yv);
+      svg.appendChild(svgEl("line", { x1: padL - 4, y1: ty, x2: padL, y2: ty, stroke: "#666" }));
+      const ylbl = svgEl("text", { x: padL - 7, y: ty + 3, "text-anchor": "end", "font-size": "10", fill: "#444", "font-family": "Helvetica,Arial,sans-serif" });
+      ylbl.textContent = fmt(yv);
+      svg.appendChild(ylbl);
+    }
+    const xl = svgEl("text", { x: padL + pw / 2, y: H - 6, "text-anchor": "middle", "font-size": "11", fill: "#333", "font-family": "Helvetica,Arial,sans-serif" });
+    xl.textContent = "swept parameter theta (log10 scale)";
+    svg.appendChild(xl);
+  }
+
+  function addRow(tbody, key, val) {
+    const tr = document.createElement("tr");
+    const td1 = document.createElement("td");
+    const td2 = document.createElement("td");
+    td1.textContent = key;
+    td2.textContent = val;
+    td2.className = "mono";
+    tr.appendChild(td1);
+    tr.appendChild(td2);
+    tbody.appendChild(tr);
+  }
+
+  function runClassify() {
+    if (!ex) return;
+    const r2 = Number($("inR2").value);
+    const ptr = ex.kf_wasm_classify_buf();
+    const t0 = performance.now();
+    let evalX, xRange;
+
+    if (activeMode === "witness") {
+      ex.kf_classify_narrow_witness(0.005, 0.005, 0.5, 0.02, 0.0125, 0.003, r2, ptr);
+      evalX = (x) => 0.005 + 0.005 / (1 + Math.exp(-0.5 * x)) + 0.02 * Math.exp(-Math.pow((x - 0.0125) / 0.003, 2));
+      xRange = [-0.02, 0.05];
+    } else {
+      const sid = Number($("inSweep").value);
+      const p1 = Number($("inP1").value);
+      const p2 = Number($("inP2").value);
+      const lam = Number($("inLam").value);
+      const sig = Number($("inSig").value);
+      ex.kf_classify_sweep(sid, p1, p2, lam, sig, r2, ptr);
+      evalX = (x) => ex.kf_sweep_eval_f(sid, Math.pow(10, x), p1, p2, lam, sig);
+      const center = (p1 > 0 && Number.isFinite(p1)) ? Math.log10(p1) : 0;
+      xRange = [center - 3, center + 3];
+    }
+    const elapsedMs = performance.now() - t0;
+    const res = readClassify(ex.memory.buffer, ptr);
+
+    $("outClass").textContent = res.name;
+    $("outMeta").textContent = "WASM32 time: " + elapsedMs.toFixed(3) + " ms | components: " + res.comps.length + " | turning points: " + res.turns.length;
+
+    const tb = $("sigTable");
+    tb.replaceChildren();
+    addRow(tb, "L_minus (theta -> 0)", fmt(res.lMinus) + "  (approach: " + res.appMinus + ")");
+    addRow(tb, "L_plus (theta -> inf)", fmt(res.lPlus) + "  (approach: " + res.appPlus + ")");
+    addRow(tb, "Turning points", res.turns.length === 0 ? "none" : res.turns.map((t) => t.kind + " @ log10(theta)=" + t.x.toFixed(6) + ", sigma2=" + fmt(t.value)).join(" ; "));
+    addRow(tb, "Failure components (log10 theta)", res.comps.length === 0 ? "none" : res.comps.map(([a, b]) => "(" + a.toFixed(6) + ", " + b.toFixed(6) + ")").join(" , "));
+    addRow(tb, "Critical values", res.crit.map(fmt).join(", "));
+
+    drawPlot(evalX, r2, xRange, res);
+  }
+
+  async function initWasmBytes(bytes) {
+    const mod = await WebAssembly.compile(bytes);
+    const imports = WebAssembly.Module.imports(mod);
+    const inst = await WebAssembly.instantiate(mod, {});
+    ex = inst.exports;
+    const st = $("wasmStatus");
+    st.textContent = "Loaded kf_wasm_bridge.wasm (" + bytes.byteLength.toLocaleString() + " bytes, " + imports.length + " host imports, " + Object.keys(ex).length + " exports).";
+    st.className = "status ok";
+    $("fileFallback").style.display = "none";
+    runClassify();
+  }
+
+  document.querySelectorAll("[data-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const p = PRESETS[btn.dataset.preset];
+      activeMode = p.mode;
+      if (p.mode === "sweep") {
+        $("inSweep").value = String(p.sweep);
+        $("inP1").value = p.p1;
+        $("inP2").value = p.p2;
+        $("inLam").value = p.lam;
+        $("inSig").value = p.sig;
+      }
+      $("inR2").value = p.r2;
+      $("modeNote").textContent = p.note;
+      runClassify();
+    });
+  });
+
+  ["inSweep", "inP1", "inP2", "inLam", "inSig"].forEach((id) => {
+    $(id).addEventListener("change", () => { activeMode = "sweep"; $("modeNote").textContent = ""; });
+  });
+  $("btnClassify").addEventListener("click", runClassify);
+
+  $("btnRunMc").addEventListener("click", () => {
+    if (!ex) return;
+    const ptr = ex.kf_wasm_sinopoli_buf();
+    const dv = new DataView(ex.memory.buffer);
+    const t0 = performance.now();
+    ex.kf_mc_sinopoli_2x2(1, 1, 1, 1, 0.85, 1200, 2000, 7n, 1e6, ptr);
+    const tCex = performance.now() - t0;
+    const lateCex = dv.getFloat64(ptr, true);
+    const t1 = performance.now();
+    ex.kf_mc_sinopoli_2x2(1, 0, 0, 1, 0.85, 1200, 2000, 7n, 1e6, ptr);
+    const tCtl = performance.now() - t1;
+    const lateCtl = dv.getFloat64(ptr, true);
+    const ratio = lateCex / lateCtl;
+    $("mcOut").textContent =
+      "p=0.85 (2000x1200): counterexample late_trace = " + lateCex.toFixed(2) + " (" + tCex.toFixed(1) + " ms) | " +
+      "control C=I late_trace = " + lateCtl.toFixed(2) + " (" + tCtl.toFixed(1) + " ms) | " +
+      "contrast ratio = " + ratio.toFixed(1) + "x";
+  });
+
+  $("wasmFileInput").addEventListener("change", async (ev) => {
+    const file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    try {
+      await initWasmBytes(await file.arrayBuffer());
+    } catch (err) {
+      $("wasmStatus").textContent = "WASM load error: " + err.message;
+      $("wasmStatus").className = "status err";
+    }
+  });
+
+  fetch("assets/kf_wasm_bridge.wasm")
+    .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.arrayBuffer(); })
+    .then(initWasmBytes)
+    .catch((err) => {
+      $("wasmStatus").textContent = "Could not fetch assets/kf_wasm_bridge.wasm (" + err.message + "). Use a local HTTP server or pick the .wasm file below.";
+      $("wasmStatus").className = "status err";
+      $("fileFallback").style.display = "block";
+    });
+})();
+</script>
+
+</body>
+</html>
