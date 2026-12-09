@@ -111,7 +111,8 @@ At v0 the reproduction script matches the verification record on
 27/27 rows, and the test suite passes 17/17. With the v0.2 audits
 (Epstein 2008, Sinopoli 2004, Mo & Sinopoli 2008, and the five
 reference audits listed in the roadmap) the full suite is now
-154 tests, all passing.
+174 tests, all passing (including the 2026-12-09 review-fix
+regression tests; see audits/REVIEW-FIXES-2026-12-09.md).
 
 ## Source and credit
 
@@ -252,4 +253,5 @@ Honest limits, stated plainly:
 
 ## License
 
-MIT License — see [LICENSE](LICENSE). Copyright (c) 2026 John Holder.
+GNU Affero General Public License v3.0 (AGPL-3.0) — see
+[LICENSE](LICENSE). Copyright (c) 2026 John Holder.
