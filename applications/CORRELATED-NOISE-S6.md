@@ -27,15 +27,19 @@ its bandwidth narrows, and §6 does both:
 
 **§6.2 windows.** A(τ) vanishes at τ = 1/λ, so P humps: peak
 Pmax = Σv/(Σ + λv) exactly at τ = 1/λ, where the noise's memory matches
-the state's. At the thesis's worked parameters (λ = Σ = v = 1):
+the state's. At the Stage 6 / Task 10 verification record's worked
+parameters for Proposition 6.10 (λ = Σ = v = 1; the thesis's own §6.2
+worked example instead uses Σ = 0.01, v = 0.05, Pmax = 0.008333):
 
-- Pmax = 0.5000000000 at τ = 1 (thesis: 0.50)
+- Pmax = 0.5000000000 at τ = 1 (record: 0.50)
 - At R² = 0.40 the failure set is the bounded window
-  (τ−, τ+) = (0.145898, 6.854102) (thesis: ≈ (0.146, 6.85)), with
+  (τ−, τ+) = (0.145898, 6.854102) (record: ≈ (0.146, 6.85)), with
   τ− · τ+ = 1.0000000000 = 1/λ² exactly.
 
-This is the one place the *optimal* filter produces a window — the
-shape that everywhere else in the thesis certifies miscalibration.
+This is one of the regimes where the *optimal* filter itself produces
+a bounded window (the β=1 slice of Theorem 7.8's 0<β<2 window band;
+see also Proposition 7.11) — the shape that everywhere else in the
+thesis certifies miscalibration.
 
 **§6.1 does not.** P is strictly decreasing in τ (Theorem 6.6), so the
 failure set can only be a lower ray. At the thesis's worked example
