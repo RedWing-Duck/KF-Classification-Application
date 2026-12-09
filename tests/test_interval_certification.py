@@ -9,7 +9,7 @@ guarantee wording.  These tests check:
 - the equivalence gate: the certified scan agrees with the float
   ``analyse`` on every case the suite exercises for the supported
   families — same turning points (the float location inside the
-  certified bracket), same classes at the Prop 4.2 / 5.2 rows and
+  certified bracket), same classes at the Prop 4.3 / 4.5 rows and
   at the showcase four-shapes parameters;
 - the two adversarial cases from the 2026-12-09 review: the narrow
   peak (sigma = 0.0004 dex) and Pi = 1e80.
