@@ -49,6 +49,17 @@ BIG = 1e200
 EQ_RTOL = 1e-12
 XTOL = 1e-14
 
+# Suspicious-cell refinement (finding 2 of the 2026-12-09 review; see
+# analyse()).  A base-grid cell whose midpoint value escapes the range
+# of its endpoint values by more than REFINE_RTOL (relative) is refined
+# down to REFINE_MIN_WIDTH dex; cells still unresolved there are
+# reported in the result's "unresolved" list instead of being silently
+# trusted.  Features narrower than REFINE_MIN_WIDTH can still be
+# missed -- certifying that none exist is future work, not claimed here.
+REFINE_RTOL = 1e-9
+REFINE_MIN_WIDTH = 1e-4
+REFINE_MAX_DEPTH = 8
+
 
 # --------------------------------------------------------------------- model
 def sigma2(G, Pi, lam=LAM, sig=SIG):
@@ -152,10 +163,21 @@ def _eq(a, b):
     return abs(a - b) <= EQ_RTOL * max(abs(a), abs(b))
 
 
-def _lim(f, x):
+def _lim(f, x, which="endpoint"):
+    """Endpoint limit of ``f`` at ``theta = 10**x``.
+
+    A value above ``BIG`` (or ``+inf`` itself) is reported as ``+inf``.
+    A NaN raises ``ValueError``: the curve is undefined there, and
+    silently reporting an infinite limit would fabricate a signature
+    (finding 3 of the 2026-12-09 review).
+    """
     with np.errstate(all="ignore"):
         v = float(f(_t(x)))
-    return np.inf if (not np.isfinite(v) or v > BIG) else v
+    if np.isnan(v):
+        raise ValueError(
+            f"endpoint limit {which} is NaN: the sweep curve is "
+            f"undefined at theta = 10**{x:g}")
+    return np.inf if (v == np.inf or v > BIG) else v
 
 
 def analyse(f, df, grid_lo=GRID_LO, grid_hi=GRID_HI, ppd=PPD,
@@ -165,10 +187,26 @@ def analyse(f, df, grid_lo=GRID_LO, grid_hi=GRID_HI, ppd=PPD,
     Returns a dict with the turning points (each with ``theta``, ``value``
     and ``kind`` of ``"max"``/``"min"``), the endpoint limits ``L_minus``
     (theta -> 0) and ``L_plus`` (theta -> inf), a ``limit_check`` consistency
-    flag pair, the monotone ``pieces`` between turning points, and the
+    flag pair, the monotone ``pieces`` between turning points, the
     approach directions ``approach_minus`` / ``approach_plus`` ("above" if
     the curve lies above its endpoint limit on the adjacent piece, else
-    "below"; "n/a (infinite)" for an infinite limit).
+    "below"; "n/a (infinite)" for an infinite limit), and two honesty
+    fields added after the 2026-12-09 review: ``unresolved`` (a list of
+    ``{"lo", "hi", "reason"}`` dicts, in log10(theta) coordinates, naming
+    pieces and cells whose direction could not be determined) and
+    ``df_underflow_count`` (how many scan-grid points have ``df``
+    exactly 0.0, whether by underflow or by a genuinely flat curve).
+
+    Resolution limit, stated honestly: turning points are located from
+    derivative sign changes on the scan grid (``ppd`` points per decade),
+    plus a value-based refinement of suspicious cells down to
+    ``REFINE_MIN_WIDTH`` dex (see the module constants).  A feature
+    narrower than that floor, or one whose midpoint never escapes its
+    cell's endpoint range, can still be missed; where the scan cannot
+    decide, the affected region is reported in ``unresolved`` rather
+    than silently trusted.  A proof that no turning point has been
+    missed would need interval certification, which this code does not
+    claim.
     """
     xgrid = np.linspace(grid_lo, grid_hi, int(round((grid_hi - grid_lo) * ppd)) + 1)
 
@@ -176,7 +214,22 @@ def analyse(f, df, grid_lo=GRID_LO, grid_hi=GRID_HI, ppd=PPD,
         with np.errstate(all="ignore"):
             return _fin(df(_t(x)))
 
-    d = np.asarray(df(10.0 ** xgrid), dtype=float)
+    def _df_at(thetas):
+        """``df`` evaluated on an array of theta values.
+
+        A scalar-returning ``df`` is broadcast to the grid shape
+        (finding 3 of the 2026-12-09 review: it used to crash
+        ``analyse`` with an IndexError).
+        """
+        thetas = np.asarray(thetas, dtype=float)
+        with np.errstate(all="ignore"):
+            d = np.asarray(df(thetas), dtype=float)
+        if d.shape != thetas.shape:
+            d = np.broadcast_to(d, thetas.shape)
+        return np.array(d, dtype=float)
+
+    d = _df_at(10.0 ** xgrid)
+    df_underflow_count = int(np.count_nonzero(d == 0.0))
     sg = np.sign(np.nan_to_num(d, nan=0.0))
     nz = np.nonzero(sg)[0]
     turns = []
@@ -185,10 +238,68 @@ def analyse(f, df, grid_lo=GRID_LO, grid_hi=GRID_HI, ppd=PPD,
             x = brentq(g, xgrid[i], xgrid[j], xtol=XTOL)
             turns.append({"x": x, "theta": float(_t(x)), "value": float(f(_t(x))),
                           "kind": "max" if sg[i] > 0 else "min"})
-    Lm, Lp = _lim(f, lim_lo), _lim(f, lim_hi)
+    unresolved = []
+
+    # Suspicious-cell refinement (finding 2 of the 2026-12-09 review).
+    # The base scan can step over a narrow peak or dip that lives
+    # entirely inside one grid cell: the derivative samples on either
+    # side then never change sign.  A cell whose midpoint value escapes
+    # the range of its endpoint values is therefore re-scanned on a
+    # finer derivative grid; if that still decides nothing, the cell is
+    # subdivided, down to REFINE_MIN_WIDTH.  A cell that reaches the
+    # floor still undecided is reported in ``unresolved``.
+    def fv(x):
+        with np.errstate(all="ignore"):
+            return float(f(_t(x)))
+
+    def refine(a, b, depth):
+        va, vm, vb = fv(a), fv(0.5 * (a + b)), fv(b)
+        if not np.all(np.isfinite([va, vm, vb])):
+            unresolved.append({"lo": a, "hi": b,
+                               "reason": "non-finite curve value in cell"})
+            return
+        scale = max(1.0, abs(va), abs(vm), abs(vb))
+        escapes = (vm > va and vm > vb) or (vm < va and vm < vb)
+        if not escapes or abs(vm - 0.5 * (va + vb)) <= REFINE_RTOL * scale:
+            return
+        if b - a <= REFINE_MIN_WIDTH or depth >= REFINE_MAX_DEPTH:
+            unresolved.append({"lo": a, "hi": b,
+                               "reason": "suspicious cell at the refinement "
+                                         "floor; structure below "
+                                         f"{REFINE_MIN_WIDTH:g} dex is not "
+                                         "resolved"})
+            return
+        xs = np.linspace(a, b, 33)
+        sgs = np.sign(np.nan_to_num(_df_at(10.0 ** xs), nan=0.0))
+        nzs = np.nonzero(sgs)[0]
+        found = False
+        for i, j in zip(nzs[:-1], nzs[1:]):
+            if sgs[i] != sgs[j]:
+                x = brentq(g, xs[i], xs[j], xtol=XTOL)
+                turns.append({"x": x, "theta": float(_t(x)),
+                              "value": float(f(_t(x))),
+                              "kind": "max" if sgs[i] > 0 else "min"})
+                found = True
+        if not found:
+            for k in range(len(xs) - 1):
+                refine(xs[k], xs[k + 1], depth + 1)
+
+    for k in range(len(xgrid) - 1):
+        refine(xgrid[k], xgrid[k + 1], 0)
+    turns.sort(key=lambda t: t["x"])
+    deduped = []
+    for t in turns:
+        if deduped and abs(t["x"] - deduped[-1]["x"]) <= 1e-7:
+            continue  # same turning point found by both scans
+        deduped.append(t)
+    turns = deduped
+
+    Lm = _lim(f, lim_lo, "L_minus (theta -> 0)")
+    Lp = _lim(f, lim_hi, "L_plus (theta -> inf)")
     chk = []
-    for L, xc in ((Lm, LIM_CHK_LO), (Lp, LIM_CHK_HI)):
-        v = _lim(f, xc)
+    for L, xc, which in ((Lm, LIM_CHK_LO, "L_minus check (theta -> 0)"),
+                         (Lp, LIM_CHK_HI, "L_plus check (theta -> inf)")):
+        v = _lim(f, xc, which)
         chk.append(bool(_eq(L, v) or abs(L - v) <= 1e-9 * max(abs(L), abs(v))))
     # Piece directions: sign of the derivative on the grid points of each piece.
     bounds = [lim_lo] + [t["x"] for t in turns] + [lim_hi]
@@ -199,11 +310,22 @@ def analyse(f, df, grid_lo=GRID_LO, grid_hi=GRID_HI, ppd=PPD,
         s = sg[m]
         direction = int(s[0]) if len(s) else 0
         if len(s) and np.any(s != s[0]):
-            direction = 0  # should not happen on a monotone piece
+            direction = 0  # mixed signs: direction not determined
         pieces.append({"lo": bounds[p], "hi": bounds[p + 1],
                        "a": vals[p], "b": vals[p + 1], "dir": direction})
+    # A piece whose direction could not be determined is reported, not
+    # silently trusted (finding 1 of the 2026-12-09 review).
+    for P in pieces:
+        if P["dir"] == 0 and not any(u["lo"] == P["lo"] and u["hi"] == P["hi"]
+                                     for u in unresolved):
+            unresolved.append({"lo": P["lo"], "hi": P["hi"],
+                               "reason": "piece direction undetermined "
+                                         "(df zero or mixed on the scan grid)"})
+    unresolved.sort(key=lambda u: (u["lo"], u["hi"]))
     return {"f": f, "turns": turns, "L_minus": Lm, "L_plus": Lp,
             "limit_check": chk, "pieces": pieces,
+            "unresolved": unresolved,
+            "df_underflow_count": df_underflow_count,
             # "from above" iff sigma2 > L on the adjacent piece, i.e. the
             # first piece increases away from L_- and the last piece
             # decreases towards L_+.
@@ -233,7 +355,16 @@ def classify(A, R2, crossings=True):
     f = A["f"]
     parts = []  # per piece: (touch_left, touch_right, crossing x or None)
     for P in A["pieces"]:
-        lo_v, hi_v = (P["a"], P["b"]) if P["dir"] > 0 else (P["b"], P["a"])
+        if P["dir"] > 0:
+            lo_v, hi_v = P["a"], P["b"]
+        elif P["dir"] < 0:
+            lo_v, hi_v = P["b"], P["a"]
+        else:
+            # Direction undetermined (finding 1 of the 2026-12-09
+            # review): never assume the piece is monotone.  Use the
+            # endpoint range as-is; analyse() has already flagged the
+            # piece in A["unresolved"].
+            lo_v, hi_v = min(P["a"], P["b"]), max(P["a"], P["b"])
         if _eq(R2, hi_v) or R2 > hi_v:
             parts.append((False, False, None))
         elif _eq(R2, lo_v) or R2 < lo_v:
@@ -242,9 +373,32 @@ def classify(A, R2, crossings=True):
             xc = None
             if crossings:
                 with np.errstate(all="ignore"):
-                    xc = brentq(lambda x: _fin(f(_t(x))) - R2, P["lo"], P["hi"],
-                                xtol=XTOL)
-            parts.append((P["dir"] < 0, P["dir"] > 0, xc))
+                    if P["dir"] == 0:
+                        try:
+                            xc = brentq(lambda x: _fin(f(_t(x))) - R2,
+                                        P["lo"], P["hi"], xtol=XTOL)
+                        except (ValueError, RuntimeError) as exc:
+                            raise ValueError(
+                                "classify: could not bracket the R2 "
+                                f"crossing on the undetermined piece "
+                                f"[{P['lo']:g}, {P['hi']:g}] (see "
+                                "analyse()'s 'unresolved' list); the "
+                                "curve may be discontinuous or non-finite "
+                                "there") from exc
+                    else:
+                        xc = brentq(lambda x: _fin(f(_t(x))) - R2,
+                                    P["lo"], P["hi"], xtol=XTOL)
+            if P["dir"] > 0:
+                touch = (False, True)
+            elif P["dir"] < 0:
+                touch = (True, False)
+            else:
+                # Straddle on an undetermined piece: which ends fail is
+                # read off the endpoint values themselves, not a
+                # presumed direction.  The crossing brentq finds is one
+                # crossing; the piece stays flagged unresolved.
+                touch = (P["a"] > R2, P["b"] > R2)
+            parts.append((touch[0], touch[1], xc))
     comps, cur = [], None
     for j, (tl, tr, xc) in enumerate(parts):
         if tl and cur is not None:
