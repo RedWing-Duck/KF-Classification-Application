@@ -56,6 +56,23 @@ def _fmt(v):
     return f"{v:.10g}"
 
 
+def _clean_json(obj):
+    """Recursively replace non-finite floats with None (JSON null).
+
+    ``json.dumps`` serialises float infinity and NaN as the raw tokens
+    ``Infinity`` / ``NaN``, which are not valid RFC 8259 JSON, and its
+    ``default=`` hook never fires for them (finding 5 of the 2026-12-09
+    review).  Sanitising first is the only reliable fix.
+    """
+    if isinstance(obj, float):
+        return obj if np.isfinite(obj) else None
+    if isinstance(obj, dict):
+        return {k: _clean_json(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_clean_json(v) for v in obj]
+    return obj
+
+
 def _components_theta(result):
     """Failure components converted from log10(theta) to theta."""
     return [[float(10.0 ** lo), float(10.0 ** hi)]
@@ -109,9 +126,16 @@ def main(argv=None):
     f, df = build_sweep(args)
     A = analyse(f, df)
 
+    if A.get("unresolved"):
+        print(f"warning: {len(A['unresolved'])} unresolved region(s): the "
+              "curve's direction there could not be determined on the scan "
+              "grid (df zero/mixed, or structure below the refinement "
+              "floor); the classification is not certified there.",
+              file=sys.stderr)
+
     if args.command == "signature":
         if getattr(args, "json", False):
-            print(json.dumps(signature_dict(A), indent=2))
+            print(json.dumps(_clean_json(signature_dict(A)), indent=2))
         else:
             print(f"sweep: {args.sweep}  (Pi={args.Pi:g}, Pi0={args.Pi0:g}, c={args.c:g})")
             print_signature(A)
@@ -128,7 +152,7 @@ def main(argv=None):
             "components_theta": comps,
             "signature": signature_dict(A),
         }
-        print(json.dumps(out, indent=2, default=lambda o: None if isinstance(o, float) and not np.isfinite(o) else o))
+        print(json.dumps(_clean_json(out), indent=2))
     else:
         print(f"sweep: {args.sweep}  (Pi={args.Pi:g}, Pi0={args.Pi0:g}, c={args.c:g})")
         print(f"R2 = {_fmt(args.R2)}")
