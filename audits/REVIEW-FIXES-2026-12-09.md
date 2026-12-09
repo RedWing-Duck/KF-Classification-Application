@@ -311,7 +311,7 @@ same-method.)
 ## What did not change
 
 The mathematics of the classifier and of every audit is untouched:
-the Prop 4.2 / 5.2 reproduction still matches 27/27, and all eight
+the Prop 4.3 / 4.5 reproduction still matches 27/27, and all eight
 audit modules' published-vs-computed numbers are unchanged. The
 fixes change how the scan handles what it cannot see — it now says
 so — and how results are serialised, not what the verified results
