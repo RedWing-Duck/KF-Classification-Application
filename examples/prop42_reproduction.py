@@ -1,4 +1,4 @@
-"""Reproduce the Proposition 4.2 and 5.2 classification rows.
+"""Reproduce the Proposition 4.3 and 5.2 classification rows.
 
 Runs the cases recorded in the verification repository's
 ``classification/results/t8_3.json`` (Holder 2026 thesis verification,
@@ -28,8 +28,8 @@ def _add(label, A, rows):
     CASES.append((label, A, rows))
 
 
-# --- Proposition 4.2, prior sweep (theta = Pi_0), c = 1 -------------------
-_add("Prop 4.2 P1 (Pi = 500)", analyse(*prior_sweep(500.0, 1.0)), [
+# --- Proposition 4.3, prior sweep (theta = Pi_0), c = 1 -------------------
+_add("Prop 4.3 P1 (Pi = 500)", analyse(*prior_sweep(500.0, 1.0)), [
     ("row R2 <= V_c (interior)", 0.00275, "All"),
     ("row V_c<R2<F (interior)", 0.00775, "upper ray"),
     ("row R2 >= F (interior)", 0.015, "Empty"),
@@ -39,7 +39,7 @@ _add("Prop 4.2 P1 (Pi = 500)", analyse(*prior_sweep(500.0, 1.0)), [
     ("F x(1-1e-6)", 0.00999999, "upper ray"),
 ])
 
-_add("Prop 4.2 P2 (Pi = 60)", analyse(*prior_sweep(60.0, 1.0)), [
+_add("Prop 4.3 P2 (Pi = 60)", analyse(*prior_sweep(60.0, 1.0)), [
     ("row R2 < s*^2 (interior)", 0.004026997478492772, "All"),
     ("row s*^2<R2<V_c (interior)", 0.008610330811826106, "two rays"),
     ("row V_c<=R2<F (interior)", 0.009583333333333333, "upper ray"),
@@ -49,7 +49,7 @@ _add("Prop 4.2 P2 (Pi = 60)", analyse(*prior_sweep(60.0, 1.0)), [
     ("F exact", 0.01, "Empty"),
 ])
 
-_add("Prop 4.2 P3 (Pi = 1)", analyse(*prior_sweep(1.0, 1.0)), [
+_add("Prop 4.3 P3 (Pi = 1)", analyse(*prior_sweep(1.0, 1.0)), [
     ("row R2 < s*^2 (interior)", 0.004975246918103915, "All"),
     ("row s*^2<R2<F (interior)", 0.009975246918103916, "two rays"),
     ("row F<=R2<V_c (interior)", 0.1325, "lower ray"),
@@ -59,8 +59,8 @@ _add("Prop 4.2 P3 (Pi = 1)", analyse(*prior_sweep(1.0, 1.0)), [
     ("V_c exact", 0.255, "Empty"),
 ])
 
-# --- Proposition 5.2, coupling sweep (theta = c), Pi = Pi_0 = 1 -----------
-_add("Prop 5.2 coupling (Pi = Pi0 = 1)", analyse(*coupling_sweep(1.0, 1.0)), [
+# --- Proposition 4.5, coupling sweep (theta = c), Pi = Pi_0 = 1 -----------
+_add("Prop 4.5 coupling (Pi = Pi0 = 1)", analyse(*coupling_sweep(1.0, 1.0)), [
     ("row R2 < s*^2 (interior)", 0.004975246918103915, "All"),
     ("row s*^2<R2<F (interior)", 0.009975246918103916, "two rays"),
     ("row R2 >= F (interior)", 0.015, "upper ray"),
