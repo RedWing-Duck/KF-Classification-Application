@@ -122,13 +122,17 @@ Precision note: at tau = 1e160 the true value is approximately
 formula), *not* literally 0.0 — 0 is the tau -> inf limit. The fix
 returns the true value, warning-free; it does not round it to zero.
 
-**Not verified, either way:** the reviewer's two specific instances —
-a bogus finite root at 1e160, and `p_matched_power(1e-12)` falsely
-returning None at large lambda — could not be reproduced (at
-lam = 1e6, R2 = 0.001, None is correct because the whole curve sits
-below R2). They are recorded here as **UNVERIFIED pending the
-reviewer's exact parameters**: not claimed fixed, not claimed
-refuted.
+**Not verified, either way (at the time of the Phase 1 fix):** the
+reviewer's two specific instances — a bogus finite root at 1e160,
+and `p_matched_power(1e-12)` falsely returning None at large
+lambda — could not be reproduced (at lam = 1e6, R2 = 0.001, None
+is correct because the whole curve sits below R2). They were
+recorded here as **UNVERIFIED pending the reviewer's exact
+parameters**: not claimed fixed, not claimed refuted. **Update:**
+the reviewer supplied exact parameters in the HEAD re-run verdict;
+see "HEAD re-run residuals" below — sub-claim (ii) is now VERIFIED
+and FIXED, and sub-claim (i) was not reproduced by either side at
+HEAD.
 
 ## Finding 5 (MEDIUM) — CLI `--json` emitted raw `Infinity`. CONFIRMED, fixed.
 
@@ -217,11 +221,92 @@ therefore reference a `.wasm` that is not yet in this repository.
 
 Suite after acceptance: **235 tests, all passing** (197 Phase 2
 baseline + 9 approach-direction regression tests + 25 audit tests
-+ 4 reference-vector tests). Still open, unchanged: finding 4's
++ 4 reference-vector tests). Still open at that point: finding 4's
 two unreproduced sub-claims (awaiting the reviewer's exact
-parameters), the tanh / exp binary64 underflow tails (unresolved
-by design in the Phase 2 certification), and the showcase items
-above, including the showcase footer test count.
+parameters — supplied in the HEAD re-run and closed below), the
+tanh / exp binary64 underflow tails (unresolved by design in the
+Phase 2 certification), and the showcase items above, including
+the showcase footer test count.
+
+## HEAD re-run residuals, 2026-12-09
+
+DarkSnail re-ran the audit at HEAD 4646a25 (235 tests, split
+closed 13/13) and recorded three residuals. All three are now
+closed; regression tests are in
+`tests/test_residual_fixes_20261209.py` (8 tests; suite now **243
+tests, all passing**).
+
+**Residual 1 — finding 4, sub-claim (ii): VERIFIED, then FIXED.**
+The re-run supplied exact parameters, reproduced here before any
+change: holding F = Sig/lam = 0.01 and nu = 2*Sig*Pi/lam^2 = 0.02
+fixed, the true P(0+) = 9.950494e-3 is independent of lam, while
+the old code probed P(1e-12) at dimensionless t = lam * 1e-12.
+At lam = 1e12, Sig = 1e10, Pi = 1e12, P(1e-12) = 9.803922e-3, so
+R2 = 0.0099 falsely returned None; at lam = 1e14, Sig = 1e12,
+Pi = 1e14, R2 = 0.005 falsely returned None with the true edge
+at tau* ~= 1.72e-13, below the probe point. Fix
+(`applications/correlated_noise.py`): the start value is now the
+analytic limit P(0+) = F * 2 / (1 + sqrt(1 + nu)); None is
+returned only when R2 >= that limit. The brentq bracket starts at
+tau_lo = 1e-12/lam — the same dimensionless point (t = 1e-12)
+the old probe used at lam = 1, safely below the true edge since
+tau* scales like 1/lam at fixed (F, nu, R2/F) — with a shrink
+loop for tolerances within a whisker of P(0+), and the solve runs
+in log10(tau) because an absolute xtol is meaningless when the
+edge itself sits at ~1e-13 (the linear solve returned the bracket
+end there). Results: the reproducers now return edges
+4.225107936450e-13 (lam = 1e12) and 1.719900987672e-13
+(lam = 1e14), each satisfying P(edge) = R2 to ~1e-18 and matching
+an independent fine-bracket computation; the previously correct
+default edges are unchanged (116.4990774876346 at R2 = 0.001;
+7.855237904723578 at R2 = 0.0075, to 2.8e-14 relative).
+
+**Finding 4, sub-claim (i) — not reproduced by either side at
+HEAD.** The bogus finite root at 1e160 was not reproduced by
+either side at HEAD: the re-run's section 2(d)(i) shows
+`lower_ray_edge_matched_power(1e-165)` =
+1.22828568570857e+164 behaving correctly after the `np.hypot`
+fix (P at the returned edge is 1.0e-165, no warnings). This is a
+non-reproduction at HEAD, not a refutation of what the reviewer
+saw at 216ff2a.
+
+**Residual 2 — narrow-window witness shifted off-midpoint.**
+The finding-2 witness (logistic background + 0.02 *
+exp(-((x - x0)/0.003)^2)) at x0 = 0.0125 was found, but shifted
+to x0 = 0.005 inside cell [0, 0.025] it returned turns=[],
+class Empty, unresolved=0 — silent — because the suspicious-cell
+trigger sampled only the cell midpoint, where the shifted bump
+contributes ~4e-5, inside the endpoint range. Fix
+(`kfclass/core.py`): the top-level trigger now samples the
+quarter points (1/4, 1/2, 3/4 across each cell); any sample
+escaping the endpoint range triggers the existing refinement.
+The shifted witness now classifies as **window** at R2 = 0.015
+(turns at x = 0.005 and x = 0.015029; components
+(0.002029, 0.007972)); the x0 = 0.0125 witness and its recorded
+components are unchanged. The remaining limit is stated where
+the trigger is documented, in the same breath: a feature narrower
+than the quarter-cell spacing and placed between the sample
+points can still evade the float scan; the guarantee for the
+built-in families is `kfclass/interval.py` certification. The
+blind spot is narrowed, not eliminated, and this note does not
+claim otherwise.
+
+**Residual 3 — performance regression, fixed.** The re-run
+measured analyse() on prior_sweep(60) rising from ~3 ms at
+216ff2a to ~148-165 ms at 4646a25 because the Phase 1 scan looped
+scalar f evaluations over all 4,800 cells. The quarter-point
+escape samples are now evaluated in a single vectorised call when
+f accepts array input (the built-in sweeps do), with a scalar-loop
+fallback when f raises on array input or returns a
+non-broadcastable shape — user-supplied scalar functions keep
+working — and refine()'s own gate (finite check, escape/signal
+test) is applied to all cells vectorised, so refine() itself runs
+only for cells that pass it. Median of 5 on the machine used for
+this fix, before and after: **160.9 ms -> 10.8 ms** for
+analyse(prior_sweep(60)). (The re-run's ~3 ms at 216ff2a was
+measured on a different machine against code without the
+refinement scan; the numbers here are same-machine,
+same-method.)
 
 ## What did not change
 
