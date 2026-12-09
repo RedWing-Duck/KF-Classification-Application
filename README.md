@@ -53,11 +53,18 @@ with the thesis worked-example defaults `lam = 1`, `sig = 0.01`.
 | `tanh`     | `Pi_0`          | tanh-saturating gain                 |
 | `exp`      | `Pi_0`          | exponential-saturating gain          |
 | `precision`| `Pi`            | `G = c * Pi / (Pi + Pi_0)`           |
+| `hill_precision` | `Pi`      | Hill gain `G = c / (1 + (Pi_0 / Pi)^n)`, `n = 2` |
+
+The `hill_precision` sweep — the Hill gain carried by the
+precision sweep — is the thesis's mixed-class family
+(Theorem 5.12 / Proposition 5.13): the fixed-`Pi` gain sweeps
+above can never produce a window or a mixed class
+(Theorem 4.1), while this sweep realises the mixed class
+`(1, 0, 1)` (at `Pi_0 = 20`, `R2 = 0.0099`, among others).
 
 ### Certified turning-point scan
 
-For the sweeps above (plus the showcase's Hill-in-precision
-variant), `kfclass.interval.analyse_certified` re-runs the
+For the sweeps above, `kfclass.interval.analyse_certified` re-runs the
 turning-point scan with interval arithmetic and outward rounding,
 so that "no turning point in this range" becomes a proved
 statement inside the scanned range instead of a sampled one:
