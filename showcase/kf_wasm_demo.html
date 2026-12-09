@@ -61,7 +61,7 @@
 
 <header>
   <h1>Interactive WASM32 Failure-Set Classifier</h1>
-  <p class="lede">Runs the compiled 36&nbsp;KB zero-import <code>kf_wasm_bridge.wasm</code>
+  <p class="lede">Runs the compiled 37&nbsp;KB zero-import <code>kf_wasm_bridge.wasm</code>
   (<code>CC0-1.0</code>, <code>#![no_std]</code> Rust) directly in your browser &mdash;
   no backend, no frameworks, zero host imports.</p>
   <nav class="links">
@@ -80,10 +80,11 @@
 
   <section class="panel">
     <div class="presets">
-      <button type="button" data-preset="two_rays">Two rays (Prop 4.2 P2, &Pi;=60)</button>
-      <button type="button" data-preset="upper_ray">Threshold / upper ray (coupling)</button>
-      <button type="button" data-preset="window">Bounded window (precision)</button>
-      <button type="button" data-preset="lower_ray">Lower ray (Prop 4.2 P3, &Pi;=1)</button>
+      <button type="button" data-preset="two_rays">Two rays (Prop 4.3 P2, &Pi;=60)</button>
+      <button type="button" data-preset="upper_ray">Threshold / upper ray (Prop 4.5 coupling)</button>
+      <button type="button" data-preset="window">Bounded window (Prop 5.8 precision)</button>
+      <button type="button" data-preset="kappa2">Prop 5.8 &kappa;=2 onset (&Pi;&#8320;=50)</button>
+      <button type="button" data-preset="lower_ray">Lower ray (Prop 4.3 P3, &Pi;=1)</button>
       <button type="button" data-preset="pi1e80">Regression: Hill &Pi;=10<sup>80</sup></button>
       <button type="button" data-preset="witness">Regression: Narrow window (0.003 dex)</button>
     </div>
@@ -136,9 +137,10 @@
 </main>
 
 <footer>
-  <p>Bridge artifact: DarkSnail <code>kf_wasm_bridge</code> (<code>CC0-1.0</code>, 0 host imports)
-  verified against <code>RedWing-Duck/KF-Classification-Application</code> commit <code>4646a25</code>
-  (<code>AGPL-3.0</code>).</p>
+  <p>Bridge artifact: DarkSnail <code>kf_wasm_bridge</code> commit <code>6a4d21a</code>
+  (<code>sneed-and-feed/netsnail</code>, <code>CC0-1.0</code>, 0 host imports)
+  verified against <code>RedWing-Duck/KF-Classification-Application</code> commit <code>22cddf4</code>
+  (<code>AGPL-3.0</code>, 243 tests passing).</p>
 </footer>
 
 <script>
@@ -146,10 +148,11 @@
   "use strict";
   const APPROACH = ["n/a (infinite)", "above", "below"];
   const PRESETS = {
-    two_rays:  { mode: "sweep", sweep: 0, p1: "60",   p2: "1", r2: "0.008610330811826106", lam: "1", sig: "0.01", note: "Prop 4.2 P2 (t8_3.json)" },
-    upper_ray: { mode: "sweep", sweep: 1, p1: "1",    p2: "1", r2: "0.015",                lam: "1", sig: "0.01", note: "Prop 5.2 coupling threshold" },
-    window:    { mode: "sweep", sweep: 5, p1: "1",    p2: "1", r2: "0.03",                 lam: "1", sig: "0.01", note: "Precision sweep bounded window" },
-    lower_ray: { mode: "sweep", sweep: 0, p1: "1",    p2: "1", r2: "0.1325",               lam: "1", sig: "0.01", note: "Prop 4.2 P3 lower ray" },
+    two_rays:  { mode: "sweep", sweep: 0, p1: "60",   p2: "1", r2: "0.008610330811826106", lam: "1", sig: "0.01", note: "Prop 4.3 P2 (t8_3.json)" },
+    upper_ray: { mode: "sweep", sweep: 1, p1: "1",    p2: "1", r2: "0.015",                lam: "1", sig: "0.01", note: "Prop 4.5 coupling threshold" },
+    window:    { mode: "sweep", sweep: 5, p1: "1",    p2: "1", r2: "0.03",                 lam: "1", sig: "0.01", note: "Prop 5.8 precision sweep bounded window (kappa=100 > 2)" },
+    kappa2:    { mode: "sweep", sweep: 5, p1: "50",   p2: "1", r2: "0.0075",               lam: "1", sig: "0.01", note: "Prop 5.8 kappa=2 onset boundary (Pi0=50: 0 turns, approach_minus=below; lower ray at R2=0.0075, Empty at R2=0.01)" },
+    lower_ray: { mode: "sweep", sweep: 0, p1: "1",    p2: "1", r2: "0.1325",               lam: "1", sig: "0.01", note: "Prop 4.3 P3 lower ray" },
     pi1e80:    { mode: "sweep", sweep: 4, p1: "1e80", p2: "1", r2: "0.008",                lam: "1", sig: "0.01", note: "Pi=1e80 Hill regression (upper ray at log10(theta)=80.24)" },
     witness:   { mode: "witness", r2: "0.015", note: "Narrow 0.003-dex Gaussian bump witness (window around x=0.0125)" },
   };
