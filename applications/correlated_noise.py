@@ -55,7 +55,16 @@ def p_matched_power(tau, lam=1.0, Sig=0.01, Pi=1.0):
     nu = 2.0 * Sig * Pi / lam ** 2
     t = lam * tau
     F = Sig / lam
-    return F * 2.0 / (1.0 + nu * t + np.sqrt((1.0 + nu * t) ** 2 + nu * (1.0 - t) ** 2))
+    # Overflow-safe root (finding 4 of the 2026-12-09 review): the
+    # textbook form sqrt((1 + nu t)^2 + nu (1 - t)^2) overflows float64
+    # for t ~ 1e160, because (1 + nu t)^2 -> inf (RuntimeWarning, and
+    # the value collapses).  np.hypot computes the same root,
+    # sqrt(a^2 + b^2) with a = 1 + nu t and b = sqrt(nu) (1 - t),
+    # without ever squaring into overflow; values at moderate tau are
+    # unchanged (checked to 1e-12 relative against the direct form).
+    a = 1.0 + nu * t
+    root = np.hypot(a, np.sqrt(nu) * (1.0 - t))
+    return F * 2.0 / (a + root)
 
 
 def window_matched_variance(R2, lam=1.0, Sig=1.0, v=1.0):
