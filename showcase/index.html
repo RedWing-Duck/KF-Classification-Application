@@ -82,7 +82,8 @@
   curve: its two endpoint limits, its turning-point values, and the two directions
   from which it approaches its limits. The optimal filter's curve is the lower
   envelope that no other filter of the family can go below. And by a
-  causal-garbling monotonicity result, a window, two-rays, or mixed class is a
+  causal-garbling monotonicity result, along a causally ordered sweep
+  a window, two-rays, or mixed class is a
   certificate: a filter whose failure set has one of those shapes is
   miscalibrated, not merely unlucky.</p>
   <p>One honest qualification: the four-shape classification and the signature
@@ -111,10 +112,10 @@
   <h2>Test 1 &mdash; The classifier reproduces the thesis record</h2>
   <p>Before the classifier was pointed at anyone else's work, it was pointed at
   its own: the classification rows recorded in the thesis's verification
-  repository for Propositions 4.2 and 5.2. The reproduction script matches the
+  repository for Propositions 4.3 and 4.5. The reproduction script matches the
   record on <strong>27 of 27 rows</strong>, and the v0 test suite passes
   <strong>17 of 17</strong> tests built from those rows.</p>
-  <p>The worked example below is the Prop. 4.2 P2 row: a prior sweep at
+  <p>The worked example below is the Prop. 4.3 P2 row: a prior sweep at
   &Pi; = 60 with tolerance R&sup2; = 0.008610330811826106. The classifier returns
   <strong>two rays</strong>, with failure components
   (1e&minus;250, 12.02343302) and (239.733999, 1e250) &mdash; the filter fails for
@@ -125,7 +126,7 @@
     <figcaption>Computed with <code>kfclass.core</code> (prior sweep, &Pi; = 60,
     c = 1). The failure set is shaded; its edges are &theta; = 12.02343302 and
     &theta; = 239.733999, matching the thesis verification record
-    (<code>t8_3.json</code>, Prop. 4.2 P2).</figcaption>
+    (<code>t8_3.json</code>, Prop. 4.3 P2).</figcaption>
   </figure>
 </section>
 
@@ -321,8 +322,10 @@
     <tr><td>&sect;6.1 P(10)</td><td>0.0067813</td><td>0.0067813</td></tr>
     <tr><td>&sect;6.1 failure set at R&sup2; = 0.0075</td><td>a lower ray</td><td>lower ray (0, 7.8552)</td></tr>
   </table>
-  <p><span class="verdict">Verdict: the &sect;6.2 window is the one
-  place the optimal filter itself produces a bounded window</span>
+  <p><span class="verdict">Verdict: the &sect;6.2 window is one of the
+  regimes where the optimal filter itself produces a bounded window
+  (the &beta;=1 slice of Theorem 7.8's 0&lt;&beta;&lt;2 window band;
+  see also Proposition 7.11)</span>
   &mdash; the shape that everywhere else in the thesis certifies a
   miscalibrated filter &mdash; and it exists only because the variance
   normalisation breaks the ordering that forbids it. Same physical
@@ -370,13 +373,15 @@
 </section>
 
 <section id="interactive-wasm">
-  <h2>Try it live &mdash; Zero-import WASM32 classifier (36&nbsp;KB)</h2>
+  <h2>Try it live &mdash; Zero-import WASM32 classifier (37&nbsp;KB)</h2>
   <p>The classifier core (all six sweeps plus the Mo &amp; Sinopoli and Censi
   Monte Carlo probes) has been compiled via DarkSnail's <code>kf_wasm_bridge</code>
-  (<code>CC0-1.0</code>, <code>#![no_std]</code> Rust) into a standalone
-  <code>36.4&nbsp;KB</code> WebAssembly binary with <strong>zero host imports</strong>,
-  verified on all 27 Prop.&nbsp;4.2/5.2 rows and all six sweeps. Run a quick
-  client-side check below, or open the full interactive SVG plotter in
+  (<code>netsnail</code> <code>6a4d21a</code>, <code>CC0-1.0</code>,
+  <code>#![no_std]</code> Rust) into a standalone <code>37.2&nbsp;KB</code>
+  WebAssembly binary with <strong>zero host imports</strong>, verified on all 27
+  Prop.&nbsp;4.3/4.5 rows, the Prop.&nbsp;5.8 &kappa;&nbsp;=&nbsp;2 window-onset
+  boundary, and all six sweeps. Run a quick client-side check below, or open the
+  full interactive SVG plotter in
   <a href="kf_wasm_demo.html"><code>showcase/kf_wasm_demo.html</code></a>.</p>
   <div style="border:1px solid var(--rule);background:#f6f6fa;padding:12px 14px;font-family:Helvetica,Arial,sans-serif;font-size:0.86rem;">
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
@@ -460,7 +465,7 @@
   <p>John Holder &middot; ORCID
   <a href="https://orcid.org/0009-0005-9420-8930">0009-0005-9420-8930</a> &middot;
   Thesis: <a href="https://doi.org/10.5281/zenodo.23439074">doi.org/10.5281/zenodo.23439074</a></p>
-  <p>License: AGPL-3.0. &middot; Test suite: 243 tests passing
+  <p>License: AGPL-3.0. &middot; Test suite: 254 tests passing
   (classifier, the audits and applications in this repository, the
   interval-certification tests, and the reciprocal DarkSnail audit). &middot; Figures on this page are generated
   from the repository's own modules (<code>showcase/make_figures.py</code>,
