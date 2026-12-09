@@ -214,8 +214,8 @@ test was weakened or deleted.
 for the supported families, the certified scan agrees with the
 float `analyse()`: same turning points (the float location inside
 the certified bracket in every case), same kinds, and the same
-classes at the Prop 4.2 rows (prior at Pi = 500 / 60 / 1), the
-Prop 5.2 rows (coupling), the showcase four-shapes parameters
+classes at the Prop 4.3 rows (prior at Pi = 500 / 60 / 1), the
+Prop 4.5 rows (coupling), the showcase four-shapes parameters
 (coupling → upper ray; precision → window; prior Pi = 60 → two
 rays; hill_precision Pi0 = 20 → mixed (1, 0, 1)), and at interior
 tolerances sampled between every pair of consecutive critical
