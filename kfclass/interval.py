@@ -396,22 +396,12 @@ def _precision_certified(Pi0, c=core.C, lam=core.LAM, sig=core.SIG):
 
 def _hill_precision_certified(Pi0, c=core.C, lam=core.LAM, sig=core.SIG):
     """The showcase's fourth shape: Hill gain (n = 2) inside the
-    precision sweep, mirroring ``showcase/make_figures.py``'s
-    ``hill_precision_curve`` (rebuilt here on core's float model so
-    the certified registry does not import the plotting module)."""
-    def G(p):
-        r = (Pi0 / p) ** 2
-        return c / (1.0 + r)
-
-    def f(p):
-        return core.sigma2(G(p), p, lam, sig)
-
-    def df(p):
-        g = G(p)
-        r = (Pi0 / p) ** 2
-        dG = c * 2.0 * r / (p * (1.0 + r) ** 2)
-        dPi = -g ** 2 / (2 * p ** 2 * (lam + g))
-        return core.dsigma2_dG(g, p, lam, sig) * dG + dPi
+    precision sweep.  The float pair is :func:`core.hill_precision_sweep`
+    itself (promoted into core from this registry and
+    ``showcase/make_figures.py``'s ``hill_precision_curve``, whose
+    chain-rule derivative it reproduces to float precision); only
+    the interval extension below is local to this module."""
+    f, df = core.hill_precision_sweep(Pi0, 2, c, lam, sig)
 
     Pi0_i, c_i = _pt(Pi0), _pt(c)
 
