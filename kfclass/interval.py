@@ -341,20 +341,25 @@ def _exp_certified(Pi, c=core.C, lam=core.LAM, sig=core.SIG):
 def _hill_certified(Pi, c=core.C, lam=core.LAM, sig=core.SIG):
     f, df = core.hill_sweep(Pi, c, lam, sig)
     Pi_i, c_i = _pt(Pi), _pt(c)
-    Pi2 = Pi * Pi  # float constant; may overflow only for Pi > 1e154
 
     def df_iv(T):
+        # Ratio coordinates throughout (mirroring core.hill_sweep):
+        # with u = theta / Pi <= 1, G = c / (1 + u**2) and
+        # dG/dtheta = -2 c u / (Pi (1 + u**2)**2); with
+        # s = Pi / theta < 1, G = c s**2 / (1 + s**2) and
+        # dG/dtheta = -2 c s**2 / (theta (1 + s**2)**2).  No
+        # Pi**2 is ever formed, so Pi = 1e160 certifies instead of
+        # overflowing (thesis-alignment audit 2026-12-09, 2.3.2).
         u = T / Pi_i
         if u.hi <= 1.0:
-            # Scaled form (divide through by Pi**2 / Pi**4): avoids
-            # the (Pi**2 + theta**2)**2 overflow at extreme Pi.
             q = 1.0 + u.sqr()
             G = c_i / q
-            dG = (-2.0 * c_i * T) / (Pi2 * q.sqr())
+            dG = (-2.0 * c_i * u) / (Pi_i * q.sqr())
         else:
-            S = Pi2 + T.sqr()
-            G = c_i * Pi2 / S
-            dG = (-2.0 * c_i * Pi2 * T) / S.sqr()
+            s = Pi_i / T
+            q = 1.0 + s.sqr()
+            G = c_i * s.sqr() / q
+            dG = (-2.0 * c_i * s.sqr()) / (T * q.sqr())
         return _dsigma2_dG_iv(G, Pi_i, lam, sig) * dG
 
     return f, df, df_iv
@@ -363,13 +368,28 @@ def _hill_certified(Pi, c=core.C, lam=core.LAM, sig=core.SIG):
 def _precision_certified(Pi0, c=core.C, lam=core.LAM, sig=core.SIG):
     f, df = core.precision_sweep(Pi0, c, lam, sig)
     Pi0_i, c_i = _pt(Pi0), _pt(c)
+    # Float constants of the factored derivative (thesis
+    # Proposition 5.8 / Lemma 3.7), computed exactly as the float
+    # code computes them (the pattern of _coupling_certified's K):
+    #   d(sigma2)/dP = c * N / (2 * (P + Pi0)**4 * (lam + G)**2),
+    #   N = A0 - Cc * P - Bc * P**2.
+    # The unfactored chain-rule extension straddled 0 over the whole
+    # range x in [-60, -1.42] at the kappa = 2 boundary (Pi0 = 50,
+    # defaults) and certification stalled; in the factored form the
+    # constant term A0 is the float 0.0 there and the remaining terms
+    # are manifestly negative (thesis-alignment audit 2026-12-09,
+    # section 2.2).
+    F = sig / lam
+    A0 = lam * Pi0 * Pi0 * (c - 2.0 * F * Pi0)
+    Cc = 4.0 * sig * Pi0 * Pi0
+    Bc = c * c + lam * c + 2.0 * sig * Pi0
 
     def df_iv(P):
         S = P + Pi0_i
         G = c_i * P / S
-        dG = c_i * Pi0_i / S.sqr()
-        dPi = -G.sqr() / ((2.0 * P.sqr()) * (lam + G))
-        return _dsigma2_dG_iv(G, P, lam, sig) * dG + dPi
+        N = _pt(A0) - _pt(Cc) * P - _pt(Bc) * P.sqr()
+        den = (2.0 * S.sqr().sqr()) * (lam + G).sqr()
+        return c_i * N / den
 
     return f, df, df_iv
 
