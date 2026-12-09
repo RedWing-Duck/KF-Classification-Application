@@ -6,6 +6,7 @@ Usage:
     python -m kfclass.cli signature --sweep prior --Pi 60
     python -m kfclass.cli classify  --sweep coupling --Pi 1 --Pi0 1 --R2 0.009975246918103916
     python -m kfclass.cli classify  --sweep hill --Pi 1 --R2 0.05 --json
+    python -m kfclass.cli classify  --sweep hill_precision --Pi0 20 --R2 0.0099
 
 Sweeps (the swept parameter theta is shown in brackets):
 
@@ -15,6 +16,9 @@ Sweeps (the swept parameter theta is shown in brackets):
     tanh       theta = Pi_0,  tanh-saturating gain            (needs --Pi, --c)
     exp        theta = Pi_0,  exponential-saturating gain     (needs --Pi, --c)
     precision  theta = Pi,    G = c * Pi / (Pi + Pi_0)        (needs --Pi0, --c)
+    hill_precision
+               theta = Pi,    Hill gain G = c / (1 + (Pi_0/Pi)^n)
+                                                              (needs --Pi0, --c, --n)
 """
 
 import argparse
@@ -24,11 +28,13 @@ import sys
 import numpy as np
 
 from .core import (
-    C, analyse, classify, critical, coupling_sweep, exp_sweep, hill_sweep,
-    name, precision_sweep, prior_sweep, tanh_sweep,
+    C, analyse, classify, critical, coupling_sweep, exp_sweep,
+    hill_precision_sweep, hill_sweep, name, precision_sweep, prior_sweep,
+    tanh_sweep,
 )
 
-SWEEPS = ("prior", "coupling", "hill", "tanh", "exp", "precision")
+SWEEPS = ("prior", "coupling", "hill", "tanh", "exp", "precision",
+          "hill_precision")
 
 
 def build_sweep(args):
@@ -45,6 +51,8 @@ def build_sweep(args):
         return exp_sweep(args.Pi, args.c)
     if args.sweep == "precision":
         return precision_sweep(args.Pi0, args.c)
+    if args.sweep == "hill_precision":
+        return hill_precision_sweep(args.Pi0, args.n, args.c)
     raise ValueError(f"unknown sweep {args.sweep!r}")  # pragma: no cover
 
 
@@ -117,6 +125,8 @@ def main(argv=None):
         p.add_argument("--Pi", type=float, default=60.0, help="filter precision Pi")
         p.add_argument("--Pi0", type=float, default=1.0, help="reference precision Pi_0")
         p.add_argument("--c", type=float, default=C, help="gain scale c")
+        p.add_argument("--n", type=int, default=2,
+                       help="Hill exponent n (hill_precision sweep)")
         p.add_argument("--json", action="store_true", help="print JSON instead of text")
         if cmd == "classify":
             p.add_argument("--R2", type=float, required=True,
