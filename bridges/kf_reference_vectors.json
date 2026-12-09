@@ -115,7 +115,7 @@
   "prop42_and_prop52_rows": [
     {
       "id": "prop42_01",
-      "case_label": "Prop 4.2 P1 (Pi = 500)",
+      "case_label": "Prop 4.3 P1 (Pi = 500)",
       "description": "row R2 <= V_c (interior)",
       "sweep": "prior",
       "params": {
@@ -164,7 +164,7 @@
     },
     {
       "id": "prop42_02",
-      "case_label": "Prop 4.2 P1 (Pi = 500)",
+      "case_label": "Prop 4.3 P1 (Pi = 500)",
       "description": "row V_c<R2<F (interior)",
       "sweep": "prior",
       "params": {
@@ -221,7 +221,7 @@
     },
     {
       "id": "prop42_03",
-      "case_label": "Prop 4.2 P1 (Pi = 500)",
+      "case_label": "Prop 4.3 P1 (Pi = 500)",
       "description": "row R2 >= F (interior)",
       "sweep": "prior",
       "params": {
@@ -268,7 +268,7 @@
     },
     {
       "id": "prop42_04",
-      "case_label": "Prop 4.2 P1 (Pi = 500)",
+      "case_label": "Prop 4.3 P1 (Pi = 500)",
       "description": "V_c exact",
       "sweep": "prior",
       "params": {
@@ -317,7 +317,7 @@
     },
     {
       "id": "prop42_05",
-      "case_label": "Prop 4.2 P1 (Pi = 500)",
+      "case_label": "Prop 4.3 P1 (Pi = 500)",
       "description": "V_c x(1+1e-6)",
       "sweep": "prior",
       "params": {
@@ -374,7 +374,7 @@
     },
     {
       "id": "prop42_06",
-      "case_label": "Prop 4.2 P1 (Pi = 500)",
+      "case_label": "Prop 4.3 P1 (Pi = 500)",
       "description": "F exact",
       "sweep": "prior",
       "params": {
@@ -421,7 +421,7 @@
     },
     {
       "id": "prop42_07",
-      "case_label": "Prop 4.2 P1 (Pi = 500)",
+      "case_label": "Prop 4.3 P1 (Pi = 500)",
       "description": "F x(1-1e-6)",
       "sweep": "prior",
       "params": {
@@ -478,7 +478,7 @@
     },
     {
       "id": "prop42_08",
-      "case_label": "Prop 4.2 P2 (Pi = 60)",
+      "case_label": "Prop 4.3 P2 (Pi = 60)",
       "description": "row R2 < s*^2 (interior)",
       "sweep": "prior",
       "params": {
@@ -535,7 +535,7 @@
     },
     {
       "id": "prop42_09",
-      "case_label": "Prop 4.2 P2 (Pi = 60)",
+      "case_label": "Prop 4.3 P2 (Pi = 60)",
       "description": "row s*^2<R2<V_c (interior)",
       "sweep": "prior",
       "params": {
@@ -608,7 +608,7 @@
     },
     {
       "id": "prop42_10",
-      "case_label": "Prop 4.2 P2 (Pi = 60)",
+      "case_label": "Prop 4.3 P2 (Pi = 60)",
       "description": "row V_c<=R2<F (interior)",
       "sweep": "prior",
       "params": {
@@ -673,7 +673,7 @@
     },
     {
       "id": "prop42_11",
-      "case_label": "Prop 4.2 P2 (Pi = 60)",
+      "case_label": "Prop 4.3 P2 (Pi = 60)",
       "description": "row R2 >= F (interior)",
       "sweep": "prior",
       "params": {
@@ -728,7 +728,7 @@
     },
     {
       "id": "prop42_12",
-      "case_label": "Prop 4.2 P2 (Pi = 60)",
+      "case_label": "Prop 4.3 P2 (Pi = 60)",
       "description": "sigma*^2 exact",
       "sweep": "prior",
       "params": {
@@ -801,7 +801,7 @@
     },
     {
       "id": "prop42_13",
-      "case_label": "Prop 4.2 P2 (Pi = 60)",
+      "case_label": "Prop 4.3 P2 (Pi = 60)",
       "description": "V_c exact",
       "sweep": "prior",
       "params": {
@@ -866,7 +866,7 @@
     },
     {
       "id": "prop42_14",
-      "case_label": "Prop 4.2 P2 (Pi = 60)",
+      "case_label": "Prop 4.3 P2 (Pi = 60)",
       "description": "F exact",
       "sweep": "prior",
       "params": {
@@ -921,7 +921,7 @@
     },
     {
       "id": "prop42_15",
-      "case_label": "Prop 4.2 P3 (Pi = 1)",
+      "case_label": "Prop 4.3 P3 (Pi = 1)",
       "description": "row R2 < s*^2 (interior)",
       "sweep": "prior",
       "params": {
@@ -978,7 +978,7 @@
     },
     {
       "id": "prop42_16",
-      "case_label": "Prop 4.2 P3 (Pi = 1)",
+      "case_label": "Prop 4.3 P3 (Pi = 1)",
       "description": "row s*^2<R2<F (interior)",
       "sweep": "prior",
       "params": {
@@ -1051,7 +1051,7 @@
     },
     {
       "id": "prop42_17",
-      "case_label": "Prop 4.2 P3 (Pi = 1)",
+      "case_label": "Prop 4.3 P3 (Pi = 1)",
       "description": "row F<=R2<V_c (interior)",
       "sweep": "prior",
       "params": {
@@ -1116,7 +1116,7 @@
     },
     {
       "id": "prop42_18",
-      "case_label": "Prop 4.2 P3 (Pi = 1)",
+      "case_label": "Prop 4.3 P3 (Pi = 1)",
       "description": "row R2 >= V_c (interior)",
       "sweep": "prior",
       "params": {
@@ -1171,7 +1171,7 @@
     },
     {
       "id": "prop42_19",
-      "case_label": "Prop 4.2 P3 (Pi = 1)",
+      "case_label": "Prop 4.3 P3 (Pi = 1)",
       "description": "sigma*^2 exact",
       "sweep": "prior",
       "params": {
@@ -1244,7 +1244,7 @@
     },
     {
       "id": "prop42_20",
-      "case_label": "Prop 4.2 P3 (Pi = 1)",
+      "case_label": "Prop 4.3 P3 (Pi = 1)",
       "description": "F exact",
       "sweep": "prior",
       "params": {
@@ -1309,7 +1309,7 @@
     },
     {
       "id": "prop42_21",
-      "case_label": "Prop 4.2 P3 (Pi = 1)",
+      "case_label": "Prop 4.3 P3 (Pi = 1)",
       "description": "V_c exact",
       "sweep": "prior",
       "params": {
@@ -1364,7 +1364,7 @@
     },
     {
       "id": "prop42_22",
-      "case_label": "Prop 5.2 coupling (Pi = Pi0 = 1)",
+      "case_label": "Prop 4.5 coupling (Pi = Pi0 = 1)",
       "description": "row R2 < s*^2 (interior)",
       "sweep": "coupling",
       "params": {
@@ -1420,7 +1420,7 @@
     },
     {
       "id": "prop42_23",
-      "case_label": "Prop 5.2 coupling (Pi = Pi0 = 1)",
+      "case_label": "Prop 4.5 coupling (Pi = Pi0 = 1)",
       "description": "row s*^2<R2<F (interior)",
       "sweep": "coupling",
       "params": {
@@ -1492,7 +1492,7 @@
     },
     {
       "id": "prop42_24",
-      "case_label": "Prop 5.2 coupling (Pi = Pi0 = 1)",
+      "case_label": "Prop 4.5 coupling (Pi = Pi0 = 1)",
       "description": "row R2 >= F (interior)",
       "sweep": "coupling",
       "params": {
@@ -1556,7 +1556,7 @@
     },
     {
       "id": "prop42_25",
-      "case_label": "Prop 5.2 coupling (Pi = Pi0 = 1)",
+      "case_label": "Prop 4.5 coupling (Pi = Pi0 = 1)",
       "description": "sigma*^2 exact",
       "sweep": "coupling",
       "params": {
@@ -1628,7 +1628,7 @@
     },
     {
       "id": "prop42_26",
-      "case_label": "Prop 5.2 coupling (Pi = Pi0 = 1)",
+      "case_label": "Prop 4.5 coupling (Pi = Pi0 = 1)",
       "description": "F exact",
       "sweep": "coupling",
       "params": {
@@ -1692,7 +1692,7 @@
     },
     {
       "id": "prop42_27",
-      "case_label": "Prop 5.2 coupling (Pi = Pi0 = 1)",
+      "case_label": "Prop 4.5 coupling (Pi = Pi0 = 1)",
       "description": "F x(1-1e-6)",
       "sweep": "coupling",
       "params": {
