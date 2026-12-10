@@ -2,7 +2,7 @@
 
 ## What this is
 
-KF-Classification-Application is the application repository for the Holder failure-set classification, a result from the thesis of John Holder, an independent researcher in Melrose, Florida. The thesis is published on Zenodo (concept DOI 10.5281/zenodo.23439074; the Final-1 version is DOI 10.5281/zenodo.23439075). This repository takes the proved classification and applies it: a classifier tool, audits of other people's published filters, and application pilots. License: MIT.
+KF-Classification-Application is the application repository for the Holder failure-set classification, a result from the thesis of John Holder, an independent researcher in Melrose, Florida. The thesis is published on Zenodo (concept DOI 10.5281/zenodo.23439074; the Final-1 version is DOI 10.5281/zenodo.23439075). This repository takes the proved classification and applies it: a classifier tool, audits of other people's published filters, and application pilots. License: AGPL-3.0.
 
 ## The classification
 
@@ -22,7 +22,7 @@ One honest qualification, stated on the showcase page itself: the four-shape cla
 ## What the application adds
 
 - A runnable classifier (the kfclass Python package): given an explicit sweep, tolerance, and curve, it returns the failure set's shape. The four shape figures on the showcase page were produced by this classifier from explicit sweeps; the figure script asserts each panel's classify() verdict before drawing it.
-- A reproduction test: the classifier reproduces the thesis record (the recorded Proposition 4.2 and 5.2 cases).
+- A reproduction test: the classifier reproduces the thesis record (the recorded Proposition 4.3 and 4.5 cases).
 - Eight audits of published third-party filters: Epstein; Sinopoli (2004); Mo & Sinopoli; Schenato; Censi; Saho; Becker; and the ControlSystems.jl library. Each audit states what the classification adds for that filter, in the showcase's "What the classification adds" sections.
 - A DSM benchmark application.
 - An exploratory galaxy-rotation application: the classification method applied to galaxy data as a method demonstration. It is not a gravity claim.
@@ -30,7 +30,7 @@ One honest qualification, stated on the showcase page itself: the four-shape cla
 
 ## Verification
 
-154 tests pass in the repository. The thesis has a separate public verification repository (Bounded-Failure-Window on GitHub). The thesis's Declaration names the AI systems used in the work (Gemini, Claude, ChatGPT, Grok, Muse, NotebookLM); the author discloses AI use in his research, and the results are published so they can be checked and repeated.
+315 tests pass in the repository. The thesis has a separate public verification repository (Bounded-Failure-Window on GitHub). The thesis's Declaration names the AI systems used in the work (Gemini, Claude, ChatGPT, Grok, Muse, NotebookLM); the author discloses AI use in his research, and the results are published so they can be checked and repeated.
 
 ## Links
 
