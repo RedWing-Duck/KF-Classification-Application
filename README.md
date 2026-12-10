@@ -286,7 +286,7 @@ Honest limits, stated plainly:
     (code in `audits/darksnail_netsnail_lob.py`, runnable check
     `python audits/run_darksnail_netsnail_lob.py`). The bridge
     contract vectors for DarkSnail's CC0-1.0 Rust/WASM32 port live
-    in [bridges/](bridges/) (`kf_reference_vectors.json` with its
+    in [bridges/](https://github.com/RedWing-Duck/KF-Classification-Application/tree/main/bridges) (`kf_reference_vectors.json` with its
     generator and verifiers); this repository remains AGPL-3.0.
 - **Applications of other thesis aspects.**
   - ✅ Correlated noise (thesis §6): both normalisations recomputed
