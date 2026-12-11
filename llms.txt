@@ -12,7 +12,7 @@ The classification and its signature theorem are proved in the author's thesis (
 
 ## Research
 
-- [Thesis (Zenodo)](https://doi.org/10.5281/zenodo.23439074): "Failure-set classification for scalar stationary linear OU filters under fixed error-variance tolerance" — the proved classification, the signature theorem, and the precision-gated equation.
+- [Thesis (Zenodo)](https://doi.org/10.5281/zenodo.23439074): "Shape Classification of Failure-Sets in Stationary Linear Filters" — the proved classification, the signature theorem, and the precision-gated equation.
 - [Full description for LLMs](https://redwing-duck.github.io/KF-Classification-Application/llms-full.txt): The complete description in one file: the classification, the four shapes, what the audits found, the applications, and the stated limits.
 
 ## Optional
