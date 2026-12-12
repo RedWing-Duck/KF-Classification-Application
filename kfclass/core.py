@@ -651,7 +651,7 @@ def analyse(f, df, grid_lo=GRID_LO, grid_hi=GRID_HI, ppd=PPD,
                                "reason": "piece direction undetermined "
                                          "(df zero or mixed on the scan grid)"})
     unresolved.sort(key=lambda u: (u["lo"], u["hi"]))
-    return {"f": f, "turns": turns, "L_minus": Lm, "L_plus": Lp,
+    return {"f": f, "df": df, "turns": turns, "L_minus": Lm, "L_plus": Lp,
             "limit_check": chk, "pieces": pieces,
             "unresolved": unresolved,
             "df_underflow_count": df_underflow_count,
@@ -671,33 +671,78 @@ def critical(A):
     return [v for v in c if np.isfinite(v)]
 
 
-def classify(A, R2, crossings=True):
-    """Classify the failure set ``F(R2) = {sigma2 > R2}`` of an analysis.
+def _piece_range(A, j, P):
+    """``(lo_v, hi_v, lo_src, hi_src)``: the extreme values of piece
+    ``j`` and where each extreme sits.
 
-    Returns ``{"class": cls, "components": [(lo, hi), ...]}`` where the
-    component endpoints are in log10(theta) coordinates and ``cls`` is
-    either the string ``"All"`` or a tuple ``(ell, u, k)`` counting
-    components touching the left end, the right end, and the bounded
-    interior components.  Use :func:`name` for the human-readable class.
+    A source is ``("turn", i)`` for the turning point
+    ``A["turns"][i]`` or ``("limit", "L_minus" / "L_plus")`` for an
+    endpoint limit.  For a directionless piece (finding 1 of the
+    2026-12-09 review: never assume it is monotone) the extremes are
+    the endpoint range as-is; analyse() has already flagged such a
+    piece in ``A["unresolved"]``.  When both endpoints attain the
+    same extreme, a turning-point source is preferred, so that a
+    borderline extreme can be refined by :func:`separate_borderline`.
     """
+    turns = A["turns"]
+    left = ("turn", j - 1) if j > 0 else ("limit", "L_minus")
+    right = ("turn", j) if j < len(turns) else ("limit", "L_plus")
+    if P["dir"] > 0:
+        return P["a"], P["b"], left, right
+    if P["dir"] < 0:
+        return P["b"], P["a"], right, left
+    if P["a"] < P["b"]:
+        return P["a"], P["b"], left, right
+    if P["b"] < P["a"]:
+        return P["b"], P["a"], right, left
+    src = left if left[0] == "turn" else right
+    return P["a"], P["b"], src, src
+
+
+def _classify_pieces(A, R2, crossings=True):
+    """The piece-by-piece core of :func:`classify`, without the
+    borderline separation step.  Returns the same dict classify
+    returns (including the ``borderline`` list)."""
     f = A["f"]
     parts = []  # per piece: (touch_left, touch_right, crossing x or None)
-    for P in A["pieces"]:
-        if P["dir"] > 0:
-            lo_v, hi_v = P["a"], P["b"]
-        elif P["dir"] < 0:
-            lo_v, hi_v = P["b"], P["a"]
-        else:
-            # Direction undetermined (finding 1 of the 2026-12-09
-            # review): never assume the piece is monotone.  Use the
-            # endpoint range as-is; analyse() has already flagged the
-            # piece in A["unresolved"].
-            lo_v, hi_v = min(P["a"], P["b"]), max(P["a"], P["b"])
-        if _eq(R2, hi_v) or R2 > hi_v:
+    borderline = []
+
+    def _note_borderline(j, P, boundary, value, src):
+        # A decision is borderline when it would flip if the boundary
+        # value moved by EQ_RTOL * max(|value|, |R2|).  The tolerance
+        # only ever flags the decision (directive fixes, 2026-12-11);
+        # it never makes it -- the branch tests below are strict.
+        if not (np.isfinite(value) and np.isfinite(R2)):
+            return
+        if abs(value - R2) <= EQ_RTOL * max(abs(value), abs(R2)):
+            if src[0] == "turn":
+                source = {"kind": "turn", "index": src[1]}
+            else:
+                source = {"kind": "limit", "which": src[1]}
+            borderline.append({"piece": j, "lo": P["lo"], "hi": P["hi"],
+                               "boundary": boundary,
+                               "value": float(value), "R2": float(R2),
+                               "gap": float(value - R2),
+                               "source": source})
+
+    for j, P in enumerate(A["pieces"]):
+        lo_v, hi_v, lo_src, hi_src = _piece_range(A, j, P)
+        if R2 >= hi_v:
+            # Strict comparison: the piece's maximum is at or below
+            # the tolerance, so the piece contributes nothing -- at
+            # exact float equality by the boundary convention (the
+            # failure set {sigma2 > R2} is open).  Until the
+            # 2026-12-11 directive fixes, _eq's EQ_RTOL band decided
+            # this branch, silently returning Empty for a peak that
+            # clears R2 by less than the tolerance.
             parts.append((False, False, None))
-        elif _eq(R2, lo_v) or R2 < lo_v:
+            _note_borderline(j, P, "hi", hi_v, hi_src)
+        elif R2 <= lo_v:
             parts.append((True, True, None))
+            _note_borderline(j, P, "lo", lo_v, lo_src)
         else:
+            _note_borderline(j, P, "hi", hi_v, hi_src)
+            _note_borderline(j, P, "lo", lo_v, lo_src)
             xc = None
             if crossings:
                 with np.errstate(all="ignore"):
@@ -736,9 +781,21 @@ def classify(A, R2, crossings=True):
                    "lo": (A["pieces"][j]["lo"] if tl else xc)}
         if cur is None:
             continue
+        # The join test is strict too: the turning point joins the
+        # two sides exactly when its value is strictly above R2; at
+        # exact float equality the point itself is not in the open
+        # failure set and the components stay separate (the boundary
+        # convention).  Until the 2026-12-11 directive fixes this
+        # also required ``not _eq(turn value, R2)``; the regression
+        # test in tests/test_borderline_tolerance.py proves that
+        # clause shared the tolerance-decides defect -- with the
+        # piece tests strict but the clause kept, a genuine window
+        # whose peak clears R2 by less than EQ_RTOL was split into
+        # two components.  (The other _eq use, analyse()'s endpoint
+        # limit_check, is a consistency flag rather than a
+        # classification decision and was left alone deliberately.)
         joins = (tr and j + 1 < len(parts) and parts[j + 1][0]
-                 and A["turns"][j]["value"] > R2
-                 and not _eq(A["turns"][j]["value"], R2))
+                 and A["turns"][j]["value"] > R2)
         if not joins:
             cur["touch_hi"] = (j == len(parts) - 1) and tr
             cur["hi"] = A["pieces"][j]["hi"] if tr else xc
@@ -748,7 +805,155 @@ def classify(A, R2, crossings=True):
     u = int(any(c["touch_hi"] for c in comps))
     k = sum(1 for c in comps if not c["touch_lo"] and not c["touch_hi"])
     cls = "All" if (len(comps) == 1 and ell and u) else (ell, u, k)
-    return {"class": cls, "components": [(c["lo"], c["hi"]) for c in comps]}
+    return {"class": cls, "components": [(c["lo"], c["hi"]) for c in comps],
+            "borderline": borderline}
+
+
+def classify(A, R2, crossings=True):
+    """Classify the failure set ``F(R2) = {sigma2 > R2}`` of an analysis.
+
+    Returns ``{"class": cls, "components": [(lo, hi), ...],
+    "borderline": [...]}`` where the component endpoints are in
+    log10(theta) coordinates and ``cls`` is either the string
+    ``"All"`` or a tuple ``(ell, u, k)`` counting components touching
+    the left end, the right end, and the bounded interior components.
+    Use :func:`name` for the human-readable class.
+
+    The piece decisions use strict float comparisons; exact float
+    equality with a piece's maximum means the piece contributes
+    nothing, and with its minimum that the piece lies entirely in the
+    failure set (the boundary convention for the open failure set).
+    A decision that would flip if the deciding boundary value moved
+    by ``EQ_RTOL * max(|value|, |R2|)`` is recorded in the result's
+    ``borderline`` list -- each entry names the piece index and
+    range, the boundary (``"hi"`` / ``"lo"``), the boundary value,
+    ``R2``, the signed gap ``value - R2``, and the boundary's source
+    (a turning point or an endpoint limit).  The tolerance flags the
+    decision; it never makes it (directive fixes, 2026-12-11).
+    Borderline entries tied to a turning point are passed to
+    :func:`separate_borderline` automatically before returning.
+    """
+    result = _classify_pieces(A, R2, crossings)
+    if any(e["source"]["kind"] == "turn" for e in result["borderline"]):
+        separate_borderline(A, R2, result)
+    return result
+
+
+def _refine_turn(A, i):
+    """Re-solve turning point ``i`` of ``A``; return its refined value.
+
+    A fresh brentq solve of ``df`` at xtol = 1e-14, bracketed by
+    expanding around the scan's abscissa until the derivative
+    straddles zero, with ``f`` re-evaluated at the refined root.
+    Returns ``None`` when the analysis carries no ``df`` or no
+    straddling bracket is found; the caller then leaves the
+    borderline flag standing.
+    """
+    f, df = A["f"], A.get("df")
+    if df is None:
+        return None
+    t = A["turns"][i]
+    x0 = t["x"]
+    pieces = A["pieces"]
+    span = 1.0
+    if 0 <= i < len(pieces):
+        span = min(span, max(x0 - pieces[i]["lo"], 1e-12))
+    if 0 <= i + 1 < len(pieces):
+        span = min(span, max(pieces[i + 1]["hi"] - x0, 1e-12))
+
+    def g(x):
+        with np.errstate(all="ignore"):
+            return _fin(df(_t(x)))
+
+    if g(x0) == 0.0:
+        return float(f(_t(x0)))
+    h = 0.25 * span
+    for _ in range(80):
+        a, b = x0 - h, x0 + h
+        ga, gb = g(a), g(b)
+        if ga == 0.0:
+            return float(f(_t(a)))
+        if gb == 0.0:
+            return float(f(_t(b)))
+        if np.isfinite(ga) and np.isfinite(gb) and ga * gb < 0.0:
+            try:
+                xr = brentq(g, a, b, xtol=1e-14)
+            except (ValueError, RuntimeError):
+                return None
+            return float(f(_t(xr)))
+        h *= 4.0
+        if h > 8.0:
+            break
+    return None
+
+
+def separate_borderline(A, R2, result):
+    """Try to separate the borderline decisions in a classify result.
+
+    For each borderline entry tied to a turning point, the turning
+    value is recomputed by :func:`_refine_turn` and stored as the
+    entry's ``refined_value``.  If the refined value differs from
+    ``R2`` by more than the ``EQ_RTOL`` band, the entry gains
+    ``separated: True``; otherwise ``separated: False`` and the flag
+    stands -- the refined solve could not separate the peak from the
+    threshold, so the decision stays reported as borderline.  When a
+    separated refined value changes the decision of its piece, the
+    classification is recomputed with the refined turning value in
+    place (the recomputation uses crossings, matching classify's
+    default) and the entry is marked ``decision_changed: True``.
+
+    Endpoint-limit borderlines are not attempted: a limit is the
+    value of ``f`` at the scan's asymptotic probes, not the root of a
+    local equation, so there is nothing to re-solve; those entries
+    stay flagged, with ``separated: False`` and a note.  The same
+    applies when the analysis carries no ``df`` (for example a
+    certified analysis built by :mod:`kfclass.interval`).  The
+    function is conservative throughout: when in doubt, the flag
+    stays.
+    """
+    entries = result.get("borderline") or []
+    patched = None  # working copy of A with refined turning values
+    for e in entries:
+        src = e.get("source") or {}
+        if src.get("kind") != "turn":
+            e["separated"] = False
+            e["note"] = ("endpoint-limit borderline: a limit has no "
+                         "local solve to refine; flag stands")
+            continue
+        i = src["index"]
+        refined = _refine_turn(patched if patched is not None else A, i)
+        if refined is None:
+            e["separated"] = False
+            e["note"] = ("turning point could not be re-solved (no "
+                         "df, or no straddling bracket); flag stands")
+            continue
+        e["refined_value"] = refined
+        band = EQ_RTOL * max(abs(refined), abs(R2))
+        e["separated"] = bool(abs(refined - R2) > band)
+        if not e["separated"]:
+            continue
+        scan_value = e["value"]
+        if e["boundary"] == "hi":
+            changed = (R2 >= refined) != (R2 >= scan_value)
+        else:
+            changed = (R2 <= refined) != (R2 <= scan_value)
+        if not changed:
+            continue
+        if patched is None:
+            patched = dict(A)
+            patched["turns"] = [dict(t) for t in A["turns"]]
+            patched["pieces"] = [dict(p) for p in A["pieces"]]
+        patched["turns"][i]["value"] = refined
+        # Piece p's "b" and piece p+1's "a" are both turns[p]'s value.
+        if 0 <= i < len(patched["pieces"]):
+            patched["pieces"][i]["b"] = refined
+        if 0 <= i + 1 < len(patched["pieces"]):
+            patched["pieces"][i + 1]["a"] = refined
+        new = _classify_pieces(patched, R2, crossings=True)
+        result["class"] = new["class"]
+        result["components"] = new["components"]
+        e["decision_changed"] = True
+    return result
 
 
 NAMES = {(0, 0, 0): "Empty", (1, 0, 0): "lower ray", (0, 1, 0): "upper ray",
