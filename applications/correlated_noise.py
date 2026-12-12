@@ -88,6 +88,20 @@ def window_matched_variance(R2, lam=1.0, Sig=1.0, v=1.0):
     search over any fixed tau range misses extreme tolerances -- at
     R2 = 1e-7 the edges sit near 2.5e-15 and 4.0e14.
 
+    The closed form is evaluated in a scaled form that never squares
+    A_req (directive fixes, 2026-12-11): A_req is formed by staged
+    division, ((C - B R2) / R2) / R2, and the large root as
+
+        tau_+ = (A_req / (2 lam^2)) * ((1 + 2 lam / A_req)
+                                       + sqrt(1 + 4 lam / A_req)),
+
+    which is algebraically identical to ((2 lam + A_req)
+    + sqrt(A_req (A_req + 4 lam))) / (2 lam^2) -- factor A_req out of
+    the root -- but at R2 = 1e-90, where A_req ~ 4e180 still fits in
+    float64 while the product A_req * (A_req + 4 lam) overflows, the
+    unfactored form returned (0, inf); the scaled form returns the
+    correct edges (2.5e-181, 4.0e180).
+
     Raises ``ValueError`` for ``R2 <= 0``: the thesis's hypothesis
     H1 requires a positive tolerance.  (Before 2026-12-09 this
     returned a bogus window at R2 = -1 and raised ZeroDivisionError
@@ -100,8 +114,13 @@ def window_matched_variance(R2, lam=1.0, Sig=1.0, v=1.0):
         return None
     B = 4.0 * (Sig + lam * v)
     C = 4.0 * Sig * v
-    A_req = (C - B * R2) / R2 ** 2
-    tau_plus = ((2.0 * lam + A_req) + np.sqrt(A_req * (A_req + 4.0 * lam))) / (2.0 * lam ** 2)
+    # Scaled evaluation (directive fixes, 2026-12-11): staged division
+    # for A_req, and tau_plus factored so A_req is never squared --
+    # see the docstring. tau_minus still follows from the product of
+    # the roots, tau_- * tau_+ = 1 / lam^2.
+    A_req = ((C - B * R2) / R2) / R2
+    tau_plus = (A_req / (2.0 * lam ** 2)) * (
+        (1.0 + 2.0 * lam / A_req) + np.sqrt(1.0 + 4.0 * lam / A_req))
     tau_minus = 1.0 / (lam ** 2 * tau_plus)
     return float(tau_minus), float(tau_plus)
 
