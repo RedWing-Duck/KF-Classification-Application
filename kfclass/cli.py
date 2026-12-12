@@ -154,12 +154,19 @@ def main(argv=None):
     result = classify(A, args.R2)
     cls_name = name(result["class"])
     comps = _components_theta(result)
+    if result.get("borderline"):
+        print(f"warning: {len(result['borderline'])} borderline "
+              "decision(s): the decision is within the equality "
+              "tolerance of a critical value and should be treated as "
+              "unresolved unless a higher-precision or interval check "
+              "separates them.", file=sys.stderr)
     if args.json:
         out = {
             "sweep": args.sweep,
             "Pi": args.Pi, "Pi0": args.Pi0, "c": args.c, "R2": args.R2,
             "class": cls_name,
             "components_theta": comps,
+            "borderline": result["borderline"],
             "signature": signature_dict(A),
         }
         print(json.dumps(_clean_json(out), indent=2))
