@@ -180,9 +180,21 @@ def test_certified_agrees_with_float(Pi0, analysis20, analysis28):
         _, m, _, M = _band(A_float)
         r2_values = [m, 0.5 * (m + M)]
     for R2 in r2_values:
-        got = name(classify(A, R2)["class"])
-        want = name(classify(A_float, R2)["class"])
-        assert got == want, f"R2={R2}: certified {got} != float {want}"
+        got_r = classify(A, R2)
+        want_r = classify(A_float, R2)
+        got, want = name(got_r["class"]), name(want_r["class"])
+        if got != want:
+            # Tolerated ONLY where both classifiers themselves declare
+            # the decision borderline (within the equality tolerance of
+            # a critical value): the 2026-12-11 directive fix makes
+            # classify() decide by strict comparison and flag the band,
+            # and at R2 exactly equal to one side's computed maximum a
+            # one-ulp difference in that maximum (here 1.7e-18) may
+            # legitimately split the strict decisions.  A disagreement
+            # anywhere else is a real failure.
+            assert got_r["borderline"] and want_r["borderline"], (
+                f"R2={R2}: certified {got} != float {want} without a "
+                f"borderline flag on both sides")
 
 
 # ------------------------------------------------------- showcase case
