@@ -1,0 +1,1533 @@
+{
+  "status": "exploratory -- no verdict on claims (a) or (b)",
+  "design": {
+    "points": "offsets -0.2, -0.05, +0.05, +0.2 decades at both edges of W1, W2, W3 (same sweeps and R2 rule as scored Check 2); point_index in window, edge (lo, hi), offset order",
+    "N_runs": 500,
+    "dt": 0.01,
+    "band": [
+      0.8798719825237492,
+      1.1277030586885703
+    ],
+    "seed_base_part_a": 20261217,
+    "seed_base_part_b": 20261218,
+    "harness_seeds": "base + 24 (Pi = 20), base + 25 (Pi = 100)"
+  },
+  "harness_checks": {
+    "part_a": [
+      {
+        "Pi": 20.0,
+        "G": 0.18321595661992318,
+        "seed": 20261241,
+        "matched_belief": false,
+        "NEES": 1.00979816089778,
+        "NIS": 0.9931350725934129,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": false,
+        "NIS_exit": false,
+        "inside_band": true,
+        "diagnostic_simulated_variance": 0.009250556802096292,
+        "diagnostic_rel_dev": 0.00979816089777974
+      },
+      {
+        "Pi": 100.0,
+        "G": 0.7320508075688772,
+        "seed": 20261242,
+        "matched_belief": false,
+        "NEES": 1.0072441462360218,
+        "NIS": 1.016444130271162,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": false,
+        "NIS_exit": false,
+        "inside_band": true,
+        "diagnostic_simulated_variance": 0.0073735389067110385,
+        "diagnostic_rel_dev": 0.0072441462360215425
+      }
+    ],
+    "part_b": [
+      {
+        "Pi": 20.0,
+        "G": 0.18321595661992318,
+        "seed": 20261242,
+        "matched_belief": true,
+        "NEES": 1.0186992211364179,
+        "NIS": 1.014477540352724,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": false,
+        "NIS_exit": false,
+        "inside_band": true,
+        "diagnostic_simulated_variance": 0.009332097615423975,
+        "diagnostic_rel_dev": 0.018699221136417865
+      },
+      {
+        "Pi": 100.0,
+        "G": 0.7320508075688772,
+        "seed": 20261243,
+        "matched_belief": true,
+        "NEES": 0.9967958372016156,
+        "NIS": 1.0082597241550313,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": false,
+        "NIS_exit": false,
+        "inside_band": true,
+        "diagnostic_simulated_variance": 0.007297051976047378,
+        "diagnostic_rel_dev": -0.0032041627983844245
+      }
+    ]
+  },
+  "part_a": [
+    {
+      "window": "W1",
+      "edge": "lo",
+      "edge_log10_Pi": 0.15897986915017978,
+      "offset_decades": -0.2,
+      "inside_window": false,
+      "Pi": 0.9098710964046477,
+      "G": 0.13054185157952922,
+      "seed": 20261217,
+      "classification": {
+        "sigma2": 0.01712860914088608,
+        "R2": 0.02006583509747431,
+        "fail": false,
+        "sigma2_over_P": 1.7206181957514424
+      },
+      "consistency": {
+        "NEES": 1.7082062032464052,
+        "NIS": 1.021766698689674,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": true,
+        "NIS_exit": false,
+        "exit": true
+      },
+      "diagnostic_simulated_variance": 0.017005048801466593,
+      "diagnostic_rel_dev": -0.0072136819985312295,
+      "point_index": 0
+    },
+    {
+      "window": "W1",
+      "edge": "lo",
+      "edge_log10_Pi": 0.15897986915017978,
+      "offset_decades": -0.05,
+      "inside_window": false,
+      "Pi": 1.2852270844386344,
+      "G": 0.18114353387071655,
+      "seed": 20261218,
+      "classification": {
+        "sigma2": 0.019274067791845758,
+        "R2": 0.02006583509747431,
+        "fail": false,
+        "sigma2_over_P": 1.9397139702839177
+      },
+      "consistency": {
+        "NEES": 1.9701366059401082,
+        "NIS": 1.0218640372013992,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": true,
+        "NIS_exit": false,
+        "exit": true
+      },
+      "diagnostic_simulated_variance": 0.019576363878293083,
+      "diagnostic_rel_dev": 0.015684083386653613,
+      "point_index": 1
+    },
+    {
+      "window": "W1",
+      "edge": "lo",
+      "edge_log10_Pi": 0.15897986915017978,
+      "offset_decades": 0.05,
+      "inside_window": true,
+      "Pi": 1.6180050365259249,
+      "G": 0.22453575625393732,
+      "seed": 20261219,
+      "classification": {
+        "sigma2": 0.020889364759249643,
+        "R2": 0.02006583509747431,
+        "fail": true,
+        "sigma2_over_P": 2.1057014751956613
+      },
+      "consistency": {
+        "NEES": 2.0660407778780154,
+        "NIS": 0.9967312836731168,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": true,
+        "NIS_exit": false,
+        "exit": true
+      },
+      "diagnostic_simulated_variance": 0.02049591545856113,
+      "diagnostic_rel_dev": -0.018834909784142484,
+      "point_index": 2
+    },
+    {
+      "window": "W1",
+      "edge": "lo",
+      "edge_log10_Pi": 0.15897986915017978,
+      "offset_decades": 0.2,
+      "inside_window": true,
+      "Pi": 2.2854928614815795,
+      "G": 0.307665557457584,
+      "seed": 20261220,
+      "classification": {
+        "sigma2": 0.02348342376462166,
+        "R2": 0.02006583509747431,
+        "fail": true,
+        "sigma2_over_P": 2.3748781270259554
+      },
+      "consistency": {
+        "NEES": 2.3744348823024946,
+        "NIS": 1.0012065122361888,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": true,
+        "NIS_exit": false,
+        "exit": true
+      },
+      "diagnostic_simulated_variance": 0.023479040843429194,
+      "diagnostic_rel_dev": -0.0001866389346117936,
+      "point_index": 3
+    },
+    {
+      "window": "W1",
+      "edge": "hi",
+      "edge_log10_Pi": 1.5992011407683044,
+      "offset_decades": -0.2,
+      "inside_window": true,
+      "Pi": 25.0727021065548,
+      "G": 1.6688173285427597,
+      "seed": 20261221,
+      "classification": {
+        "sigma2": 0.024556764166162412,
+        "R2": 0.02006583509747431,
+        "fail": true,
+        "sigma2_over_P": 2.732355437588087
+      },
+      "consistency": {
+        "NEES": 2.7487325958736424,
+        "NIS": 0.9958844821484064,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": true,
+        "NIS_exit": false,
+        "exit": true
+      },
+      "diagnostic_simulated_variance": 0.02470395219602038,
+      "diagnostic_rel_dev": 0.005993787653048477,
+      "point_index": 4
+    },
+    {
+      "window": "W1",
+      "edge": "hi",
+      "edge_log10_Pi": 1.5992011407683044,
+      "offset_decades": -0.05,
+      "inside_window": true,
+      "Pi": 35.416133070650666,
+      "G": 1.917282807815094,
+      "seed": 20261222,
+      "classification": {
+        "sigma2": 0.021217304092607532,
+        "R2": 0.02006583509747431,
+        "fail": true,
+        "sigma2_over_P": 2.44744592149222
+      },
+      "consistency": {
+        "NEES": 2.4558275847534023,
+        "NIS": 1.0131109771170075,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": true,
+        "NIS_exit": false,
+        "exit": true
+      },
+      "diagnostic_simulated_variance": 0.021289966085525393,
+      "diagnostic_rel_dev": 0.0034246571855081065,
+      "point_index": 5
+    },
+    {
+      "window": "W1",
+      "edge": "hi",
+      "edge_log10_Pi": 1.5992011407683044,
+      "offset_decades": 0.05,
+      "inside_window": false,
+      "Pi": 44.58626991012592,
+      "G": 2.0710099827178112,
+      "seed": 20261223,
+      "classification": {
+        "sigma2": 0.018918430847788523,
+        "R2": 0.02006583509747431,
+        "fail": false,
+        "sigma2_over_P": 2.246942113702882
+      },
+      "consistency": {
+        "NEES": 2.200128807383162,
+        "NIS": 1.001763801131912,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": true,
+        "NIS_exit": false,
+        "exit": true
+      },
+      "diagnostic_simulated_variance": 0.018524279929095527,
+      "diagnostic_rel_dev": -0.020834228899014096,
+      "point_index": 6
+    },
+    {
+      "window": "W1",
+      "edge": "hi",
+      "edge_log10_Pi": 1.5992011407683044,
+      "offset_decades": 0.2,
+      "inside_window": false,
+      "Pi": 62.97978022273665,
+      "G": 2.2769322859262062,
+      "seed": 20261224,
+      "classification": {
+        "sigma2": 0.01561198130240799,
+        "R2": 0.02006583509747431,
+        "fail": false,
+        "sigma2_over_P": 1.9539917797457023
+      },
+      "consistency": {
+        "NEES": 1.9481988148445741,
+        "NIS": 1.004585480053331,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": true,
+        "NIS_exit": false,
+        "exit": true
+      },
+      "diagnostic_simulated_variance": 0.015565696737314436,
+      "diagnostic_rel_dev": -0.002964682329360424,
+      "point_index": 7
+    },
+    {
+      "window": "W2",
+      "edge": "lo",
+      "edge_log10_Pi": 0.18460340920229976,
+      "offset_decades": -0.2,
+      "inside_window": false,
+      "Pi": 0.9651690994019353,
+      "G": 0.04603679058469737,
+      "seed": 20261225,
+      "classification": {
+        "sigma2": 0.010609507440202557,
+        "R2": 0.010877223398316208,
+        "fail": false,
+        "sigma2_over_P": 1.0660462557749397
+      },
+      "consistency": {
+        "NEES": 1.0750897364918441,
+        "NIS": 1.0079077451510643,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": false,
+        "NIS_exit": false,
+        "exit": false
+      },
+      "diagnostic_simulated_variance": 0.010699509985056092,
+      "diagnostic_rel_dev": 0.008483197298348566,
+      "point_index": 8
+    },
+    {
+      "window": "W2",
+      "edge": "lo",
+      "edge_log10_Pi": 0.18460340920229976,
+      "offset_decades": -0.05,
+      "inside_window": false,
+      "Pi": 1.3633375898149647,
+      "G": 0.06381669456297596,
+      "seed": 20261226,
+      "classification": {
+        "sigma2": 0.010804119882864272,
+        "R2": 0.010877223398316208,
+        "fail": false,
+        "sigma2_over_P": 1.0877272889104155
+      },
+      "consistency": {
+        "NEES": 1.0817140571241224,
+        "NIS": 1.0095112231627952,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": false,
+        "NIS_exit": false,
+        "exit": false
+      },
+      "diagnostic_simulated_variance": 0.010744391973336839,
+      "diagnostic_rel_dev": -0.005528253127046856,
+      "point_index": 9
+    },
+    {
+      "window": "W2",
+      "edge": "lo",
+      "edge_log10_Pi": 0.18460340920229976,
+      "offset_decades": 0.05,
+      "inside_window": true,
+      "Pi": 1.716340336672272,
+      "G": 0.07903451088275205,
+      "seed": 20261227,
+      "classification": {
+        "sigma2": 0.01095396051293788,
+        "R2": 0.010877223398316208,
+        "fail": true,
+        "sigma2_over_P": 1.1047170979087642
+      },
+      "consistency": {
+        "NEES": 1.1283154028285831,
+        "NIS": 0.9871553175277059,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": true,
+        "NIS_exit": false,
+        "exit": true
+      },
+      "diagnostic_simulated_variance": 0.01118795245599126,
+      "diagnostic_rel_dev": 0.021361400999849067,
+      "point_index": 10
+    },
+    {
+      "window": "W2",
+      "edge": "lo",
+      "edge_log10_Pi": 0.18460340920229976,
+      "offset_decades": 0.2,
+      "inside_window": true,
+      "Pi": 2.424395164900042,
+      "G": 0.10811418310603291,
+      "seed": 20261228,
+      "classification": {
+        "sigma2": 0.011199782343861724,
+        "R2": 0.010877223398316208,
+        "fail": true,
+        "sigma2_over_P": 1.133393884219015
+      },
+      "consistency": {
+        "NEES": 1.1471524932151262,
+        "NIS": 1.005559511218268,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": true,
+        "NIS_exit": false,
+        "exit": true
+      },
+      "diagnostic_simulated_variance": 0.011335739867769595,
+      "diagnostic_rel_dev": 0.012139300544745435,
+      "point_index": 11
+    },
+    {
+      "window": "W2",
+      "edge": "hi",
+      "edge_log10_Pi": 1.2903645946910285,
+      "offset_decades": -0.2,
+      "inside_window": true,
+      "Pi": 12.313020277721657,
+      "G": 0.3810544533409314,
+      "seed": 20261229,
+      "classification": {
+        "sigma2": 0.011510262238244398,
+        "R2": 0.010877223398316208,
+        "fail": true,
+        "sigma2_over_P": 1.2179931243837703
+      },
+      "consistency": {
+        "NEES": 1.2027950599961035,
+        "NIS": 0.9810059738399785,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": true,
+        "NIS_exit": false,
+        "exit": true
+      },
+      "diagnostic_simulated_variance": 0.011366637694629445,
+      "diagnostic_rel_dev": -0.012477955813877228,
+      "point_index": 12
+    },
+    {
+      "window": "W2",
+      "edge": "hi",
+      "edge_log10_Pi": 1.2903645946910285,
+      "offset_decades": -0.05,
+      "inside_window": true,
+      "Pi": 17.39260342998313,
+      "G": 0.46513486183304725,
+      "seed": 20261230,
+      "classification": {
+        "sigma2": 0.011070387427149499,
+        "R2": 0.010877223398316208,
+        "fail": true,
+        "sigma2_over_P": 1.196138929396184
+      },
+      "consistency": {
+        "NEES": 1.1928643167204265,
+        "NIS": 0.9748602577881404,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": true,
+        "NIS_exit": false,
+        "exit": true
+      },
+      "diagnostic_simulated_variance": 0.011040080553839395,
+      "diagnostic_rel_dev": -0.0027376524543104575,
+      "point_index": 13
+    },
+    {
+      "window": "W2",
+      "edge": "hi",
+      "edge_log10_Pi": 1.2903645946910285,
+      "offset_decades": 0.05,
+      "inside_window": false,
+      "Pi": 21.89599043526416,
+      "G": 0.522627349485791,
+      "seed": 20261231,
+      "classification": {
+        "sigma2": 0.010663935651664663,
+        "R2": 0.010877223398316208,
+        "fail": false,
+        "sigma2_over_P": 1.1725706082836207
+      },
+      "consistency": {
+        "NEES": 1.212070856753247,
+        "NIS": 0.9906237816209368,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": true,
+        "NIS_exit": false,
+        "exit": true
+      },
+      "diagnostic_simulated_variance": 0.011023170400454285,
+      "diagnostic_rel_dev": 0.033686882641076776,
+      "point_index": 14
+    },
+    {
+      "window": "W2",
+      "edge": "hi",
+      "edge_log10_Pi": 1.2903645946910285,
+      "offset_decades": 0.2,
+      "inside_window": false,
+      "Pi": 30.928908566511343,
+      "G": 0.6072957272610563,
+      "seed": 20261232,
+      "classification": {
+        "sigma2": 0.009931085115238072,
+        "R2": 0.010877223398316208,
+        "fail": false,
+        "sigma2_over_P": 1.1282872326212972
+      },
+      "consistency": {
+        "NEES": 1.134177937586429,
+        "NIS": 1.0140689237813032,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": true,
+        "NIS_exit": false,
+        "exit": true
+      },
+      "diagnostic_simulated_variance": 0.009982934582914457,
+      "diagnostic_rel_dev": 0.005220926723991992,
+      "point_index": 15
+    },
+    {
+      "window": "W3",
+      "edge": "lo",
+      "edge_log10_Pi": 1.146362355376927,
+      "offset_decades": -0.2,
+      "inside_window": false,
+      "Pi": 8.838170092067413,
+      "G": 0.16337813369982457,
+      "seed": 20261233,
+      "classification": {
+        "sigma2": 0.00989365728141542,
+        "R2": 0.01043260721913956,
+        "fail": false,
+        "sigma2_over_P": 1.0313085332984102
+      },
+      "consistency": {
+        "NEES": 1.0125568262069282,
+        "NIS": 1.0059545736950066,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": false,
+        "NIS_exit": false,
+        "exit": false
+      },
+      "diagnostic_simulated_variance": 0.00971376643651835,
+      "diagnostic_rel_dev": -0.018182441515837033,
+      "point_index": 16
+    },
+    {
+      "window": "W3",
+      "edge": "lo",
+      "edge_log10_Pi": 1.146362355376927,
+      "offset_decades": -0.05,
+      "inside_window": false,
+      "Pi": 12.484247080807163,
+      "G": 0.28038971596968465,
+      "seed": 20261234,
+      "classification": {
+        "sigma2": 0.010269298207417444,
+        "R2": 0.01043260721913956,
+        "fail": false,
+        "sigma2_over_P": 1.0874637812561376
+      },
+      "consistency": {
+        "NEES": 1.1090162921426567,
+        "NIS": 1.0051070846997978,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": false,
+        "NIS_exit": false,
+        "exit": false
+      },
+      "diagnostic_simulated_variance": 0.010472826053794652,
+      "diagnostic_rel_dev": 0.019819060880927664,
+      "point_index": 17
+    },
+    {
+      "window": "W3",
+      "edge": "lo",
+      "edge_log10_Pi": 1.146362355376927,
+      "offset_decades": 0.05,
+      "inside_window": true,
+      "Pi": 15.716735897145291,
+      "G": 0.3817770634414496,
+      "seed": 20261235,
+      "classification": {
+        "sigma2": 0.01059280542359607,
+        "R2": 0.01043260721913956,
+        "fail": true,
+        "sigma2_over_P": 1.1368433838442071
+      },
+      "consistency": {
+        "NEES": 1.1361113879743545,
+        "NIS": 0.9883627398207026,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": true,
+        "NIS_exit": false,
+        "exit": true
+      },
+      "diagnostic_simulated_variance": 0.010585984880036231,
+      "diagnostic_rel_dev": -0.0006438845317261466,
+      "point_index": 18
+    },
+    {
+      "window": "W3",
+      "edge": "lo",
+      "edge_log10_Pi": 1.146362355376927,
+      "offset_decades": 0.2,
+      "inside_window": true,
+      "Pi": 22.200479533637907,
+      "G": 0.5520020816251469,
+      "seed": 20261236,
+      "classification": {
+        "sigma2": 0.010865066758132588,
+        "R2": 0.01043260721913956,
+        "fail": true,
+        "sigma2_over_P": 1.196064305620368
+      },
+      "consistency": {
+        "NEES": 1.2266251936212536,
+        "NIS": 0.9907503422323766,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": true,
+        "NIS_exit": false,
+        "exit": true
+      },
+      "diagnostic_simulated_variance": 0.011142682340135272,
+      "diagnostic_rel_dev": 0.025551208122571945,
+      "point_index": 19
+    },
+    {
+      "window": "W3",
+      "edge": "hi",
+      "edge_log10_Pi": 1.5236308060144308,
+      "offset_decades": -0.2,
+      "inside_window": true,
+      "Pi": 21.06836365652508,
+      "G": 0.5259966807390717,
+      "seed": 20261237,
+      "classification": {
+        "sigma2": 0.010855898724892146,
+        "R2": 0.01043260721913956,
+        "fail": true,
+        "sigma2_over_P": 1.1899210765574706
+      },
+      "consistency": {
+        "NEES": 1.1749737284331703,
+        "NIS": 1.0202880151278866,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": true,
+        "NIS_exit": false,
+        "exit": true
+      },
+      "diagnostic_simulated_variance": 0.010719530943330901,
+      "diagnostic_rel_dev": -0.01256162985829623,
+      "point_index": 20
+    },
+    {
+      "window": "W3",
+      "edge": "hi",
+      "edge_log10_Pi": 1.5236308060144308,
+      "offset_decades": -0.05,
+      "inside_window": true,
+      "Pi": 29.759854668607204,
+      "G": 0.6888730784308082,
+      "seed": 20261238,
+      "classification": {
+        "sigma2": 0.010641962510429806,
+        "R2": 0.01043260721913956,
+        "fail": true,
+        "sigma2_over_P": 1.204143975855941
+      },
+      "consistency": {
+        "NEES": 1.1985653814195472,
+        "NIS": 1.0154541520612324,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": true,
+        "NIS_exit": false,
+        "exit": true
+      },
+      "diagnostic_simulated_variance": 0.010592660106362393,
+      "diagnostic_rel_dev": -0.004632830083651673,
+      "point_index": 21
+    },
+    {
+      "window": "W3",
+      "edge": "hi",
+      "edge_log10_Pi": 1.5236308060144308,
+      "offset_decades": 0.05,
+      "inside_window": false,
+      "Pi": 37.465437293610904,
+      "G": 0.7782285887395847,
+      "seed": 20261239,
+      "classification": {
+        "sigma2": 0.010168909750321415,
+        "R2": 0.01043260721913956,
+        "fail": false,
+        "sigma2_over_P": 1.1809227906962023
+      },
+      "consistency": {
+        "NEES": 1.1715295090768465,
+        "NIS": 0.9923895063280673,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": true,
+        "NIS_exit": false,
+        "exit": true
+      },
+      "diagnostic_simulated_variance": 0.010088024332748712,
+      "diagnostic_rel_dev": -0.00795418777024215,
+      "point_index": 22
+    },
+    {
+      "window": "W3",
+      "edge": "hi",
+      "edge_log10_Pi": 1.5236308060144308,
+      "offset_decades": 0.2,
+      "inside_window": false,
+      "Pi": 52.9213368029349,
+      "G": 0.8750260839703162,
+      "seed": 20261240,
+      "classification": {
+        "sigma2": 0.009191362720063432,
+        "R2": 0.01043260721913956,
+        "fail": false,
+        "sigma2_over_P": 1.1189205741532031
+      },
+      "consistency": {
+        "NEES": 1.1304495976932576,
+        "NIS": 0.9847941446780343,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": true,
+        "NIS_exit": false,
+        "exit": true
+      },
+      "diagnostic_simulated_variance": 0.009286067777430875,
+      "diagnostic_rel_dev": 0.01030370144795989,
+      "point_index": 23
+    }
+  ],
+  "part_b": [
+    {
+      "window": "W1",
+      "edge": "lo",
+      "edge_log10_Pi": 0.15897986915017978,
+      "offset_decades": -0.2,
+      "inside_window": false,
+      "Pi": 0.9098710964046477,
+      "G": 0.13054185157952922,
+      "seed": 20261218,
+      "classification": {
+        "sigma2": 0.01712860914088608,
+        "R2": 0.02006583509747431,
+        "fail": false,
+        "sigma2_over_P": 1.7206181957514424
+      },
+      "consistency": {
+        "NEES": 1.0127544930023407,
+        "NIS": 1.0217469752988975,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": false,
+        "NIS_exit": false,
+        "exit": false
+      },
+      "diagnostic_simulated_variance": 0.017347075866313334,
+      "diagnostic_rel_dev": 0.012754493002340217,
+      "point_index": 0
+    },
+    {
+      "window": "W1",
+      "edge": "lo",
+      "edge_log10_Pi": 0.15897986915017978,
+      "offset_decades": -0.05,
+      "inside_window": false,
+      "Pi": 1.2852270844386344,
+      "G": 0.18114353387071655,
+      "seed": 20261219,
+      "classification": {
+        "sigma2": 0.019274067791845758,
+        "R2": 0.02006583509747431,
+        "fail": false,
+        "sigma2_over_P": 1.9397139702839177
+      },
+      "consistency": {
+        "NEES": 0.9823301352587409,
+        "NIS": 0.9967082878295145,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": false,
+        "NIS_exit": false,
+        "exit": false
+      },
+      "diagnostic_simulated_variance": 0.018933497620949983,
+      "diagnostic_rel_dev": -0.0176698647412592,
+      "point_index": 1
+    },
+    {
+      "window": "W1",
+      "edge": "lo",
+      "edge_log10_Pi": 0.15897986915017978,
+      "offset_decades": 0.05,
+      "inside_window": true,
+      "Pi": 1.6180050365259249,
+      "G": 0.22453575625393732,
+      "seed": 20261220,
+      "classification": {
+        "sigma2": 0.020889364759249643,
+        "R2": 0.02006583509747431,
+        "fail": true,
+        "sigma2_over_P": 2.1057014751956613
+      },
+      "consistency": {
+        "NEES": 0.9981256248128076,
+        "NIS": 1.0008972612049871,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": false,
+        "NIS_exit": false,
+        "exit": false
+      },
+      "diagnostic_simulated_variance": 0.020850210252268693,
+      "diagnostic_rel_dev": -0.0018743751871924674,
+      "point_index": 2
+    },
+    {
+      "window": "W1",
+      "edge": "lo",
+      "edge_log10_Pi": 0.15897986915017978,
+      "offset_decades": 0.2,
+      "inside_window": true,
+      "Pi": 2.2854928614815795,
+      "G": 0.307665557457584,
+      "seed": 20261221,
+      "classification": {
+        "sigma2": 0.02348342376462166,
+        "R2": 0.02006583509747431,
+        "fail": true,
+        "sigma2_over_P": 2.3748781270259554
+      },
+      "consistency": {
+        "NEES": 0.9944468404942544,
+        "NIS": 0.9909066206943068,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": false,
+        "NIS_exit": false,
+        "exit": false
+      },
+      "diagnostic_simulated_variance": 0.0233530165667157,
+      "diagnostic_rel_dev": -0.005553159505745642,
+      "point_index": 3
+    },
+    {
+      "window": "W1",
+      "edge": "hi",
+      "edge_log10_Pi": 1.5992011407683044,
+      "offset_decades": -0.2,
+      "inside_window": true,
+      "Pi": 25.0727021065548,
+      "G": 1.6688173285427597,
+      "seed": 20261222,
+      "classification": {
+        "sigma2": 0.024556764166162412,
+        "R2": 0.02006583509747431,
+        "fail": true,
+        "sigma2_over_P": 2.732355437588087
+      },
+      "consistency": {
+        "NEES": 1.0014280577240666,
+        "NIS": 1.0089273167224706,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": false,
+        "NIS_exit": false,
+        "exit": false
+      },
+      "diagnostic_simulated_variance": 0.024591832642907985,
+      "diagnostic_rel_dev": 0.0014280577240666226,
+      "point_index": 4
+    },
+    {
+      "window": "W1",
+      "edge": "hi",
+      "edge_log10_Pi": 1.5992011407683044,
+      "offset_decades": -0.05,
+      "inside_window": true,
+      "Pi": 35.416133070650666,
+      "G": 1.917282807815094,
+      "seed": 20261223,
+      "classification": {
+        "sigma2": 0.021217304092607532,
+        "R2": 0.02006583509747431,
+        "fail": true,
+        "sigma2_over_P": 2.44744592149222
+      },
+      "consistency": {
+        "NEES": 0.9792176418461619,
+        "NIS": 0.9970473241838743,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": false,
+        "NIS_exit": false,
+        "exit": false
+      },
+      "diagnostic_simulated_variance": 0.02077635847989607,
+      "diagnostic_rel_dev": -0.020782358153838,
+      "point_index": 5
+    },
+    {
+      "window": "W1",
+      "edge": "hi",
+      "edge_log10_Pi": 1.5992011407683044,
+      "offset_decades": 0.05,
+      "inside_window": false,
+      "Pi": 44.58626991012592,
+      "G": 2.0710099827178112,
+      "seed": 20261224,
+      "classification": {
+        "sigma2": 0.018918430847788523,
+        "R2": 0.02006583509747431,
+        "fail": false,
+        "sigma2_over_P": 2.246942113702882
+      },
+      "consistency": {
+        "NEES": 0.9977267197180459,
+        "NIS": 1.0000097424888859,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": false,
+        "NIS_exit": false,
+        "exit": false
+      },
+      "diagnostic_simulated_variance": 0.018875423951976743,
+      "diagnostic_rel_dev": -0.0022732802819536158,
+      "point_index": 6
+    },
+    {
+      "window": "W1",
+      "edge": "hi",
+      "edge_log10_Pi": 1.5992011407683044,
+      "offset_decades": 0.2,
+      "inside_window": false,
+      "Pi": 62.97978022273665,
+      "G": 2.2769322859262062,
+      "seed": 20261225,
+      "classification": {
+        "sigma2": 0.01561198130240799,
+        "R2": 0.02006583509747431,
+        "fail": false,
+        "sigma2_over_P": 1.9539917797457023
+      },
+      "consistency": {
+        "NEES": 1.0086075172943367,
+        "NIS": 1.0092368313735132,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": false,
+        "NIS_exit": false,
+        "exit": false
+      },
+      "diagnostic_simulated_variance": 0.01574636170146733,
+      "diagnostic_rel_dev": 0.00860751729433673,
+      "point_index": 7
+    },
+    {
+      "window": "W2",
+      "edge": "lo",
+      "edge_log10_Pi": 0.18460340920229976,
+      "offset_decades": -0.2,
+      "inside_window": false,
+      "Pi": 0.9651690994019353,
+      "G": 0.04603679058469737,
+      "seed": 20261226,
+      "classification": {
+        "sigma2": 0.010609507440202557,
+        "R2": 0.010877223398316208,
+        "fail": false,
+        "sigma2_over_P": 1.0660462557749397
+      },
+      "consistency": {
+        "NEES": 0.9942337010203035,
+        "NIS": 1.0094280205326454,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": false,
+        "NIS_exit": false,
+        "exit": false
+      },
+      "diagnostic_simulated_variance": 0.010548329848275034,
+      "diagnostic_rel_dev": -0.005766298979696605,
+      "point_index": 8
+    },
+    {
+      "window": "W2",
+      "edge": "lo",
+      "edge_log10_Pi": 0.18460340920229976,
+      "offset_decades": -0.05,
+      "inside_window": false,
+      "Pi": 1.3633375898149647,
+      "G": 0.06381669456297596,
+      "seed": 20261227,
+      "classification": {
+        "sigma2": 0.010804119882864272,
+        "R2": 0.010877223398316208,
+        "fail": false,
+        "sigma2_over_P": 1.0877272889104155
+      },
+      "consistency": {
+        "NEES": 1.0214754080325597,
+        "NIS": 0.987172622992885,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": false,
+        "NIS_exit": false,
+        "exit": false
+      },
+      "diagnostic_simulated_variance": 0.011036142765781468,
+      "diagnostic_rel_dev": 0.021475408032559207,
+      "point_index": 9
+    },
+    {
+      "window": "W2",
+      "edge": "lo",
+      "edge_log10_Pi": 0.18460340920229976,
+      "offset_decades": 0.05,
+      "inside_window": true,
+      "Pi": 1.716340336672272,
+      "G": 0.07903451088275205,
+      "seed": 20261228,
+      "classification": {
+        "sigma2": 0.01095396051293788,
+        "R2": 0.010877223398316208,
+        "fail": true,
+        "sigma2_over_P": 1.1047170979087642
+      },
+      "consistency": {
+        "NEES": 1.0109363180281057,
+        "NIS": 1.0055846577827001,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": false,
+        "NIS_exit": false,
+        "exit": false
+      },
+      "diagnostic_simulated_variance": 0.011073756508774677,
+      "diagnostic_rel_dev": 0.010936318028105463,
+      "point_index": 10
+    },
+    {
+      "window": "W2",
+      "edge": "lo",
+      "edge_log10_Pi": 0.18460340920229976,
+      "offset_decades": 0.2,
+      "inside_window": true,
+      "Pi": 2.424395164900042,
+      "G": 0.10811418310603291,
+      "seed": 20261229,
+      "classification": {
+        "sigma2": 0.011199782343861724,
+        "R2": 0.010877223398316208,
+        "fail": true,
+        "sigma2_over_P": 1.133393884219015
+      },
+      "consistency": {
+        "NEES": 0.9940309192399303,
+        "NIS": 0.9801764498423828,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": false,
+        "NIS_exit": false,
+        "exit": false
+      },
+      "diagnostic_simulated_variance": 0.01113292993855601,
+      "diagnostic_rel_dev": -0.005969080760069745,
+      "point_index": 11
+    },
+    {
+      "window": "W2",
+      "edge": "hi",
+      "edge_log10_Pi": 1.2903645946910285,
+      "offset_decades": -0.2,
+      "inside_window": true,
+      "Pi": 12.313020277721657,
+      "G": 0.3810544533409314,
+      "seed": 20261230,
+      "classification": {
+        "sigma2": 0.011510262238244398,
+        "R2": 0.010877223398316208,
+        "fail": true,
+        "sigma2_over_P": 1.2179931243837703
+      },
+      "consistency": {
+        "NEES": 0.9982962255209813,
+        "NIS": 0.974490699021264,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": false,
+        "NIS_exit": false,
+        "exit": false
+      },
+      "diagnostic_simulated_variance": 0.011490651347196068,
+      "diagnostic_rel_dev": -0.0017037744790184828,
+      "point_index": 12
+    },
+    {
+      "window": "W2",
+      "edge": "hi",
+      "edge_log10_Pi": 1.2903645946910285,
+      "offset_decades": -0.05,
+      "inside_window": true,
+      "Pi": 17.39260342998313,
+      "G": 0.46513486183304725,
+      "seed": 20261231,
+      "classification": {
+        "sigma2": 0.011070387427149499,
+        "R2": 0.010877223398316208,
+        "fail": true,
+        "sigma2_over_P": 1.196138929396184
+      },
+      "consistency": {
+        "NEES": 1.0342642301338494,
+        "NIS": 0.9902739122681703,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": false,
+        "NIS_exit": false,
+        "exit": false
+      },
+      "diagnostic_simulated_variance": 0.01144970572962422,
+      "diagnostic_rel_dev": 0.03426423013384916,
+      "point_index": 13
+    },
+    {
+      "window": "W2",
+      "edge": "hi",
+      "edge_log10_Pi": 1.2903645946910285,
+      "offset_decades": 0.05,
+      "inside_window": false,
+      "Pi": 21.89599043526416,
+      "G": 0.522627349485791,
+      "seed": 20261232,
+      "classification": {
+        "sigma2": 0.010663935651664663,
+        "R2": 0.010877223398316208,
+        "fail": false,
+        "sigma2_over_P": 1.1725706082836207
+      },
+      "consistency": {
+        "NEES": 1.0060343606023203,
+        "NIS": 1.013796780578876,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": false,
+        "NIS_exit": false,
+        "exit": false
+      },
+      "diagnostic_simulated_variance": 0.010728285684826745,
+      "diagnostic_rel_dev": 0.006034360602320099,
+      "point_index": 14
+    },
+    {
+      "window": "W2",
+      "edge": "hi",
+      "edge_log10_Pi": 1.2903645946910285,
+      "offset_decades": 0.2,
+      "inside_window": false,
+      "Pi": 30.928908566511343,
+      "G": 0.6072957272610563,
+      "seed": 20261233,
+      "classification": {
+        "sigma2": 0.009931085115238072,
+        "R2": 0.010877223398316208,
+        "fail": false,
+        "sigma2_over_P": 1.1282872326212972
+      },
+      "consistency": {
+        "NEES": 0.9846963698620353,
+        "NIS": 1.0061504614636934,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": false,
+        "NIS_exit": false,
+        "exit": false
+      },
+      "diagnostic_simulated_variance": 0.00977910346176582,
+      "diagnostic_rel_dev": -0.015303630137964763,
+      "point_index": 15
+    },
+    {
+      "window": "W3",
+      "edge": "lo",
+      "edge_log10_Pi": 1.146362355376927,
+      "offset_decades": -0.2,
+      "inside_window": false,
+      "Pi": 8.838170092067413,
+      "G": 0.16337813369982457,
+      "seed": 20261234,
+      "classification": {
+        "sigma2": 0.00989365728141542,
+        "R2": 0.01043260721913956,
+        "fail": false,
+        "sigma2_over_P": 1.0313085332984102
+      },
+      "consistency": {
+        "NEES": 1.0200618582303078,
+        "NIS": 1.0049709413414958,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": false,
+        "NIS_exit": false,
+        "exit": false
+      },
+      "diagnostic_simulated_variance": 0.010092142431174428,
+      "diagnostic_rel_dev": 0.020061858230307594,
+      "point_index": 16
+    },
+    {
+      "window": "W3",
+      "edge": "lo",
+      "edge_log10_Pi": 1.146362355376927,
+      "offset_decades": -0.05,
+      "inside_window": false,
+      "Pi": 12.484247080807163,
+      "G": 0.28038971596968465,
+      "seed": 20261235,
+      "classification": {
+        "sigma2": 0.010269298207417444,
+        "R2": 0.01043260721913956,
+        "fail": false,
+        "sigma2_over_P": 1.0874637812561376
+      },
+      "consistency": {
+        "NEES": 0.9994528171372468,
+        "NIS": 0.9879551973958838,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": false,
+        "NIS_exit": false,
+        "exit": false
+      },
+      "diagnostic_simulated_variance": 0.010263679023425839,
+      "diagnostic_rel_dev": -0.0005471828627535702,
+      "point_index": 17
+    },
+    {
+      "window": "W3",
+      "edge": "lo",
+      "edge_log10_Pi": 1.146362355376927,
+      "offset_decades": 0.05,
+      "inside_window": true,
+      "Pi": 15.716735897145291,
+      "G": 0.3817770634414496,
+      "seed": 20261236,
+      "classification": {
+        "sigma2": 0.01059280542359607,
+        "R2": 0.01043260721913956,
+        "fail": true,
+        "sigma2_over_P": 1.1368433838442071
+      },
+      "consistency": {
+        "NEES": 1.0264597447673054,
+        "NIS": 0.9903652997959126,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": false,
+        "NIS_exit": false,
+        "exit": false
+      },
+      "diagnostic_simulated_variance": 0.01087308835147415,
+      "diagnostic_rel_dev": 0.026459744767305393,
+      "point_index": 18
+    },
+    {
+      "window": "W3",
+      "edge": "lo",
+      "edge_log10_Pi": 1.146362355376927,
+      "offset_decades": 0.2,
+      "inside_window": true,
+      "Pi": 22.200479533637907,
+      "G": 0.5520020816251469,
+      "seed": 20261237,
+      "classification": {
+        "sigma2": 0.010865066758132588,
+        "R2": 0.01043260721913956,
+        "fail": true,
+        "sigma2_over_P": 1.196064305620368
+      },
+      "consistency": {
+        "NEES": 0.987621258255903,
+        "NIS": 1.0199351517641124,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": false,
+        "NIS_exit": false,
+        "exit": false
+      },
+      "diagnostic_simulated_variance": 0.010730570902701289,
+      "diagnostic_rel_dev": -0.012378741744097255,
+      "point_index": 19
+    },
+    {
+      "window": "W3",
+      "edge": "hi",
+      "edge_log10_Pi": 1.5236308060144308,
+      "offset_decades": -0.2,
+      "inside_window": true,
+      "Pi": 21.06836365652508,
+      "G": 0.5259966807390717,
+      "seed": 20261238,
+      "classification": {
+        "sigma2": 0.010855898724892146,
+        "R2": 0.01043260721913956,
+        "fail": true,
+        "sigma2_over_P": 1.1899210765574706
+      },
+      "consistency": {
+        "NEES": 0.9971545866871778,
+        "NIS": 1.0147066677433043,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": false,
+        "NIS_exit": false,
+        "exit": false
+      },
+      "diagnostic_simulated_variance": 0.01082500920613769,
+      "diagnostic_rel_dev": -0.002845413312821954,
+      "point_index": 20
+    },
+    {
+      "window": "W3",
+      "edge": "hi",
+      "edge_log10_Pi": 1.5236308060144308,
+      "offset_decades": -0.05,
+      "inside_window": true,
+      "Pi": 29.759854668607204,
+      "G": 0.6888730784308082,
+      "seed": 20261239,
+      "classification": {
+        "sigma2": 0.010641962510429806,
+        "R2": 0.01043260721913956,
+        "fail": true,
+        "sigma2_over_P": 1.204143975855941
+      },
+      "consistency": {
+        "NEES": 0.9921736016151034,
+        "NIS": 0.9919055864548231,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": false,
+        "NIS_exit": false,
+        "exit": false
+      },
+      "diagnostic_simulated_variance": 0.010558674272226048,
+      "diagnostic_rel_dev": -0.007826398384896627,
+      "point_index": 21
+    },
+    {
+      "window": "W3",
+      "edge": "hi",
+      "edge_log10_Pi": 1.5236308060144308,
+      "offset_decades": 0.05,
+      "inside_window": false,
+      "Pi": 37.465437293610904,
+      "G": 0.7782285887395847,
+      "seed": 20261240,
+      "classification": {
+        "sigma2": 0.010168909750321415,
+        "R2": 0.01043260721913956,
+        "fail": false,
+        "sigma2_over_P": 1.1809227906962023
+      },
+      "consistency": {
+        "NEES": 1.0121381679280235,
+        "NIS": 0.9842535896346558,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": false,
+        "NIS_exit": false,
+        "exit": false
+      },
+      "diagnostic_simulated_variance": 0.010292341684515732,
+      "diagnostic_rel_dev": 0.012138167928023469,
+      "point_index": 22
+    },
+    {
+      "window": "W3",
+      "edge": "hi",
+      "edge_log10_Pi": 1.5236308060144308,
+      "offset_decades": 0.2,
+      "inside_window": false,
+      "Pi": 52.9213368029349,
+      "G": 0.8750260839703162,
+      "seed": 20261241,
+      "classification": {
+        "sigma2": 0.009191362720063432,
+        "R2": 0.01043260721913956,
+        "fail": false,
+        "sigma2_over_P": 1.1189205741532031
+      },
+      "consistency": {
+        "NEES": 1.013264171922284,
+        "NIS": 0.9938399202409072,
+        "band": [
+          0.8798719825237492,
+          1.1277030586885703
+        ],
+        "NEES_exit": false,
+        "NIS_exit": false,
+        "exit": false
+      },
+      "diagnostic_simulated_variance": 0.009313278535382424,
+      "diagnostic_rel_dev": 0.013264171922283685,
+      "point_index": 23
+    }
+  ]
+}
