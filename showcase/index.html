@@ -372,6 +372,24 @@
   <code>audits/WHAT-THE-CLASSIFICATION-ADDS.md</code> in this repository.</p>
 </section>
 
+<section>
+  <h2>The standards benchmark</h2>
+  <p>Three yardsticks. The field already has ways to say whether a filter is
+  honest about its own errors, and a bound on the best any filter can do. I
+  ran the classification against all of them. Its best case sits on the bound
+  itself, matching it to twelve decimal places. Where it finds a window, the
+  standard consistency test fails inside that band, as long as the filter is
+  graded against the best it could do. Grade the filter against its own
+  report instead and the test goes quiet, at every straddle point tested,
+  including the points where the filter is failing. The classification never
+  asks the filter what it believes. It measures the error itself against a
+  fixed tolerance. At the edge of the intermittent case it lands on the
+  critical value the literature already has, 0.36, without being built to.
+  The standard tests grade the claim. The classification grades the error.
+  The checks, their pass criteria, and their results are in
+  <code>BENCHMARK.md</code> in this repository.</p>
+</section>
+
 <section id="interactive-wasm">
   <h2>Try it live &mdash; Zero-import WASM32 classifier (37&nbsp;KB)</h2>
   <p>The classifier core (all six sweeps plus the Mo &amp; Sinopoli and Censi
