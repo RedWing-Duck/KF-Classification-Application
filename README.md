@@ -144,12 +144,12 @@ performance regression), and the thesis-alignment fixes from
 DarkSnail's Final-1.1 audit (the factored Proposition 5.8
 precision derivative, the Hill Π = 1e160 ratio evaluation, the
 Proposition 6.7 closed form, and the citation sync to the final
-thesis numbering), the full
-suite is now 315 tests, all passing (including the 2026-12-09
-review-fix regression tests; see
-audits/REVIEW-FIXES-2026-12-09.md,
+thesis numbering), the 2026-12-11 directive fixes, and the
+2026-12-17 standards benchmark, the full suite is now 338 tests,
+all passing (including the 2026-12-09 review-fix regression tests;
+see audits/REVIEW-FIXES-2026-12-09.md,
 audits/INTERVAL-CERTIFICATION.md, and
-audits/THESIS-ALIGNMENT-FIXES-2026-12-09.md).
+audits/THESIS-ALIGNMENT-FIXES-2026-12-09.md, and BENCHMARK.md).
 
 ## Source and credit
 

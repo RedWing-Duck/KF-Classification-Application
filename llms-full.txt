@@ -30,7 +30,7 @@ One honest qualification, stated on the showcase page itself: the four-shape cla
 
 ## Verification
 
-315 tests pass in the repository. The thesis has a separate public verification repository (Bounded-Failure-Window on GitHub). The thesis's Declaration names the AI systems used in the work (Gemini, Claude, ChatGPT, Grok, Muse, NotebookLM); the author discloses AI use in his research, and the results are published so they can be checked and repeated.
+338 tests pass in the repository. The thesis has a separate public verification repository (Bounded-Failure-Window on GitHub). The thesis's Declaration names the AI systems used in the work (Gemini, Claude, ChatGPT, Grok, Muse, NotebookLM); the author discloses AI use in his research, and the results are published so they can be checked and repeated.
 
 ## Links
 
