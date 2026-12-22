@@ -23,7 +23,7 @@ One honest qualification, stated on the showcase page itself: the four-shape cla
 
 - A runnable classifier (the kfclass Python package): given an explicit sweep, tolerance, and curve, it returns the failure set's shape. The four shape figures on the showcase page were produced by this classifier from explicit sweeps; the figure script asserts each panel's classify() verdict before drawing it.
 - A reproduction test: the classifier reproduces the thesis record (the recorded Proposition 4.3 and 4.5 cases).
-- Eight audits of published third-party filters: Epstein; Sinopoli (2004); Mo & Sinopoli; Schenato; Censi; Saho; Becker; and the ControlSystems.jl library. Each audit states what the classification adds for that filter, in the showcase's "What the classification adds" sections.
+- Three audits of published third-party filters (Epstein; Sinopoli 2004; Mo & Sinopoli) and five reference checks (Schenato; Censi; Saho; Becker; and the ControlSystems.jl library). Each audit states what the classification adds for that filter, in the showcase's "What the classification adds" sections.
 - A DSM benchmark application.
 - An exploratory galaxy-rotation application: the classification method applied to galaxy data as a method demonstration. It is not a gravity claim.
 - A correlated-noise study (thesis Section 6): at matched variance, a bounded window (0.145898, 6.854102) at R² = 0.40; at matched power, a lower ray (0, 7.8552) at R² = 0.0075.
