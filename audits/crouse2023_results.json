@@ -1,0 +1,283 @@
+{
+  "parameters": {
+    "T": 1.0,
+    "R": 400.0,
+    "rho": 9.8,
+    "omega": 1.0,
+    "v0": 10.0,
+    "p0": 0.0,
+    "phase": 0.0,
+    "n_steps": 200,
+    "accel": 9.8,
+    "tolerances": [
+      300.0,
+      350.0,
+      400.0,
+      800.0
+    ]
+  },
+  "asymptotic": {
+    "minimum": 291.26108700828604,
+    "argmin_q": 346.20216703360705,
+    "limits": {
+      "mse_q_1e-9": 38347746323995.66,
+      "mse_q_1e6": 399.48993728901087,
+      "mse_q_1e9": 399.99948554200614
+    },
+    "failure_sets": {
+      "300": {
+        "tolerance": 300.0,
+        "edges": [
+          202.71804901504933,
+          694.3120429445768
+        ],
+        "shape": "two rays",
+        "fails_at_low_end": true,
+        "fails_at_high_end": true,
+        "pass_window": [
+          202.71804901504933,
+          694.3120429445768
+        ]
+      },
+      "350": {
+        "tolerance": 350.0,
+        "edges": [
+          105.67370245423858,
+          4318.888326237736
+        ],
+        "shape": "two rays",
+        "fails_at_low_end": true,
+        "fails_at_high_end": true,
+        "pass_window": [
+          105.67370245423858,
+          4318.888326237736
+        ]
+      },
+      "400": {
+        "tolerance": 400.0,
+        "edges": [
+          77.78464420198256
+        ],
+        "shape": "lower ray",
+        "fails_at_low_end": true,
+        "fails_at_high_end": false
+      },
+      "800": {
+        "tolerance": 800.0,
+        "edges": [
+          29.35502958689162
+        ],
+        "shape": "lower ray",
+        "fails_at_low_end": true,
+        "fails_at_high_end": false
+      }
+    }
+  },
+  "trajectory": {
+    "minimum": 256.1943870482017,
+    "argmin_q": 70.56358168615668,
+    "cost_q_1e6": 399.4899372303537,
+    "failure_sets": {
+      "300": {
+        "tolerance": 300.0,
+        "edges": [
+          23.79196748513767,
+          793.5230549868581
+        ],
+        "shape": "two rays",
+        "fails_at_low_end": true,
+        "fails_at_high_end": true,
+        "pass_window": [
+          23.79196748513767,
+          793.5230549868581
+        ]
+      },
+      "350": {
+        "tolerance": 350.0,
+        "edges": [
+          12.884173708588897,
+          4328.746042772396
+        ],
+        "shape": "two rays",
+        "fails_at_low_end": true,
+        "fails_at_high_end": true,
+        "pass_window": [
+          12.884173708588897,
+          4328.746042772396
+        ]
+      },
+      "400": {
+        "tolerance": 400.0,
+        "edges": [
+          8.100453848046142
+        ],
+        "shape": "lower ray",
+        "fails_at_low_end": true,
+        "fails_at_high_end": false
+      },
+      "800": {
+        "tolerance": 800.0,
+        "edges": [
+          0.7029453072790859
+        ],
+        "shape": "lower ray",
+        "fails_at_low_end": true,
+        "fails_at_high_end": false
+      }
+    },
+    "peak_step_at_argmin": 3
+  },
+  "fig2b": {
+    "variants": {
+      "trajectory min-peak gain": {
+        "gain": [
+          0.6000697961434471,
+          0.2656148885538668
+        ],
+        "peak_rmse": 16.006073442546793,
+        "mean_rmse": 14.821279125186573,
+        "frac_steps_above_dots": 0.0
+      },
+      "trajectory peak=R gain": {
+        "gain": [
+          0.4134441672739296,
+          0.10898816968253457
+        ],
+        "peak_rmse": 20.00000000000006,
+        "mean_rmse": 12.756730433473495,
+        "frac_steps_above_dots": 0.004975124378109453
+      },
+      "max-accel min-MSE gain": {
+        "gain": [
+          0.7442524034904214,
+          0.4704794685351563
+        ],
+        "peak_rmse": 16.644215617819796,
+        "mean_rmse": 16.412849670808633,
+        "frac_steps_above_dots": 0.0
+      },
+      "max-accel MSE=R gain": {
+        "gain": [
+          0.6090029836761985,
+          0.2757424695199473
+        ],
+        "peak_rmse": 16.008794330186923,
+        "mean_rmse": 14.91845331519492,
+        "frac_steps_above_dots": 0.0
+      }
+    },
+    "sudano": {
+      "alpha": 0.3058993640714004,
+      "beta": 0.5005739553138558,
+      "gain": [
+        0.3058993640714004,
+        0.5005739553138558
+      ],
+      "peak_rmse": 26.396723384222128,
+      "mean_rmse": 21.465691921844215,
+      "frac_steps_above_dots": 0.6368159203980099,
+      "candidate_roots": [
+        {
+          "alpha": 0.06721215892239324,
+          "beta": 1.7676801025421267,
+          "peak_rmse": 96.13459625675276,
+          "mean_rmse": 95.34446408504728
+        },
+        {
+          "alpha": 0.3058993640714004,
+          "beta": 0.5005739553138558,
+          "peak_rmse": 26.396723384222128,
+          "mean_rmse": 21.465691921844215
+        }
+      ]
+    },
+    "q_mse_eq_r_asymptotic": 77.78464420198256,
+    "q_peak_eq_r_trajectory": 8.100453848046142
+  },
+  "monte_carlo": [
+    {
+      "q": 3.0,
+      "peak_step": 4,
+      "analytic": 538.15688240709,
+      "mc": 536.3716786512415,
+      "mc_se": 3.2574495224833164,
+      "rel_diff": 0.003317255272967288,
+      "z": 0.548037273801746
+    },
+    {
+      "q": 8.100453848046142,
+      "peak_step": 4,
+      "analytic": 400.00000000000244,
+      "mc": 399.5350285590776,
+      "mc_se": 3.013170027987952,
+      "rel_diff": 0.0011624286023120974,
+      "z": 0.15431304460283876
+    },
+    {
+      "q": 70.56358168615668,
+      "peak_step": 3,
+      "analytic": 256.1943870482017,
+      "mc": 257.5392447133343,
+      "mc_se": 2.5611692103090933,
+      "rel_diff": 0.00524936428400203,
+      "z": 0.5250952025033593
+    }
+  ],
+  "checks": [
+    {
+      "name": "posterior Riccati (Eq. 30) fixed point, relative residual",
+      "pass": true,
+      "detail": "max 6.54e-15"
+    },
+    {
+      "name": "Eq. (31) gain agrees with the prior-form gain",
+      "pass": true,
+      "detail": "max abs diff 2.55e-14"
+    },
+    {
+      "name": "Sylvester (Eq. 28) vs iterated recursions (20)+(26)",
+      "pass": true,
+      "detail": "max rel diff 3.68e-16 at q in {10, 100, 346.2, 1000}"
+    },
+    {
+      "name": "q -> 0: bias-dominated blow-up",
+      "pass": true,
+      "detail": "MSE(1e-9) = 3.835e+13"
+    },
+    {
+      "name": "q -> infinity: MSE approaches R = 400 from below",
+      "pass": true,
+      "detail": "MSE(1e6) = 399.4899, MSE(1e9) = 399.9995"
+    },
+    {
+      "name": "all four Crouse variants at or below the dots line (peak RMSE <= 20)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "all four Crouse variants beat the dots line on average (mean RMSE < 20)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "max-accel min-MSE peak RMSE within 10% of the trajectory-optimal one ('nearly identical')",
+      "pass": true,
+      "detail": "relative gap 0.040"
+    },
+    {
+      "name": "exactly one Sudano candidate root matches the paper's Fig. 2b description (peak RMSE in (20, 50))",
+      "pass": true,
+      "detail": "2 candidate roots"
+    },
+    {
+      "name": "Sudano's gain is generally worse than connecting the dots (mean and peak RMSE > 20)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "MC agrees with the analytic trajectory MSE at the peak step (z < 3 and rel diff < 2%)",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

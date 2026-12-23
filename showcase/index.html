@@ -274,6 +274,40 @@
 </section>
 
 <section>
+  <h2>Test 6 &mdash; Crouse (2023): the design sweep, mapped on both sides</h2>
+  <p>Crouse designs a tracking filter's process noise by sweeping one
+  number: the scale factor q on the process-noise covariance, scored by
+  explicit MSE expressions he derives for a mismatched filter (FUSION
+  2023; the paper itself supplied by the author in December 2026). His
+  route gives two design points for his 1D example (T = 1 s, measurement
+  variance 400, worst-case acceleration 9.8 m/s&sup2;): a minimum gain
+  where the MSE equals the measurement variance, and a maximum gain
+  where it is minimised.</p>
+  <p>The classification route gives the whole picture around those
+  points, on both of his cost functions: the asymptotic
+  constant-acceleration MSE, and the peak MSE over his 200-step
+  sinusoid. At his connecting-the-dots tolerance the failure set in q
+  is a lower ray whose edge is his minimum gain (q = 77.78 asymptotic,
+  q = 8.10 trajectory). Tighten the tolerance and a second ray appears:
+  there is also a largest usable q (4318.89 and 4328.75 at tolerance
+  350), which neither of his criteria names. The shapes agree at every
+  tolerance tested while the low-side edges move by a factor of about
+  8 to 42, which quantifies, as this audit's own finding, how much
+  more conservative the asymptotic design is on the low side. What it
+  does not give: a better optimum. His minimum is his minimum; the
+  classification adds the map of where the failures are, on both
+  sides, from his expressions themselves.</p>
+  <figure>
+    <img src="../audits/crouse-two-cost-showcase-2026-12-22.png" alt="Two U-shaped cost curves over log q, the asymptotic constant-acceleration MSE and the 200-step trajectory peak, with horizontal tolerance lines at 300, 350 and 400; the failure sets are lower rays at 400 and two rays at 350 and 300 for both curves.">
+    <figcaption>Computed from <code>audits/crouse2023.py</code>. Both
+    cost curves over log q, with the 300, 350 and 400 tolerance lines.
+    Scope note: q here is the filter's design parameter, not a
+    truth-side mismatch, so this classifies the shape of Crouse's cost
+    curves; it does not by itself certify miscalibration.</figcaption>
+  </figure>
+</section>
+
+<section>
   <h2>Application 1 &mdash; Galaxy rotation data: where the classification was first tried</h2>
   <p>The first thing the classification was ever pointed at was not a
   filter paper. It was galaxy rotation data. The method, in the
@@ -356,12 +390,19 @@
     <li><strong>Mo &amp; Sinopoli 2008:</strong> a decidable test and a boundary
     map for the scalar formula &mdash; no shortcut claimed; their product formula
     for 15/16 is already closed-form.</li>
+    <li><strong>Crouse 2023:</strong> the whole failure map around his two
+    design points, on both of his cost functions: his minimum gain recovered
+    as a ray edge, and a largest usable q at tighter tolerances that neither
+    of his criteria names.</li>
   </ul>
   <p>Scope, stated plainly: the classification theorem is about scalar,
-  stationary, linear filters of an Ornstein&ndash;Uhlenbeck signal. The three
-  audits above are discrete-time intermittent-observation models &mdash;
+  stationary, linear filters of an Ornstein&ndash;Uhlenbeck signal. The first
+  three audits above are discrete-time intermittent-observation models &mdash;
   analogues of the classification, not instances of the continuous OU theorem
-  itself &mdash; and the audit notes in this repository say so in each case. On
+  itself &mdash; and the audit notes in this repository say so in each case.
+  The Crouse audit is a design-parameter sweep rather than an
+  intermittent-observation model, and its audit note states that scope
+  separately. On
   its home ground, though, the gain is structural: one finite signature settles
   the failure-set shape at every tolerance, including whether a bounded window
   exists at all &mdash; a question a parameter sweep can miss by stepping over
@@ -391,7 +432,7 @@
 </section>
 
 <section id="interactive-wasm">
-  <h2>Try it live &mdash; Zero-import WASM32 classifier (37.2&nbsp;KB)</h2>
+  <h2>Try it live &mdash; Zero-import WASM32 classifier (37&nbsp;KB)</h2>
   <p>The classifier core (all six sweeps plus the Mo &amp; Sinopoli and Censi
   Monte Carlo probes) has been compiled via DarkSnail's <code>kf_wasm_bridge</code>
   (<code>netsnail</code> <code>6a4d21a</code>, <code>CC0-1.0</code>,
@@ -483,7 +524,7 @@
   <p>John Holder &middot; ORCID
   <a href="https://orcid.org/0009-0005-9420-8930">0009-0005-9420-8930</a> &middot;
   Thesis: <a href="https://doi.org/10.5281/zenodo.23439074">doi.org/10.5281/zenodo.23439074</a></p>
-  <p>License: AGPL-3.0. &middot; Test suite: 338 tests passing
+  <p>License: AGPL-3.0. &middot; Test suite: 347 tests passing
   (classifier, the audits and applications in this repository, the
   interval-certification tests, and the reciprocal DarkSnail audit). &middot; Figures on this page are generated
   from the repository's own modules (<code>showcase/make_figures.py</code>,

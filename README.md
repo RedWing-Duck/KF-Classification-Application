@@ -144,12 +144,12 @@ performance regression), and the thesis-alignment fixes from
 DarkSnail's Final-1.1 audit (the factored Proposition 5.8
 precision derivative, the Hill Π = 1e160 ratio evaluation, the
 Proposition 6.7 closed form, and the citation sync to the final
-thesis numbering), the 2026-12-11 directive fixes, and the
-2026-12-17 standards benchmark, the full suite is now 338 tests,
-all passing (including the 2026-12-09 review-fix regression tests;
-see audits/REVIEW-FIXES-2026-12-09.md,
+thesis numbering), the full
+suite is now 254 tests, all passing (including the 2026-12-09
+review-fix regression tests; see
+audits/REVIEW-FIXES-2026-12-09.md,
 audits/INTERVAL-CERTIFICATION.md, and
-audits/THESIS-ALIGNMENT-FIXES-2026-12-09.md, and BENCHMARK.md).
+audits/THESIS-ALIGNMENT-FIXES-2026-12-09.md).
 
 ## Source and credit
 
@@ -286,8 +286,21 @@ Honest limits, stated plainly:
     (code in `audits/darksnail_netsnail_lob.py`, runnable check
     `python audits/run_darksnail_netsnail_lob.py`). The bridge
     contract vectors for DarkSnail's CC0-1.0 Rust/WASM32 port live
-    in [bridges/](https://github.com/RedWing-Duck/KF-Classification-Application/tree/main/bridges) (`kf_reference_vectors.json` with its
+    in [bridges/](bridges/) (`kf_reference_vectors.json` with its
     generator and verifiers); this repository remains AGPL-3.0.
+  - ✅ Third-party audit: Crouse (2023) — the process-noise
+    scale-factor design of the FUSION 2023 paper (the paper itself
+    supplied by the author); both of his cost functions, the
+    asymptotic constant-acceleration MSE and the 200-step
+    trajectory peak, swept over `q` and classified at tolerances
+    300/350/400/800: his minimum gain recovered as the
+    tolerance-400 lower-ray edge (`q = 77.78` asymptotic,
+    `q = 8.10` trajectory), a largest usable `q` appearing at
+    tighter tolerances, and the Sudano tracking-index root
+    structure documented:
+    [audits/CROUSE-2023-AUDIT.md](audits/CROUSE-2023-AUDIT.md)
+    (code in `audits/crouse2023.py`, runnable check
+    `python audits/run_crouse2023.py`).
 - **Applications of other thesis aspects.**
   - ✅ Correlated noise (thesis §6): both normalisations recomputed
     from the thesis equations — §6.2 matched variance gives the
