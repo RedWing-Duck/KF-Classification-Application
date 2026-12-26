@@ -45,6 +45,9 @@
   footer { border-top: 1px solid var(--rule); margin-top: 48px; padding-top: 16px;
            padding-bottom: 36px; font-size: 0.9rem; color: var(--muted); }
   @media (max-width: 600px) { h1 { font-size: 1.5rem; } table { font-size: 0.85rem; } }
+  .cta-row { margin: 18px 0 6px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .cta { font-family: Helvetica, Arial, sans-serif; font-size: 0.92rem; font-weight: bold; color: var(--midnight); border: 1.5px solid var(--midnight); border-radius: 6px; padding: 8px 14px; text-decoration: none; }
+  .cta:hover { background: #f2f2f8; }
 </style>
 </head>
 <body>
@@ -53,6 +56,12 @@
   <h1>KF-Classification-Application</h1>
   <p class="lede">Apply the Holder failure-set classification to scalar OU / Kalman
   filters: a classifier tool, third-party filter audits, and application pilots.</p>
+  <p>This page puts the classification from John Holder’s thesis to work. It runs published Kalman filters from other researchers through the failure-set test and records what shape their failure sets take. Below you can read the audits, try the classifier in your browser, and see the same method applied to galaxy rotation data.</p>
+  <p class="cta-row">
+    <a class="cta" href="kf_wasm_demo.html">Try the classifier</a>
+    <a class="cta" href="https://doi.org/10.5281/zenodo.23439074">Read the thesis</a>
+    <a class="cta" href="https://redwing-duck.github.io/filter-testing/">Get your filter tested</a>
+  </p>
   <nav class="links">
      <a href="https://redwing-duck.github.io/">← John Holder</a>
     <a href="https://doi.org/10.5281/zenodo.23439074">Thesis (Zenodo, concept DOI 10.5281/zenodo.23439074)</a>
